@@ -12,7 +12,7 @@ export function FallbacksDemo(): Element {
   const { locale } = useLocale();
   const rows = createMemo(() => {
     const chain = [locale(), ...(catalog.fallbacks?.[locale()] ?? [])];
-    const texts = t().fallbacks;
+    const texts = t.fallbacks;
     return [
       { key: 'welcome', text: texts.welcome() },
       { key: 'cart', text: texts.cart() },
@@ -32,10 +32,10 @@ export function FallbacksDemo(): Element {
               when={row().source === locale()}
               fallback={
                 <span class="badge warn">
-                  {t().fallbacks.legend.fallback({ locale: localeName(row().source, locale()) })}
+                  {t.fallbacks.legend.fallback({ locale: localeName(row().source, locale()) })}
                 </span>
               }>
-              <span class="badge">{t().fallbacks.legend.own()}</span>
+              <span class="badge">{t.fallbacks.legend.own()}</span>
             </Show>
           </li>
         )}

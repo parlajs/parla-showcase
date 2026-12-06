@@ -32,8 +32,7 @@
     ];
   }
 
-  const messages = useParla([select]);
-  const t = $derived(await messages.t);
+  const { t } = useParla([select]);
   let method = $state<Method>('card');
   let role = $state<(typeof ROLES)[number]>('member');
   const [call, text] = $derived(payment(t, method));

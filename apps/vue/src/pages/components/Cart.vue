@@ -11,7 +11,7 @@ const delivery = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
 const link = (children: VNodeChild): VNodeChild => h('a', { href: '#/components' }, [children]);
 
 const count = ref(2);
-const { t } = await useParla([checkout]);
+const { t } = useParla([checkout]);
 </script>
 
 <template>

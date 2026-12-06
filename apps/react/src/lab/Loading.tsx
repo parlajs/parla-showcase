@@ -2,7 +2,7 @@ import { countFallback } from '@showcase/kit/lab.ts';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
-/** A Suspense fallback that counts itself when it shows during a locale switch. */
+/** A `<ParlaLoad>` fallback that counts itself when it shows during a locale switch. */
 export function Loading({ children }: { children: ReactNode }): ReactNode {
   useEffect(countFallback, []);
   return (

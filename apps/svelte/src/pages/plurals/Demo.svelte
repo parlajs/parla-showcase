@@ -4,8 +4,7 @@
   import { pluralsIcu } from '../../parla/namespaces/pluralsIcu.js';
   import { pluralsMf2 } from '../../parla/namespaces/pluralsMf2.js';
 
-  const messages = useParla([pluralsIcu, pluralsMf2]);
-  const t = $derived(await messages.t);
+  const { t } = useParla([pluralsIcu, pluralsMf2]);
   const locales = useLocale();
   let count = $state(3);
   let place = $state(2);

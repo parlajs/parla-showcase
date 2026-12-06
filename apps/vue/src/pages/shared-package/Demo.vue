@@ -8,7 +8,7 @@ const TOTAL = 12;
 
 const page = ref(1);
 // The package's own namespace object, used here as the app's own.
-const { t } = await useParla([common]);
+const { t } = useParla([common]);
 </script>
 
 <template>

@@ -13,7 +13,7 @@ const link = (children: VNodeChild): VNodeChild => h('a', { href: PARLA }, [chil
 const badge = (children: VNodeChild): VNodeChild => h('span', { class: 'badge' }, [children]);
 const kbd = (children: VNodeChild): VNodeChild => h('kbd', [children]);
 
-const { t } = await useParla([richText]);
+const { t } = useParla([richText]);
 </script>
 
 <template>

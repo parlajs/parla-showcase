@@ -19,7 +19,7 @@ export function SharedPackageDemo(): Element {
           setPage(next);
         }}
       />
-      <p class="output">{t().common.pager.status({ page: page(), total: TOTAL })}</p>
+      <p class="output">{t.common.pager.status({ page: page(), total: TOTAL })}</p>
     </>
   );
 }

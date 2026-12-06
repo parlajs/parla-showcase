@@ -1,5 +1,5 @@
-import { useParla } from '@parlajs/solid';
-import { createSignal, Loading, Show } from 'solid-js';
+import { ParlaLoad, useParla } from '@parlajs/solid';
+import { createSignal, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 
 import { LoadingNote } from '../../lab/LoadingNote.jsx';
@@ -8,15 +8,15 @@ import { lazy } from '../../parla/namespaces/lazy.js';
 
 const lastLogin = new Date(Date.now() - 26 * 60 * 60 * 1000);
 
-/** Nothing loaded `account` yet: the first read of `t` waits until its chunk arrives. */
+/** `<ParlaLoad>` below loads `account` before this renders. */
 function Account(): Element {
   const { t } = useParla([account]);
   return (
     <section class="card">
-      <h2>{t().account.title()}</h2>
-      <p>{t().account.greeting({ name: 'Ada' })}</p>
-      <p>{t().account.notifications({ count: 2 })}</p>
-      <p class="muted">{t().account.lastLogin({ when: lastLogin })}</p>
+      <h2>{t.account.title()}</h2>
+      <p>{t.account.greeting({ name: 'Ada' })}</p>
+      <p>{t.account.notifications({ count: 2 })}</p>
+      <p class="muted">{t.account.lastLogin({ when: lastLogin })}</p>
     </section>
   );
 }
@@ -27,21 +27,23 @@ export function LazyDemo(): Element {
   const [open, setOpen] = createSignal(false);
   return (
     <>
-      <p>{t().lazy.loaded()}</p>
+      <p>{t.lazy.loaded()}</p>
       <button
         type="button"
         aria-expanded={open() ? 'true' : 'false'}
         onClick={() => {
           setOpen((wasOpen) => !wasOpen);
         }}>
-        {open() ? t().lazy.hide() : t().lazy.show()}
+        {open() ? t.lazy.hide() : t.lazy.show()}
       </button>
       <Show when={open()}>
-        <Loading fallback={<LoadingNote>{t().lazy.suspending()}</LoadingNote>}>
+        <ParlaLoad
+          namespaces={[account]}
+          fallback={<LoadingNote>{t.lazy.suspending()}</LoadingNote>}>
           <Account />
-        </Loading>
+        </ParlaLoad>
       </Show>
-      <p class="muted">{t().lazy.cached()}</p>
+      <p class="muted">{t.lazy.cached()}</p>
     </>
   );
 }

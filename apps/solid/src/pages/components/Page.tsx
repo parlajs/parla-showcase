@@ -13,8 +13,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.components.title()}
-      intro={t().shell.pages.components.intro()}
+      title={t.shell.pages.components.title()}
+      intro={t.shell.pages.components.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         typesSource('checkout'),

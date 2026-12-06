@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import type { Snippet } from 'svelte';
 
-  /** A boundary's `pending` content that counts itself when it shows during a locale switch. */
+  /** A `<ParlaLoad>`'s `pending` content that counts itself when it shows during a locale switch. */
   const { children }: { children: Snippet } = $props();
 
   onMount(countFallback);

@@ -20,7 +20,7 @@ export function LocaleSwitcher(props: {
         type="button"
         popovertarget="locales"
         lang={locale()}
-        aria-label={`${ownName(locale())}, ${t().common.locale.label()}`}
+        aria-label={`${ownName(locale())}, ${t.common.locale.label()}`}
         aria-busy={props.pending ? 'true' : 'false'}>
         {ownName(locale())}
       </button>
@@ -55,7 +55,7 @@ export function Pagination(props: {
   readonly onChange: (page: number) => void;
 }): Element {
   const { t } = useParla([common]);
-  const status = (): string => t().common.pager.status({ page: props.page, total: props.total });
+  const status = (): string => t.common.pager.status({ page: props.page, total: props.total });
   return (
     <nav class="pagination" aria-label={status()}>
       <button
@@ -64,7 +64,7 @@ export function Pagination(props: {
         onClick={() => {
           props.onChange(props.page - 1);
         }}>
-        {t().common.pager.previous()}
+        {t.common.pager.previous()}
       </button>
       <span>{status()}</span>
       <button
@@ -73,7 +73,7 @@ export function Pagination(props: {
         onClick={() => {
           props.onChange(props.page + 1);
         }}>
-        {t().common.pager.next()}
+        {t.common.pager.next()}
       </button>
     </nav>
   );
@@ -85,8 +85,8 @@ export function Footer(): Element {
   const { t } = useParla([common]);
   return (
     <footer class="footer">
-      {t().common.footer({ year: YEAR, link: parlaLink })}
-      <small>{t().common.translations()}</small>
+      {t.common.footer({ year: YEAR, link: parlaLink })}
+      <small>{t.common.translations()}</small>
     </footer>
   );
 }

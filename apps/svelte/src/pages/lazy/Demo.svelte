@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { useParla } from '@parlajs/svelte';
+  import { ParlaLoad, useParla } from '@parlajs/svelte';
   import { Rich } from '@showcase/ui/svelte';
 
   import Loading from '../../lab/Loading.svelte';
+  import { account } from '../../parla/namespaces/account.js';
   import { lazy } from '../../parla/namespaces/lazy.js';
 
   import Account from './Account.svelte';
 
-  // `lazy` was loaded by the route loader in `routes.ts`, so this never waits for a chunk.
-  const messages = useParla([lazy]);
-  const t = $derived(await messages.t);
+  // `lazy` was loaded by the route loader in `routes.ts`, so `useParla` finds it.
+  const { t } = useParla([lazy]);
   let open = $state(false);
 </script>
 
@@ -18,9 +18,9 @@
   {open ? t.lazy.hide() : t.lazy.show()}
 </button>
 {#if open}
-  <svelte:boundary>
+  <ParlaLoad namespaces={[account]}>
     <Account />
     {#snippet pending()}<Loading>{t.lazy.suspending()}</Loading>{/snippet}
-  </svelte:boundary>
+  </ParlaLoad>
 {/if}
 <p class="muted">{t.lazy.cached()}</p>

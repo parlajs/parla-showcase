@@ -21,23 +21,23 @@ const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
 
 const state = fromStore(lab);
 const route = fromStore(router);
-const { t } = await useParla([shell, common]);
+const { t } = useParla([shell, common]);
 const labels = computed<Record<PageId, string>>(() => ({
-  home: t.value.shell.nav.home(),
-  plurals: t.value.shell.nav.plurals(),
-  select: t.value.shell.nav.select(),
-  formatting: t.value.shell.nav.formatting(),
-  richText: t.value.shell.nav.richText(),
-  lazy: t.value.shell.nav.lazy(),
-  fallbacks: t.value.shell.nav.fallbacks(),
-  components: t.value.shell.nav.components(),
-  sharedPackage: t.value.shell.nav.sharedPackage(),
-  typeErrors: t.value.shell.nav.typeErrors(),
+  home: t.shell.nav.home(),
+  plurals: t.shell.nav.plurals(),
+  select: t.shell.nav.select(),
+  formatting: t.shell.nav.formatting(),
+  richText: t.shell.nav.richText(),
+  lazy: t.shell.nav.lazy(),
+  fallbacks: t.shell.nav.fallbacks(),
+  components: t.shell.nav.components(),
+  sharedPackage: t.shell.nav.sharedPackage(),
+  typeErrors: t.shell.nav.typeErrors(),
 }));
 
 watchEffect(() => {
   const { id } = route.value;
-  const title = `${t.value.common.app.title()} · ${name}`;
+  const title = `${t.common.app.title()} · ${name}`;
   document.title = id === 'home' ? title : `${labels.value[id]} · ${title}`;
 });
 </script>
@@ -99,8 +99,7 @@ watchEffect(() => {
         </ul>
       </nav>
       <main class="main" :aria-busy="route.pending !== null">
-        <!-- Keeps the current page until the next one's `setup` settles. -->
-        <Suspense><component :is="route.page.default" :key="route.id" /></Suspense>
+        <component :is="route.page.default" :key="route.id" />
       </main>
     </div>
     <Footer />

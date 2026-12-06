@@ -1,5 +1,5 @@
-import { useParla } from '@parlajs/react';
-import { Suspense, useState } from 'react';
+import { ParlaLoad, useParla } from '@parlajs/react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { Loading } from '../../lab/Loading.js';
@@ -8,7 +8,7 @@ import { lazy } from '../../parla/namespaces/lazy.js';
 
 const lastLogin = new Date(Date.now() - 26 * 60 * 60 * 1000);
 
-/** Nothing loaded `account` yet: the first render suspends until its chunk arrives. */
+/** `<ParlaLoad>` below loads `account` before this renders. */
 function Account(): ReactNode {
   const { t } = useParla([account]);
   return (
@@ -37,9 +37,9 @@ export function LazyDemo(): ReactNode {
         {open ? t.lazy.hide() : t.lazy.show()}
       </button>
       {open && (
-        <Suspense fallback={<Loading>{t.lazy.suspending()}</Loading>}>
+        <ParlaLoad namespaces={[account]} fallback={<Loading>{t.lazy.suspending()}</Loading>}>
           <Account />
-        </Suspense>
+        </ParlaLoad>
       )}
       <p className="muted">{t.lazy.cached()}</p>
     </>

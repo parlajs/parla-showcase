@@ -6,7 +6,7 @@ import { common } from '../parla/namespaces/common.js';
 defineProps<{ total: number }>();
 const page = defineModel<number>('page', { required: true });
 
-const { t } = await useParla([common]);
+const { t } = useParla([common]);
 </script>
 
 <template>

@@ -24,7 +24,7 @@ export const routes: Routes<{ default: Component }> = {
     page: async () => import('./pages/formatting/Page.svelte'),
   },
   richText: { namespaces: [richText], page: async () => import('./pages/rich-text/Page.svelte') },
-  // `account` is left out on purpose: the page's panel waits for it.
+  // `account` is left out on purpose: the page's `<ParlaLoad>` loads it.
   lazy: { namespaces: [lazy], page: async () => import('./pages/lazy/Page.svelte') },
   fallbacks: { namespaces: [fallbacks], page: async () => import('./pages/fallbacks/Page.svelte') },
   components: {

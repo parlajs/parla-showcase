@@ -12,7 +12,7 @@ const framework = adapters.solid.name;
 export function Page(): Element {
   const { t } = useParla([shell]);
   const cards = createMemo((): Array<[PageId, string, Element]> => {
-    const { pages } = t().shell;
+    const { pages } = t.shell;
     return [
       ['plurals', pages.plurals.title(), pages.plurals.intro()],
       ['select', pages.select.title(), pages.select.intro()],
@@ -27,10 +27,10 @@ export function Page(): Element {
   });
   return (
     <article class="scenario home">
-      <h1>{t().shell.home.title()}</h1>
-      <p class="intro">{t().shell.home.intro()}</p>
-      <p class="callout">{t().shell.home.try()}</p>
-      <h2>{t().shell.home.cards({ count: cards().length })}</h2>
+      <h1>{t.shell.home.title()}</h1>
+      <p class="intro">{t.shell.home.intro()}</p>
+      <p class="callout">{t.shell.home.try()}</p>
+      <h2>{t.shell.home.cards({ count: cards().length })}</h2>
       <ul class="cards">
         <For each={cards()} keyed={([id]) => id}>
           {(card) => (

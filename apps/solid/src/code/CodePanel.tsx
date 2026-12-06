@@ -42,27 +42,27 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
         onToggle={(event) => {
           saveLegendOpen(event.currentTarget.open);
         }}>
-        <summary>{t().shell.code.legend.title()}</summary>
+        <summary>{t.shell.code.legend.title()}</summary>
         <ul>
           <li>
             <span class="legend-key line" />
-            {t().shell.code.legend.lines()}
+            {t.shell.code.legend.lines()}
           </li>
           <li>
             <span class="legend-key framework-file" />
-            {t().shell.code.legend.framework({ framework: adapters.solid.name })}
+            {t.shell.code.legend.framework({ framework: adapters.solid.name })}
           </li>
           <li>
             <span class="legend-key ts-file" />
-            {t().shell.code.legend.typescript()}
+            {t.shell.code.legend.typescript()}
           </li>
           <li>
             <span class="legend-key parla-file" />
-            {t().shell.code.legend.parla()}
+            {t.shell.code.legend.parla()}
           </li>
         </ul>
       </details>
-      <section class="code-panel" aria-label={t().shell.code.label()} data-no-flash>
+      <section class="code-panel" aria-label={t.shell.code.label()} data-no-flash>
         <div class="tabs" role="tablist" dir="ltr">
           <For each={props.sources} keyed={(source) => source.label}>
             {(source, index) => (

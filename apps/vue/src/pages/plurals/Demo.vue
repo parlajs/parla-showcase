@@ -12,7 +12,7 @@ const count = ref(3);
 const place = ref(2);
 const cardinal = computed(() => new Intl.PluralRules(locale.value));
 const ordinal = computed(() => new Intl.PluralRules(locale.value, { type: 'ordinal' }));
-const { t } = await useParla([pluralsIcu, pluralsMf2]);
+const { t } = useParla([pluralsIcu, pluralsMf2]);
 </script>
 
 <template>

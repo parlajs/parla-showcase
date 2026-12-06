@@ -34,7 +34,7 @@ watch(
   { immediate: true },
 );
 
-const { t } = await useParla([shell]);
+const { t } = useParla([shell]);
 
 function toggle(event: Event): void {
   if (event.currentTarget instanceof HTMLDetailsElement) {

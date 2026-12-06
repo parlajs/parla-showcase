@@ -32,7 +32,7 @@ export function FormattingDemo(): Element {
     <>
       <div class="controls">
         <label>
-          {t().formatting.input.amount()}
+          {t.formatting.input.amount()}
           <input
             type="number"
             step="0.01"
@@ -43,7 +43,7 @@ export function FormattingDemo(): Element {
           />
         </label>
         <label>
-          {t().formatting.input.currency()}
+          {t.formatting.input.currency()}
           <select
             onChange={(event) => {
               setCurrency(event.currentTarget.value);
@@ -58,7 +58,7 @@ export function FormattingDemo(): Element {
           </select>
         </label>
         <label>
-          {t().formatting.input.days()} <code dir="ltr">{days()}</code>
+          {t.formatting.input.days()} <code dir="ltr">{days()}</code>
           <input
             type="range"
             min={-7}
@@ -71,15 +71,15 @@ export function FormattingDemo(): Element {
         </label>
       </div>
       <ul class="values">
-        <li>{t().formatting.price({ amount: amount(), currency: currency() })}</li>
-        <li>{t().formatting.distance({ km: 42.195 })}</li>
-        <li>{t().formatting.speed({ kmh: 129.7 })}</li>
-        <li>{t().formatting.share({ ratio: 0.2563 })}</li>
-        <li>{t().formatting.views({ views: 1_284_000 })}</li>
-        <li>{t().formatting.date({ when: now() })}</li>
-        <li>{t().formatting.time({ when: now() })}</li>
-        <li>{t().formatting.datetime({ when: now() })}</li>
-        <li>{t().formatting.relative({ days: days() })}</li>
+        <li>{t.formatting.price({ amount: amount(), currency: currency() })}</li>
+        <li>{t.formatting.distance({ km: 42.195 })}</li>
+        <li>{t.formatting.speed({ kmh: 129.7 })}</li>
+        <li>{t.formatting.share({ ratio: 0.2563 })}</li>
+        <li>{t.formatting.views({ views: 1_284_000 })}</li>
+        <li>{t.formatting.date({ when: now() })}</li>
+        <li>{t.formatting.time({ when: now() })}</li>
+        <li>{t.formatting.datetime({ when: now() })}</li>
+        <li>{t.formatting.relative({ days: days() })}</li>
       </ul>
     </>
   );

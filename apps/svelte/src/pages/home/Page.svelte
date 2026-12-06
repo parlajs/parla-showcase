@@ -10,8 +10,7 @@
 
   const framework = adapters.svelte.name;
 
-  const messages = useParla([shell]);
-  const t = $derived(await messages.t);
+  const { t } = useParla([shell]);
   const cards: Array<[PageId, string, Parts]> = $derived([
     ['plurals', t.shell.pages.plurals.title(), t.shell.pages.plurals.intro()],
     ['select', t.shell.pages.select.title(), t.shell.pages.select.intro()],

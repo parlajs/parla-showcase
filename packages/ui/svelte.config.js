@@ -1,6 +1,3 @@
-/** @type {import('svelte/compiler').CompileOptions} */
-const compilerOptions = { experimental: { async: true } };
-
-const config = { compilerOptions };
+const config = {};
 
 export default config;

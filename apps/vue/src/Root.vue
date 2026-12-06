@@ -6,8 +6,5 @@ import { parla } from './parla.ts';
 </script>
 
 <template>
-  <ParlaProvider :parla>
-    <!-- An async `setup` needs it; all is loaded, so it shows nothing meanwhile. -->
-    <Suspense><App /></Suspense>
-  </ParlaProvider>
+  <ParlaProvider :parla><App /></ParlaProvider>
 </template>

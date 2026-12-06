@@ -6,7 +6,7 @@ import { computed } from 'vue';
 import { shell } from '../../parla/namespaces/shell.js';
 import Scenario from '../../Scenario.vue';
 
-const { t } = await useParla([shell]);
+const { t } = useParla([shell]);
 const sources = computed(() => [
   fileSource('examples.ts', async () => import('./examples.ts?raw')),
   fileSource('checkout.d.ts', async () => import('../../parla/namespaces/checkout.d.ts?raw')),

@@ -8,8 +8,7 @@
   const PRICE = 19.9;
   const delivery = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
 
-  const messages = useParla([checkout]);
-  const t = $derived(await messages.t);
+  const { t } = useParla([checkout]);
   let count = $state(2);
 </script>
 

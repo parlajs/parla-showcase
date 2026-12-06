@@ -25,18 +25,18 @@ export function App(): Element {
   const state = fromStore(lab);
   const Page = dynamic(createMemo(() => route().page.Page));
   const labels = createMemo<Record<PageId, string>>(() => ({
-    home: t().shell.nav.home(),
-    plurals: t().shell.nav.plurals(),
-    select: t().shell.nav.select(),
-    formatting: t().shell.nav.formatting(),
-    richText: t().shell.nav.richText(),
-    lazy: t().shell.nav.lazy(),
-    fallbacks: t().shell.nav.fallbacks(),
-    components: t().shell.nav.components(),
-    sharedPackage: t().shell.nav.sharedPackage(),
-    typeErrors: t().shell.nav.typeErrors(),
+    home: t.shell.nav.home(),
+    plurals: t.shell.nav.plurals(),
+    select: t.shell.nav.select(),
+    formatting: t.shell.nav.formatting(),
+    richText: t.shell.nav.richText(),
+    lazy: t.shell.nav.lazy(),
+    fallbacks: t.shell.nav.fallbacks(),
+    components: t.shell.nav.components(),
+    sharedPackage: t.shell.nav.sharedPackage(),
+    typeErrors: t.shell.nav.typeErrors(),
   }));
-  const title = (): string => `${t().common.app.title()} · ${name}`;
+  const title = (): string => `${t.common.app.title()} · ${name}`;
 
   createEffect(
     () => (route().id === 'home' ? title() : `${labels()[route().id]} · ${title()}`),
@@ -68,7 +68,7 @@ export function App(): Element {
           <button
             type="button"
             popovertarget="adapters"
-            aria-label={`${name}, ${t().shell.adapters()}`}>
+            aria-label={`${name}, ${t.shell.adapters()}`}>
             {name}
           </button>
           <ul id="adapters" popover="auto">
@@ -87,7 +87,7 @@ export function App(): Element {
               )}
             </For>
             <li>
-              <a href={indexHref}>{t().shell.index()}</a>
+              <a href={indexHref}>{t.shell.index()}</a>
             </li>
           </ul>
         </div>
@@ -99,7 +99,7 @@ export function App(): Element {
         />
       </LabBar>
       <div class="layout">
-        <nav class="nav" aria-label={t().shell.nav.label()}>
+        <nav class="nav" aria-label={t.shell.nav.label()}>
           <ul>
             <For each={pageIds}>
               {(id) => (
@@ -111,7 +111,7 @@ export function App(): Element {
                     aria-busy={id === route().pending ? 'true' : 'false'}>
                     {labels()[id]}
                     <Show when={id === route().pending}>
-                      <span class="spinner" role="status" aria-label={t().common.loading()} />
+                      <span class="spinner" role="status" aria-label={t.common.loading()} />
                     </Show>
                   </a>
                 </li>

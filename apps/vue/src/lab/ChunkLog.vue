@@ -11,7 +11,7 @@ const emit = defineEmits<{ close: [] }>();
 
 const { locale } = useLocale();
 const state = fromStore(lab);
-const { t } = await useParla([shell]);
+const { t } = useParla([shell]);
 </script>
 
 <template>
