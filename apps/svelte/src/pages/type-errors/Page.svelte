@@ -5,8 +5,7 @@
   import { shell } from '../../parla/namespaces/shell.js';
   import Scenario from '../../Scenario.svelte';
 
-  const messages = useParla([shell]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([shell]);
   const sources = $derived([
     fileSource('examples.ts', async () => import('./examples.ts?raw')),
     fileSource('checkout.d.ts', async () => import('../../parla/namespaces/checkout.d.ts?raw')),

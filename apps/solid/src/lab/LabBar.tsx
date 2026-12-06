@@ -19,7 +19,7 @@ export function LabBar(props: { readonly children: Element }): Element {
 
   const current = (): string => localeName(locale());
   const waiting = (switching: Locale): string =>
-    t().shell.lab.waiting({ locale: localeName(switching, locale()), current: current() });
+    t.shell.lab.waiting({ locale: localeName(switching, locale()), current: current() });
 
   return (
     <div class="lab-bar" data-switching={state().switching ? '' : undefined}>
@@ -32,15 +32,15 @@ export function LabBar(props: { readonly children: Element }): Element {
             </span>
           )}
         </Show>
-        {t().shell.lab.showing({ locale: current() })}
+        {t.shell.lab.showing({ locale: current() })}
       </p>
       <div class="lab-controls">
         <div class="picker delay">
-          {t().shell.lab.delay()}
+          {t.shell.lab.delay()}
           <button
             type="button"
             popovertarget="delays"
-            aria-label={`${seconds(locale(), state().delay)}, ${t().shell.lab.delay()}`}>
+            aria-label={`${seconds(locale(), state().delay)}, ${t.shell.lab.delay()}`}>
             {seconds(locale(), state().delay)}
           </button>
           <ul id="delays" popover="auto">
@@ -72,7 +72,7 @@ export function LabBar(props: { readonly children: Element }): Element {
               updateLab({ highlight: event.currentTarget.checked });
             }}
           />
-          {t().shell.lab.highlight()}
+          {t.shell.lab.highlight()}
         </label>
         <button
           type="button"
@@ -81,7 +81,7 @@ export function LabBar(props: { readonly children: Element }): Element {
             setOpen((wasOpen) => !wasOpen);
           }}>
           <span class={isLoading(state().chunks) ? 'spinner' : 'dot'} aria-hidden="true" />
-          {t().shell.lab.chunks()}
+          {t.shell.lab.chunks()}
           <span class="count">{integer(locale(), state().chunks.length)}</span>
         </button>
       </div>

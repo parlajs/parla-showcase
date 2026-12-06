@@ -13,10 +13,10 @@ function Account(): Element {
   const { t } = useParla([account]);
   return (
     <section class="card">
-      <h2>{t().account.title()}</h2>
-      <p>{t().account.greeting({ name: 'Ada' })}</p>
-      <p>{t().account.notifications({ count: 2 })}</p>
-      <p class="muted">{t().account.lastLogin({ when: lastLogin })}</p>
+      <h2>{t.account.title()}</h2>
+      <p>{t.account.greeting({ name: 'Ada' })}</p>
+      <p>{t.account.notifications({ count: 2 })}</p>
+      <p class="muted">{t.account.lastLogin({ when: lastLogin })}</p>
     </section>
   );
 }
@@ -27,21 +27,21 @@ export function LazyDemo(): Element {
   const [open, setOpen] = createSignal(false);
   return (
     <>
-      <p>{t().lazy.loaded()}</p>
+      <p>{t.lazy.loaded()}</p>
       <button
         type="button"
         aria-expanded={open() ? 'true' : 'false'}
         onClick={() => {
           setOpen((wasOpen) => !wasOpen);
         }}>
-        {open() ? t().lazy.hide() : t().lazy.show()}
+        {open() ? t.lazy.hide() : t.lazy.show()}
       </button>
       <Show when={open()}>
-        <Loading fallback={<LoadingNote>{t().lazy.suspending()}</LoadingNote>}>
+        <Loading fallback={<LoadingNote>{t.lazy.suspending()}</LoadingNote>}>
           <Account />
         </Loading>
       </Show>
-      <p class="muted">{t().lazy.cached()}</p>
+      <p class="muted">{t.lazy.cached()}</p>
     </>
   );
 }

@@ -12,8 +12,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.formatting.title()}
-      intro={t().shell.pages.formatting.intro()}
+      title={t.shell.pages.formatting.title()}
+      intro={t.shell.pages.formatting.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource('parla.tsx', async () => import('../../parla.tsx?raw')),

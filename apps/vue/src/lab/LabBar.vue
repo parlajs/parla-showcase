@@ -23,7 +23,7 @@ const current = computed(() => localeName(locale.value));
 const waiting = computed(
   () =>
     state.value.switching &&
-    t.value.shell.lab.waiting({
+    t.shell.lab.waiting({
       locale: localeName(state.value.switching, locale.value),
       current: current.value,
     }),

@@ -12,8 +12,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.lazy.title()}
-      intro={t().shell.pages.lazy.intro()}
+      title={t.shell.pages.lazy.title()}
+      intro={t.shell.pages.lazy.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource('routes.ts', async () => import('../../routes.ts?raw')),

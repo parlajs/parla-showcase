@@ -11,8 +11,7 @@
 
   /** Tabs of source files, loaded on demand; the last one shows until the next is ready. */
   const { sources }: { sources: ReadonlyArray<Source> } = $props();
-  const messages = useParla([shell]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([shell]);
   let tab = $state(0);
   let shown = $state.raw<{ label: string; text: string } | null>(null);
   const active = $derived(sources[Math.min(tab, sources.length - 1)]);

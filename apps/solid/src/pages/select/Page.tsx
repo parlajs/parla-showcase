@@ -13,8 +13,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.select.title()}
-      intro={t().shell.pages.select.intro()}
+      title={t.shell.pages.select.title()}
+      intro={t.shell.pages.select.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         typesSource('select'),

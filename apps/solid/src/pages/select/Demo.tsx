@@ -61,7 +61,7 @@ export function SelectDemo(): Element {
   const { t } = useParla([select]);
   const [method, setMethod] = createSignal<Method>('card');
   const [role, setRole] = createSignal<(typeof ROLES)[number]>('member');
-  const paid = createMemo(() => payment(t(), method()));
+  const paid = createMemo(() => payment(t, method()));
 
   return (
     <>
@@ -74,7 +74,7 @@ export function SelectDemo(): Element {
         }}
       />
       <pre class="call" dir="ltr">
-        t().select.payment({paid()[0]})
+        t.select.payment({paid()[0]})
       </pre>
       <p class="output">{paid()[1]}</p>
       <Choice
@@ -85,7 +85,7 @@ export function SelectDemo(): Element {
           setRole(next);
         }}
       />
-      <p class="output">{t().select.role({ role: role() })}</p>
+      <p class="output">{t.select.role({ role: role() })}</p>
     </>
   );
 }

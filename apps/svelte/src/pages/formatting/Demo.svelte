@@ -6,8 +6,7 @@
 
   const CURRENCIES = ['EUR', 'USD', 'JPY', 'GBP'];
 
-  const messages = useParla([formatting]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([formatting]);
   const locales = useLocale();
   let amount = $state(1234.5);
   let currency = $state('EUR');

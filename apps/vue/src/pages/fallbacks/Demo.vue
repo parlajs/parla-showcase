@@ -11,7 +11,7 @@ const { locale } = useLocale();
 const { t } = await useParla([fallbacks]);
 const rows = computed(() => {
   const chain = [locale.value, ...(catalog.fallbacks?.[locale.value] ?? [])];
-  const texts = t.value.fallbacks;
+  const texts = t.fallbacks;
   return [
     { key: 'welcome', text: texts.welcome() },
     { key: 'cart', text: texts.cart() },

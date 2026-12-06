@@ -13,23 +13,21 @@ export function ChunkLog(props: { readonly onClose: () => void }): Element {
   const { locale } = useLocale();
   const state = fromStore(lab);
   return (
-    <section class="chunk-log" aria-label={t().shell.lab.log()} data-no-flash>
+    <section class="chunk-log" aria-label={t.shell.lab.log()} data-no-flash>
       <header>
-        <h2>{t().shell.lab.log()}</h2>
+        <h2>{t.shell.lab.log()}</h2>
         <button type="button" onClick={clearChunks}>
-          {t().shell.lab.clear()}
+          {t.shell.lab.clear()}
         </button>
         <button
           type="button"
           onClick={() => {
             props.onClose();
           }}>
-          {t().shell.lab.close()}
+          {t.shell.lab.close()}
         </button>
       </header>
-      <Show
-        when={state().chunks.length > 0}
-        fallback={<p class="muted">{t().shell.lab.empty()}</p>}>
+      <Show when={state().chunks.length > 0} fallback={<p class="muted">{t.shell.lab.empty()}</p>}>
         <ol dir="ltr">
           <For each={state().chunks.toReversed()} keyed={(chunk) => chunk.id}>
             {(chunk) => (
@@ -40,7 +38,7 @@ export function ChunkLog(props: { readonly onClose: () => void }): Element {
                 <span class="cause">{chunk().cause}</span>
                 <span class="ms">
                   {chunk().ms === undefined
-                    ? t().shell.lab.pending()
+                    ? t.shell.lab.pending()
                     : milliseconds(locale(), chunk().ms ?? 0)}
                 </span>
               </li>
@@ -48,7 +46,7 @@ export function ChunkLog(props: { readonly onClose: () => void }): Element {
           </For>
         </ol>
       </Show>
-      <p class="muted">{t().shell.lab.fallbacks({ count: state().fallbacksWhileSwitching })}</p>
+      <p class="muted">{t.shell.lab.fallbacks({ count: state().fallbacksWhileSwitching })}</p>
     </section>
   );
 }

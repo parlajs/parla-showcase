@@ -12,8 +12,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.plurals.title()}
-      intro={t().shell.pages.plurals.intro()}
+      title={t.shell.pages.plurals.title()}
+      intro={t.shell.pages.plurals.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         ...catalogSources('plurals-icu', locale()),

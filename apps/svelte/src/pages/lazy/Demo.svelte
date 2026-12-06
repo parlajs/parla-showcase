@@ -8,8 +8,7 @@
   import Account from './Account.svelte';
 
   // `lazy` was loaded by the route loader in `routes.ts`, so this never waits for a chunk.
-  const messages = useParla([lazy]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([lazy]);
   let open = $state(false);
 </script>
 

@@ -14,12 +14,12 @@ function Cart(): Element {
   const [count, setCount] = createSignal(2);
   return (
     <section class="card">
-      <h2>{t().checkout.title()}</h2>
-      <p class="output">{t().checkout.items({ count: count() })}</p>
+      <h2>{t.checkout.title()}</h2>
+      <p class="output">{t.checkout.items({ count: count() })}</p>
       <div class="row">
         <button
           type="button"
-          aria-label={t().checkout.remove()}
+          aria-label={t.checkout.remove()}
           onClick={() => {
             setCount((current) => Math.max(0, current - 1));
           }}>
@@ -27,18 +27,18 @@ function Cart(): Element {
         </button>
         <button
           type="button"
-          aria-label={t().checkout.add()}
+          aria-label={t.checkout.add()}
           onClick={() => {
             setCount((current) => current + 1);
           }}>
           +
         </button>
       </div>
-      <p>{t().checkout.total({ amount: count() * PRICE })}</p>
-      <p>{t().checkout.delivery({ date: delivery })}</p>
-      <p class="muted">{t().checkout.terms({ link: termsLink })}</p>
+      <p>{t.checkout.total({ amount: count() * PRICE })}</p>
+      <p>{t.checkout.delivery({ date: delivery })}</p>
+      <p class="muted">{t.checkout.terms({ link: termsLink })}</p>
       <button type="button" class="primary" disabled={count() === 0}>
-        {t().checkout.pay()}
+        {t.checkout.pay()}
       </button>
     </section>
   );
@@ -49,8 +49,8 @@ function Profile(): Element {
   const [place, setPlace] = createSignal(3);
   return (
     <section class="card">
-      <h2>{t().account.title()}</h2>
-      <p>{t().account.greeting({ name: 'Ada' })}</p>
+      <h2>{t.account.title()}</h2>
+      <p>{t.account.greeting({ name: 'Ada' })}</p>
       <p>
         <button
           type="button"
@@ -58,10 +58,10 @@ function Profile(): Element {
           onClick={() => {
             setPlace((current) => (current % 12) + 1);
           }}>
-          {t().account.rank({ place: place() })}
+          {t.account.rank({ place: place() })}
         </button>
       </p>
-      <p class="muted">{t().account.role({ role: 'member' })}</p>
+      <p class="muted">{t.account.role({ role: 'member' })}</p>
     </section>
   );
 }

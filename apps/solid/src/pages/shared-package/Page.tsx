@@ -12,8 +12,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.sharedPackage.title()}
-      intro={t().shell.pages.sharedPackage.intro()}
+      title={t.shell.pages.sharedPackage.title()}
+      intro={t.shell.pages.sharedPackage.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource(

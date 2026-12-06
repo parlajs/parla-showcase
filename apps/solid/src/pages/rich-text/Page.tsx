@@ -14,8 +14,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.richText.title()}
-      intro={t().shell.pages.richText.intro({ framework: adapters.solid.name })}
+      title={t.shell.pages.richText.title()}
+      intro={t.shell.pages.richText.intro({ framework: adapters.solid.name })}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource('parla.tsx', async () => import('../../parla.tsx?raw')),

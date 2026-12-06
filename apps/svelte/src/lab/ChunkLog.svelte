@@ -8,8 +8,7 @@
 
   /** Every chunk fetched this visit, newest first, with what asked for it. */
   const { onclose }: { onclose: () => void } = $props();
-  const messages = useParla([shell]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([shell]);
   const locales = useLocale();
   const labState = fromStore(lab);
 </script>

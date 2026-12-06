@@ -9,8 +9,7 @@
   }
 
   let { page = $bindable(), total }: Props = $props();
-  const messages = useParla([common]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([common]);
   const status = $derived(t.common.pager.status({ page, total }));
 </script>
 

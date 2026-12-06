@@ -13,8 +13,8 @@ export function Page(): Element {
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.fallbacks.title()}
-      intro={t().shell.pages.fallbacks.intro()}
+      title={t.shell.pages.fallbacks.title()}
+      intro={t.shell.pages.fallbacks.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         ...catalogSources('fallbacks', locale() === 'en' ? 'de' : locale()),

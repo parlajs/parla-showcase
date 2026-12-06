@@ -10,8 +10,7 @@
   import ChunkLog from './ChunkLog.svelte';
 
   const { children }: { children: Snippet } = $props();
-  const messages = useParla([shell]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([shell]);
   const locales = useLocale();
   const locale = $derived(locales.locale);
   const labState = fromStore(lab);

@@ -6,8 +6,7 @@
   const lastLogin = new Date(Date.now() - 26 * 60 * 60 * 1000);
 
   // Nothing loaded `account` yet: the first `await` waits until its chunk arrives.
-  const messages = useParla([account]);
-  const t = $derived(await messages.t);
+  const { t } = await useParla([account]);
 </script>
 
 <section class="card">
