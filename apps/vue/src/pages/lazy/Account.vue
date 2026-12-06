@@ -5,8 +5,8 @@ import { account } from '../../parla/namespaces/account.js';
 
 const lastLogin = new Date(Date.now() - 26 * 60 * 60 * 1000);
 
-// Nothing loaded `account` yet: `setup` waits until its chunk arrives.
-const { t } = await useParla([account]);
+// `<ParlaLoad>` in `Demo.vue` loaded `account` before this renders.
+const { t } = useParla([account]);
 </script>
 
 <template>

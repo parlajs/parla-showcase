@@ -2,7 +2,7 @@ import { countFallback } from '@showcase/kit/lab.ts';
 import { onSettled } from 'solid-js';
 import type { Element } from 'solid-js';
 
-/** A `<Loading>` fallback that counts itself when it shows during a locale switch. */
+/** A `<ParlaLoad>` fallback that counts itself when it shows during a locale switch. */
 export function LoadingNote(props: { readonly children: Element }): Element {
   onSettled(countFallback);
   return (

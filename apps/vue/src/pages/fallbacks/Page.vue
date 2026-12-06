@@ -10,7 +10,7 @@ import Scenario from '../../Scenario.vue';
 import Demo from './Demo.vue';
 
 const { locale } = useLocale();
-const { t } = await useParla([shell]);
+const { t } = useParla([shell]);
 const sources = computed(() => [
   fileSource('Demo.vue', async () => import('./Demo.vue?raw')),
   ...catalogSources('fallbacks', locale.value === 'en' ? 'de' : locale.value),

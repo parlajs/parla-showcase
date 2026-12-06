@@ -11,7 +11,7 @@ import { shell } from '../../parla/namespaces/shell.js';
 
 const framework = adapters.vue.name;
 
-const { t } = await useParla([shell]);
+const { t } = useParla([shell]);
 const cards = computed((): Array<[PageId, string, VNodeChild]> => {
   const { pages } = t.shell;
   return [

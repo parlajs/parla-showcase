@@ -5,7 +5,7 @@ import { ref } from 'vue';
 import { account } from '../../parla/namespaces/account.js';
 
 const place = ref(3);
-const { t } = await useParla([account]);
+const { t } = useParla([account]);
 </script>
 
 <template>

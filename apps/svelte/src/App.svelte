@@ -17,7 +17,7 @@
 
   const { name } = adapters.svelte;
 
-  const { t } = await useParla([shell, common]);
+  const { t } = useParla([shell, common]);
   const labState = fromStore(lab);
   const route = fromStore(router);
   const { id, page, pending } = $derived(route.current);

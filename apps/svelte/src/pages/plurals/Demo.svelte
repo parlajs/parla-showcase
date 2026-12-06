@@ -4,7 +4,7 @@
   import { pluralsIcu } from '../../parla/namespaces/pluralsIcu.js';
   import { pluralsMf2 } from '../../parla/namespaces/pluralsMf2.js';
 
-  const { t } = await useParla([pluralsIcu, pluralsMf2]);
+  const { t } = useParla([pluralsIcu, pluralsMf2]);
   const locales = useLocale();
   let count = $state(3);
   let place = $state(2);

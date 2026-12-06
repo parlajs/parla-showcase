@@ -6,7 +6,7 @@
   import { catalog } from '../../parla/catalog.js';
   import { fallbacks } from '../../parla/namespaces/fallbacks.js';
 
-  const { t } = await useParla([fallbacks]);
+  const { t } = useParla([fallbacks]);
   const locales = useLocale();
   const locale = $derived(locales.locale);
   const chain = $derived([locale, ...(catalog.fallbacks?.[locale] ?? [])]);

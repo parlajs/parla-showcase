@@ -2,7 +2,7 @@
 import { countFallback } from '@showcase/kit/lab.ts';
 import { onMounted } from 'vue';
 
-/** A `<Suspense>` fallback that counts itself when it shows during a locale switch. */
+/** A `<ParlaLoad>` fallback that counts itself when it shows during a locale switch. */
 onMounted(countFallback);
 </script>
 

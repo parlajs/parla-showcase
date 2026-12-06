@@ -1,5 +1,5 @@
-import { useParla } from '@parlajs/solid';
-import { createSignal, Loading, Show } from 'solid-js';
+import { ParlaLoad, useParla } from '@parlajs/solid';
+import { createSignal, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 
 import { LoadingNote } from '../../lab/LoadingNote.jsx';
@@ -8,7 +8,7 @@ import { lazy } from '../../parla/namespaces/lazy.js';
 
 const lastLogin = new Date(Date.now() - 26 * 60 * 60 * 1000);
 
-/** Nothing loaded `account` yet: the first read of `t` waits until its chunk arrives. */
+/** `<ParlaLoad>` below loads `account` before this renders. */
 function Account(): Element {
   const { t } = useParla([account]);
   return (
@@ -37,9 +37,11 @@ export function LazyDemo(): Element {
         {open() ? t.lazy.hide() : t.lazy.show()}
       </button>
       <Show when={open()}>
-        <Loading fallback={<LoadingNote>{t.lazy.suspending()}</LoadingNote>}>
+        <ParlaLoad
+          namespaces={[account]}
+          fallback={<LoadingNote>{t.lazy.suspending()}</LoadingNote>}>
           <Account />
-        </Loading>
+        </ParlaLoad>
       </Show>
       <p class="muted">{t.lazy.cached()}</p>
     </>

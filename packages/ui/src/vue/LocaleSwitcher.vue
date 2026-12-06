@@ -12,7 +12,7 @@ const { pending = null } = defineProps<{
 const emit = defineEmits<{ select: [locale: Locale] }>();
 
 const { locale, locales } = useLocale();
-const { t } = await useParla([common]);
+const { t } = useParla([common]);
 </script>
 
 <template>

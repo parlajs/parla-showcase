@@ -8,7 +8,7 @@
   const PARLA = 'https://github.com/parlajs/parla';
   const renewal = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
-  const { t } = await useParla([richText]);
+  const { t } = useParla([richText]);
 
   // Svelte has no element values: a callback returns its snippet and the children to render in it.
   const toLink = (children: Parts): Parts => ({ snippet: link, children });

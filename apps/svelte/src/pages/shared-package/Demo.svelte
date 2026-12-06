@@ -6,7 +6,7 @@
   const TOTAL = 12;
 
   // The package's own namespace object, used here as the app's own.
-  const { t } = await useParla([common]);
+  const { t } = useParla([common]);
   let page = $state(1);
 </script>
 

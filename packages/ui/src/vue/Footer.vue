@@ -8,7 +8,7 @@ import { common } from '../parla/namespaces/common.js';
 
 import { Rich } from './Rich.ts';
 
-const { t } = await useParla([common]);
+const { t } = useParla([common]);
 const link = (children: VNodeChild): VNodeChild => h('a', { href: PARLA_URL }, [children]);
 </script>
 

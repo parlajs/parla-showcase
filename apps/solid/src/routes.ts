@@ -21,7 +21,7 @@ export const routes: Routes<{ Page: Component }> = {
   select: { namespaces: [select], page: async () => import('./pages/select/Page.jsx') },
   formatting: { namespaces: [formatting], page: async () => import('./pages/formatting/Page.jsx') },
   richText: { namespaces: [richText], page: async () => import('./pages/rich-text/Page.jsx') },
-  // `account` is left out on purpose: the page's panel waits for it.
+  // `account` is left out on purpose: the page's `<ParlaLoad>` loads it.
   lazy: { namespaces: [lazy], page: async () => import('./pages/lazy/Page.jsx') },
   fallbacks: { namespaces: [fallbacks], page: async () => import('./pages/fallbacks/Page.jsx') },
   components: {

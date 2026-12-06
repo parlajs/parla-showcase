@@ -7,7 +7,7 @@
 
   import Rich from './Rich.svelte';
 
-  const { t } = await useParla([common]);
+  const { t } = useParla([common]);
 </script>
 
 {#snippet link(children: Parts)}<a href={PARLA_URL}><Rich value={children} /></a>{/snippet}

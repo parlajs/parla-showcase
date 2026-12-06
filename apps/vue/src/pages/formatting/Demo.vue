@@ -23,7 +23,7 @@ onUnmounted(() => {
   clearInterval(timer);
 });
 
-const { t } = await useParla([formatting]);
+const { t } = useParla([formatting]);
 </script>
 
 <template>

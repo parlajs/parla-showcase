@@ -35,7 +35,7 @@ function payment(t: Translations<typeof select>, method: Method): [call: string,
 
 const method = ref<Method>('card');
 const role = ref<(typeof ROLES)[number]>('member');
-const { t } = await useParla([select]);
+const { t } = useParla([select]);
 const paid = computed(() => payment(t, method.value));
 </script>
 

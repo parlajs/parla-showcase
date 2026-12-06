@@ -29,7 +29,8 @@ Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
   each `ns` imported from a `namespaces/<ns>.js` module: x18n reads nothing else.
 - **All apps behave the same**: change a page in all four, sharing what needs no framework in `packages/kit`.
 - **A page's behaviour change updates `e2e/tests`**: `pnpm build && pnpm test:e2e`.
-- **A page's namespaces go in its route's `namespaces`** (`routes.ts`), so it never suspends.
+- **A page's namespaces go in its route's `namespaces`** (`routes.ts`): Vue's and Svelte's `useParla`
+  throws for one not loaded, and React's and Solid's would wait. A part loaded later uses `<ParlaLoad>`.
 - **`packages/ui` pins each framework and its peers as its app does**: two copies would break context.
 - **Keys reach x18n as `ns:path.to.key`**.
 - **x18n reads React's usages only**: a key only another app uses is reported as unused, as a warning.

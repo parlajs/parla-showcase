@@ -13,7 +13,7 @@
 
   const { pending = null, onselect }: Props = $props();
   const locales = useLocale();
-  const { t } = await useParla([common]);
+  const { t } = useParla([common]);
 </script>
 
 <div class="picker locale-switcher">

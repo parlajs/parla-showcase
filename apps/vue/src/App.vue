@@ -21,7 +21,7 @@ const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
 
 const state = fromStore(lab);
 const route = fromStore(router);
-const { t } = await useParla([shell, common]);
+const { t } = useParla([shell, common]);
 const labels = computed<Record<PageId, string>>(() => ({
   home: t.shell.nav.home(),
   plurals: t.shell.nav.plurals(),
@@ -99,8 +99,7 @@ watchEffect(() => {
         </ul>
       </nav>
       <main class="main" :aria-busy="route.pending !== null">
-        <!-- Keeps the current page until the next one's `setup` settles. -->
-        <Suspense><component :is="route.page.default" :key="route.id" /></Suspense>
+        <component :is="route.page.default" :key="route.id" />
       </main>
     </div>
     <Footer />

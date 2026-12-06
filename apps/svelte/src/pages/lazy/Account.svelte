@@ -5,8 +5,8 @@
 
   const lastLogin = new Date(Date.now() - 26 * 60 * 60 * 1000);
 
-  // Nothing loaded `account` yet: the first `await` waits until its chunk arrives.
-  const { t } = await useParla([account]);
+  // `<ParlaLoad>` in `Demo.svelte` loaded `account` before this renders.
+  const { t } = useParla([account]);
 </script>
 
 <section class="card">

@@ -8,7 +8,7 @@ import { catalog } from '../../parla/catalog.js';
 import { fallbacks } from '../../parla/namespaces/fallbacks.js';
 
 const { locale } = useLocale();
-const { t } = await useParla([fallbacks]);
+const { t } = useParla([fallbacks]);
 const rows = computed(() => {
   const chain = [locale.value, ...(catalog.fallbacks?.[locale.value] ?? [])];
   const texts = t.fallbacks;

@@ -5,7 +5,7 @@ import type { account } from '../../parla/namespaces/account.js';
 import type { checkout } from '../../parla/namespaces/checkout.js';
 import type { select } from '../../parla/namespaces/select.js';
 
-// As `await useParla([checkout, select]).t` gives it.
+// As `useParla([checkout, select]).t` gives it.
 declare const t: Translations<typeof checkout | typeof select>;
 
 // A key that is not in the catalog.

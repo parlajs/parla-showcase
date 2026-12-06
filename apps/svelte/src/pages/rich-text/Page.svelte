@@ -9,7 +9,7 @@
 
   import Demo from './Demo.svelte';
 
-  const { t } = await useParla([shell]);
+  const { t } = useParla([shell]);
   const locales = useLocale();
   const sources = $derived([
     fileSource('Demo.svelte', async () => import('./Demo.svelte?raw')),

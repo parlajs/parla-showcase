@@ -3,7 +3,7 @@
 
   import { account } from '../../parla/namespaces/account.js';
 
-  const { t } = await useParla([account]);
+  const { t } = useParla([account]);
   let place = $state(3);
 </script>
 
