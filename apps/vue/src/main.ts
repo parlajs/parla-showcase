@@ -4,9 +4,9 @@ import { startLocaleSync } from '@showcase/kit/locale.ts';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { createApp } from 'vue';
 
+import App from './App.vue';
 import { parla } from './parla.ts';
 import { shell } from './parla/namespaces/shell.js';
-import Root from './Root.vue';
 import { router } from './router.ts';
 
 import '@showcase/kit/styles.css';
@@ -20,4 +20,4 @@ startLocaleSync(parla);
 startFlash(parla);
 // The shell's namespaces and the first page load before the first render, so nothing waits.
 await Promise.all([withCause('startup', async () => parla.load([shell, common])), router.start()]);
-createApp(Root).mount(root);
+createApp(App).use(parla).mount(root);
