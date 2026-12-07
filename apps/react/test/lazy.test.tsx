@@ -22,6 +22,23 @@ class Boundary extends Component<{ children: ReactNode }, { error?: Error }> {
   }
 }
 
+/** Holds the `account` download until the returned function lets it through. */
+function holdAccount(): () => Promise<void> {
+  const download = account.load.en;
+  let release: (() => void) | undefined;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  vi.spyOn(account.load, 'en').mockImplementation(async () => {
+    await released;
+    return download();
+  });
+  return async () => {
+    release?.();
+    await released;
+  };
+}
+
 const show = (): void => {
   fireEvent.click(screen.getByRole('button', { name: 'Show the account panel' }));
 };
@@ -37,18 +54,11 @@ test('a loaded namespace renders at once', () => {
   render(<LazyDemo />, { wrapper: WithParla });
   show();
   expect(screen.getByText('Welcome back, Ada!')).toBeTruthy();
+  expect(screen.queryByRole('status')).toBeNull();
 });
 
 test('<ParlaLoad> shows its fallback until the namespace loads', async () => {
-  const download = account.load.en;
-  let arrive: (() => void) | undefined;
-  const arrived = new Promise<void>((resolve) => {
-    arrive = resolve;
-  });
-  vi.spyOn(account.load, 'en').mockImplementation(async () => {
-    await arrived;
-    return download();
-  });
+  const release = holdAccount();
   const own = createTestParla({ own: true });
   await own.load([lazy]);
   render(
@@ -58,17 +68,14 @@ test('<ParlaLoad> shows its fallback until the namespace loads', async () => {
   );
   await showAndWait();
   expect(screen.getByRole('status').textContent).toContain('Suspending in useParla');
-  await act(async () => {
-    arrive?.();
-    await arrived;
-  });
+  await act(release);
   expect(await screen.findByText('Welcome back, Ada!')).toBeTruthy();
 });
 
 test('a failed download reaches the error boundary', async () => {
   vi.spyOn(account.load, 'en').mockRejectedValue(new Error('offline'));
   // React logs the error the boundary catches.
-  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
   const own = createTestParla({ own: true });
   await own.load([lazy]);
   render(
@@ -80,4 +87,5 @@ test('a failed download reaches the error boundary', async () => {
   );
   await showAndWait();
   expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'offline');
+  expect(logged).toHaveBeenCalledTimes(1);
 });

@@ -64,7 +64,7 @@ export default defineConfig({
     },
     {
       // `act(async …)` flushes a render that suspends, with nothing in it to await.
-      files: ['apps/react/test/**'],
+      files: ['apps/react/test/lazy.test.tsx'],
       rules: { 'typescript/require-await': 'off' },
     },
     {
