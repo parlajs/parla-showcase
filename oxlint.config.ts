@@ -37,7 +37,7 @@ export default defineConfig({
     },
     {
       // All browser code, so the hooks in `.ts` modules are checked too.
-      files: ['apps/react/src/**', 'packages/ui/src/react/**'],
+      files: ['apps/react/{src,test}/**', 'packages/ui/src/react/**'],
       ...reactConfig,
     },
     {
@@ -55,12 +55,17 @@ export default defineConfig({
     },
     {
       // tsgolint types what they import from a component as an error.
-      files: ['apps/{svelte,vue}/src/**/*.ts', 'packages/ui/src/{svelte,vue}/**/*.ts'],
+      files: ['apps/{svelte,vue}/{src,test}/**/*.ts', 'packages/ui/src/{svelte,vue}/**/*.ts'],
       rules: {
         'typescript/no-unsafe-argument': 'off',
         'typescript/no-unsafe-assignment': 'off',
         'typescript/no-unsafe-return': 'off',
       },
+    },
+    {
+      // `act(async …)` flushes a render that suspends, with nothing in it to await.
+      files: ['apps/react/test/**'],
+      rules: { 'typescript/require-await': 'off' },
     },
     {
       // A test's steps run in order.

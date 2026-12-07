@@ -5,5 +5,12 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web"
   },
-  "include": ["src", "../../packages/ui/src/solid", "vite.config.ts", "parla.config.ts"]
+  "include": [
+    "src",
+    "test",
+    "../../packages/ui/src/solid",
+    "vite.config.ts",
+    "parla.config.ts",
+    "vitest.config.ts"
+  ]
 }

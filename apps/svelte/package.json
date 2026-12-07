@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "parla build && svelte-check"
+    "typecheck": "parla build && svelte-check",
+    "test": "vitest run"
   },
   "dependencies": {
     "@parlajs/svelte": "^0.2.0",
@@ -17,8 +18,11 @@
   "devDependencies": {
     "@parlajs/compiler": "^0.2.0",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@testing-library/svelte": "5.4.2",
+    "jsdom": "31.0.1",
     "svelte-check": "4.7.8",
     "typescript": "6.0.3",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
   }
 }

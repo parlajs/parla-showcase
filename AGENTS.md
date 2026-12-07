@@ -4,7 +4,7 @@ Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
 
 ## Always
 
-- **Run `pnpm typecheck`, `pnpm check`, `pnpm lint` and `pnpm format:check` before handing work over.**
+- **Run `pnpm typecheck`, `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm format:check` before handing work over.**
 - **Never hand-edit `src/parla/`**: `parla build` writes it, in `packages/ui` first.
 - **Fix Parla bugs in `../parla`** and take them once released; never patch `node_modules`.
 - **Keep text short**; cut what code or a table shows.
@@ -29,6 +29,7 @@ Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
   each `ns` imported from a `namespaces/<ns>.js` module: x18n reads nothing else.
 - **All apps behave the same**: change a page in all four, sharing what needs no framework in `packages/kit`.
 - **A page's behaviour change updates `e2e/tests`**: `pnpm build && pnpm test:e2e`.
+- **A component's behaviour change updates its app's `test/`**: Vitest, every namespace loaded once in `test/parla`.
 - **A page's namespaces go in its route's `namespaces`** (`routes.ts`): Vue's and Svelte's `useParla`
   throws for one not loaded, and React's and Solid's would wait. A part loaded later uses `<ParlaLoad>`.
 - **`packages/ui` pins each framework and its peers as its app does**: two copies would break context.

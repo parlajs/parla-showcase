@@ -57,6 +57,9 @@ jobs:
       - name: Check catalogs
         run: pnpm run check
 
+      - name: Unit tests
+        run: pnpm run test
+
   e2e:
     name: End to end
 
