@@ -25,14 +25,13 @@ test('picking a locale switches every component, keys missing in it falling back
   ));
   expect(screen.getByText('Welcome to the store')).toBeTruthy();
 
-  // jsdom keeps the popover closed, so its buttons count as hidden.
-  fireEvent.click(screen.getByRole('button', { name: 'Italiano', hidden: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Italiano' }));
   await switching;
   expect(await screen.findByRole('button', { name: 'Italiano, Lingua' })).toBeTruthy();
   expect(screen.getByText('Benvenuto nel negozio')).toBeTruthy();
 
   // Spanish falls back to Italian.
-  fireEvent.click(screen.getByRole('button', { name: 'Español', hidden: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Español' }));
   await switching;
   expect(await screen.findByText('Te damos la bienvenida a la tienda')).toBeTruthy();
   expect(screen.getByText('Spedizione gratuita sopra i 50 euro')).toBeTruthy();

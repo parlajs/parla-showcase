@@ -7,6 +7,6 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     plugins: [svelteTesting()],
-    test: { environment: 'jsdom', restoreMocks: true },
+    test: { environment: 'happy-dom', restoreMocks: true },
   }),
 );
