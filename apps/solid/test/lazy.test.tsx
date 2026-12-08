@@ -1,6 +1,6 @@
 import { ParlaProvider } from '@parlajs/solid';
 import { fireEvent, render, screen } from '@solidjs/testing-library';
-import { Errored } from 'solid-js';
+import { Errored, flush } from 'solid-js';
 import { expect, test, vi } from 'vitest';
 
 import { LazyDemo } from '../src/pages/lazy/Demo.jsx';
@@ -26,14 +26,16 @@ function holdAccount(): () => Promise<void> {
   };
 }
 
+// Solid 2 applies an update at the next microtask, unless flushed.
 const show = (): void => {
   fireEvent.click(screen.getByRole('button', { name: 'Show the account panel' }));
+  flush();
 };
 
-test('a loaded namespace renders at once', async () => {
+test('a loaded namespace renders at once', () => {
   render(() => <LazyDemo />, { wrapper: WithParla });
   show();
-  expect(await screen.findByText('Welcome back, Ada!')).toBeTruthy();
+  expect(screen.getByText('Welcome back, Ada!')).toBeTruthy();
   expect(screen.queryByRole('status')).toBeNull();
 });
 

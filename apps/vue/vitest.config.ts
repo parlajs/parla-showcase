@@ -4,5 +4,7 @@ import viteConfig from './vite.config.ts';
 
 export default mergeConfig(
   viteConfig,
-  defineConfig({ test: { environment: 'happy-dom', restoreMocks: true } }),
+  defineConfig({
+    test: { environment: 'happy-dom', restoreMocks: true, setupFiles: ['test/setup.ts'] },
+  }),
 );

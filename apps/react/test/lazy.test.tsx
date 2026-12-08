@@ -70,6 +70,7 @@ test('<ParlaLoad> shows its fallback until the namespace loads', async () => {
   expect(screen.getByRole('status').textContent).toContain('Suspending in useParla');
   await act(release);
   expect(await screen.findByText('Welcome back, Ada!')).toBeTruthy();
+  expect(screen.queryByRole('status')).toBeNull();
 });
 
 test('a failed download reaches the error boundary', async () => {
@@ -87,5 +88,10 @@ test('a failed download reaches the error boundary', async () => {
   );
   await showAndWait();
   expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'offline');
-  expect(logged).toHaveBeenCalledTimes(1);
+  expect(logged).toHaveBeenCalledExactlyOnceWith(
+    expect.any(String),
+    new Error('offline'),
+    expect.stringContaining('<Gate>'),
+    expect.any(String),
+  );
 });
