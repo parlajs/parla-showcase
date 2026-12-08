@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "parla build && tsc"
+    "typecheck": "parla build && tsc",
+    "test": "vitest run"
   },
   "dependencies": {
     "@parlajs/solid": "^0.2.0",
@@ -17,8 +18,11 @@
   },
   "devDependencies": {
     "@parlajs/compiler": "^0.2.0",
+    "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
+    "happy-dom": "21.0.4",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
   }
 }

@@ -15,6 +15,7 @@
     "lint:fix": "oxlint --fix",
     "lint:knip": "knip",
     "preview": "pnpm --filter index preview",
+    "test": "pnpm --filter @showcase/ui build && pnpm --filter './apps/*' test",
     "test:e2e": "pnpm --filter e2e test"
   },
   "devDependencies": {
