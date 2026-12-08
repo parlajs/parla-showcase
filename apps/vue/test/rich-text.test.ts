@@ -1,17 +1,18 @@
+import { mount } from '@vue/test-utils';
 import { expect, test } from 'vitest';
 
 import Demo from '../src/pages/rich-text/Demo.vue';
 
-import { mountWithParla } from './parla.ts';
+import { parla } from './parla.ts';
 
 test('markup from createParla renders without a callback', () => {
-  const wrapper = mountWithParla(Demo);
+  const wrapper = mount(Demo, { global: { plugins: [parla] } });
   expect(wrapper.find('strong').text()).toBe('Ada');
   expect(wrapper.findAll('br')).toHaveLength(2);
 });
 
 test("a call's callbacks wrap their tags, nested ones too", () => {
-  const wrapper = mountWithParla(Demo);
+  const wrapper = mount(Demo, { global: { plugins: [parla] } });
   expect(wrapper.findAll('a').map((link) => link.text())).toEqual([
     'terms of use',
     'privacy policy',

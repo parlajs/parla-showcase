@@ -1,11 +1,12 @@
+import { mount } from '@vue/test-utils';
 import { expect, test } from 'vitest';
 
 import Demo from '../src/pages/components/Demo.vue';
 
-import { mountWithParla } from './parla.ts';
+import { parla } from './parla.ts';
 
 test('the cart pluralizes its count and formats the total', async () => {
-  const wrapper = mountWithParla(Demo);
+  const wrapper = mount(Demo, { global: { plugins: [parla] } });
   const items = (): string => wrapper.find('.output').text();
   const remove = wrapper.find('button[aria-label="Remove item"]');
   expect(items()).toBe('2 items in your cart');
@@ -18,13 +19,13 @@ test('the cart pluralizes its count and formats the total', async () => {
 });
 
 test('the terms link wraps its translated text', () => {
-  const link = mountWithParla(Demo).find('a');
+  const link = mount(Demo, { global: { plugins: [parla] } }).find('a');
   expect(link.text()).toBe('terms of sale');
   expect(link.attributes('href')).toBe('#/components');
 });
 
 test('the profile picks the ordinal and the select branch', async () => {
-  const wrapper = mountWithParla(Demo);
+  const wrapper = mount(Demo, { global: { plugins: [parla] } });
   const rank = wrapper.find('button.link');
   expect(rank.text()).toBe('You finished 3rd this month.');
   await rank.trigger('click');
