@@ -55,15 +55,15 @@ export function App(): Element {
             class="on-light"
             src={`${import.meta.env.BASE_URL}logo.svg`}
             alt="Parla"
-            width={101}
-            height={40}
+            width={319}
+            height={126}
           />
           <img
             class="on-dark"
             src={`${import.meta.env.BASE_URL}logo-dark.svg`}
             alt="Parla"
-            width={101}
-            height={40}
+            width={319}
+            height={126}
           />
         </a>
         <nav class="site-nav" aria-label="Parla">

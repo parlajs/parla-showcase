@@ -48,13 +48,13 @@ watchEffect(() => {
   <div class="app">
     <header class="site-bar">
       <a class="logo" :href="docsHref">
-        <img class="on-light" :src="`${BASE_URL}logo.svg`" alt="Parla" width="101" height="40" />
+        <img class="on-light" :src="`${BASE_URL}logo.svg`" alt="Parla" width="319" height="126" />
         <img
           class="on-dark"
           :src="`${BASE_URL}logo-dark.svg`"
           alt="Parla"
-          width="101"
-          height="40" />
+          width="319"
+          height="126" />
       </a>
       <nav class="site-nav" aria-label="Parla">
         <a :href="docsHref" data-label="Docs">Docs</a>
