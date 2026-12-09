@@ -1,3 +1,6 @@
+/* The docs' font. */
+@import '@fontsource-variable/geist';
+
 /* The apps' theme, the logo's blues on the docs' page; the index sets its own neutrals. */
 :root {
   color-scheme: light dark;
@@ -10,7 +13,7 @@
   --surface: light-dark(#eef3ff, #141f47);
   --line: light-dark(#d3ddf5, #2b3b74);
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
