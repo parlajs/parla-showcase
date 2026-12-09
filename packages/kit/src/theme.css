@@ -14,6 +14,9 @@
   --line: light-dark(#d3ddf5, #2b3b74);
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* As Starlight renders the docs' text. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   color: var(--ink);
   background: var(--paper);
 }

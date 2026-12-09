@@ -1,6 +1,9 @@
 /* The logo and the site's links, in the index's bar and in each app's header. */
 .logo img {
   display: block;
+  /* The logo's own width, as the docs size it. */
+  width: auto;
+  height: 40px;
 }
 :root[data-theme='dark'] .logo .on-light,
 :root:not([data-theme='dark']) .logo .on-dark {
@@ -15,7 +18,8 @@
   border-radius: 0.5rem;
   font-size: 0.95rem;
   text-decoration: none;
-  color: inherit;
+  /* The docs' header links: black or white, not the page's ink. */
+  color: light-dark(#000, #fff);
 }
 .site-nav a:hover {
   background: color-mix(in srgb, currentColor 9%, transparent);
@@ -33,6 +37,9 @@
   align-items: center;
   min-height: 4rem;
   padding: 0.25rem 24px;
+  /* The docs' header: its line-height, and a hairline only light mode shows. */
+  line-height: 1.625;
+  border-block-end: 1px solid light-dark(oklch(93.3% 0 0), transparent);
 }
 .site-bar .site-nav {
   margin-inline-start: auto;
@@ -43,7 +50,7 @@
   align-self: center;
   height: 1.625rem;
   margin-inline-start: 0.375rem;
-  border-inline-end: 1px solid var(--line);
+  border-inline-end: 1px solid light-dark(oklch(86.3% 0 0), oklch(29% 0 0));
 }
 /* Starlight's theme select, as the docs show it: its icons (MIT), sizes and spacing. */
 .theme-select {
@@ -102,7 +109,6 @@
     min-height: 3.5rem;
   }
   .logo img {
-    width: auto;
     height: 32px;
   }
 }
