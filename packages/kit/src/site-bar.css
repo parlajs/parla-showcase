@@ -2,6 +2,10 @@
 .logo img {
   display: block;
 }
+:root[data-theme='dark'] .logo .on-light,
+:root:not([data-theme='dark']) .logo .on-dark {
+  display: none;
+}
 .site-nav {
   display: flex;
   gap: 0.25rem;
@@ -27,11 +31,76 @@
   flex-wrap: wrap;
   gap: 12px 24px;
   align-items: center;
-  justify-content: space-between;
   padding: 16px 24px;
+}
+.site-bar .site-nav {
+  margin-inline-start: auto;
+}
+/* Starlight's theme select, as the docs show it: its icons (MIT), sizes and spacing. */
+.theme-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  --theme-icon: url('./icons/theme/auto.svg');
+}
+.theme-select:has([value='dark']:checked) {
+  --theme-icon: url('./icons/theme/dark.svg');
+}
+.theme-select:has([value='light']:checked) {
+  --theme-icon: url('./icons/theme/light.svg');
+}
+.theme-select::before,
+.theme-select::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: currentColor;
+}
+.theme-select::before {
+  inset-inline-start: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  mask: var(--theme-icon) center / contain no-repeat;
+}
+.theme-select::after {
+  inset-inline-end: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  mask: url('./icons/theme/caret.svg') center / contain no-repeat;
+}
+.theme-select select {
+  width: calc(6.25em + 1rem);
+  min-height: 0;
+  margin: 0 -0.5rem;
+  padding: 0.625rem 2rem 0.625rem 1.625rem;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+  background: none;
+  appearance: none;
+  cursor: pointer;
 }
 @media (max-width: 760px) {
   .site-bar {
     padding-inline: 16px;
+  }
+}
+/* A phone has room for the icon alone; the open list still names each choice. */
+@media (max-width: 30rem) {
+  .site-bar {
+    column-gap: 8px;
+  }
+  .theme-select select {
+    width: 1.875rem;
+    padding-inline-end: 0;
+    color: transparent;
+  }
+  .theme-select option {
+    color: CanvasText;
+  }
+  .theme-select::after {
+    display: none;
   }
 }

@@ -1,6 +1,7 @@
 import { createParla, direction } from '@parlajs/core';
 import type { Locale, Translations } from '@parlajs/core';
 import { localeLabel } from '@showcase/kit/locale.ts';
+import { setTheme, theme } from '@showcase/kit/theme.ts';
 
 import { startFrameworks } from './frameworks.ts';
 import { catalog } from './parla/catalog.js';
@@ -107,6 +108,16 @@ code.after(
   }),
 );
 code.replaceChildren(...codeOf(example, input.valueAsNumber));
+
+const themeSelect = element('theme') as HTMLSelectElement;
+const showTheme = (): void => {
+  themeSelect.value = theme.get();
+};
+showTheme();
+theme.subscribe(showTheme);
+themeSelect.addEventListener('change', () => {
+  setTheme(themeSelect.value);
+});
 
 const parla = createParla({ catalog });
 const bubbles = await Promise.all(

@@ -14,6 +14,13 @@
   color: var(--ink);
   background: var(--paper);
 }
+/* The reader's choice, shared with the docs: `theme.ts` sets it. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 /* Each framework's own color and icon (Simple Icons, CC0), on its app and in the index; `--tint` reads on white. */
 [data-framework='react'] {
   --framework: #61dafb;

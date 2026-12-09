@@ -5,6 +5,7 @@ import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
+import { setTheme, theme, themes } from '@showcase/kit/theme.ts';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { Footer, LocaleSwitcher } from '@showcase/ui/react';
 import { useEffect } from 'react';
@@ -23,6 +24,7 @@ export function App(): ReactNode {
   const { id, page, pending } = useStore(router, (state) => state);
   const { Page } = page;
   const switching = useStore(lab, (state) => state.switching);
+  const themeChoice = useStore(theme, (state) => state);
   const labels: Record<PageId, string> = {
     home: t.shell.nav.home(),
     plurals: t.shell.nav.plurals(),
@@ -45,13 +47,20 @@ export function App(): ReactNode {
     <div className="app">
       <header className="site-bar">
         <a className="logo" href={docsHref}>
-          <picture>
-            <source
-              media="(prefers-color-scheme: dark)"
-              srcSet={`${import.meta.env.BASE_URL}logo-dark.svg`}
-            />
-            <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Parla" width={101} height={40} />
-          </picture>
+          <img
+            className="on-light"
+            src={`${import.meta.env.BASE_URL}logo.svg`}
+            alt="Parla"
+            width={101}
+            height={40}
+          />
+          <img
+            className="on-dark"
+            src={`${import.meta.env.BASE_URL}logo-dark.svg`}
+            alt="Parla"
+            width={101}
+            height={40}
+          />
         </a>
         <nav className="site-nav" aria-label="Parla">
           <a href={docsHref}>Docs</a>
@@ -59,6 +68,20 @@ export function App(): ReactNode {
             Showcase
           </a>
         </nav>
+        <span className="theme-select">
+          <select
+            aria-label="Theme"
+            value={themeChoice}
+            onChange={({ target }) => {
+              setTheme(target.value);
+            }}>
+            {themes.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </span>
       </header>
       <LabBar>
         <div className="picker adapters">

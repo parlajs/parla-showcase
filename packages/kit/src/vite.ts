@@ -24,6 +24,15 @@ function chunkLog(): Plugin {
   };
 }
 
+/** Shows the stored theme from the first paint, as the docs' inline script does; `theme.ts` takes over. */
+export function themeScript(): Plugin {
+  const script = `try{const t=localStorage.getItem('starlight-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch{}`;
+  return {
+    name: 'showcase:theme',
+    transformIndexHtml: () => [{ tag: 'script', children: script, injectTo: 'head-prepend' }],
+  };
+}
+
 /** Relative to the folder of each Vite config in `apps/`. */
 export const publicDir = '../../packages/kit/public';
 
@@ -33,6 +42,6 @@ export const appConfig = (id: AdapterId, framework: PluginOption): UserConfig =>
   base: './',
   publicDir,
   build: { outDir: `../../dist/${id}`, emptyOutDir: true },
-  plugins: [parla(), chunkLog(), framework],
+  plugins: [parla(), chunkLog(), themeScript(), framework],
   server: { host: true, port: adapters[id].port, strictPort: true },
 });

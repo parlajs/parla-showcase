@@ -5,6 +5,7 @@ import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
+import { setTheme, theme, themes } from '@showcase/kit/theme.ts';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { Footer, LocaleSwitcher } from '@showcase/ui/solid';
 import { dynamic } from '@solidjs/web';
@@ -23,6 +24,7 @@ export function App(): Element {
   const { t } = useParla([shell, common]);
   const route = fromStore(router);
   const state = fromStore(lab);
+  const themeChoice = fromStore(theme);
   const Page = dynamic(createMemo(() => route().page.Page));
   const labels = createMemo<Record<PageId, string>>(() => ({
     home: t.shell.nav.home(),
@@ -49,13 +51,20 @@ export function App(): Element {
     <div class="app">
       <header class="site-bar">
         <a class="logo" href={docsHref}>
-          <picture>
-            <source
-              media="(prefers-color-scheme: dark)"
-              srcset={`${import.meta.env.BASE_URL}logo-dark.svg`}
-            />
-            <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Parla" width={101} height={40} />
-          </picture>
+          <img
+            class="on-light"
+            src={`${import.meta.env.BASE_URL}logo.svg`}
+            alt="Parla"
+            width={101}
+            height={40}
+          />
+          <img
+            class="on-dark"
+            src={`${import.meta.env.BASE_URL}logo-dark.svg`}
+            alt="Parla"
+            width={101}
+            height={40}
+          />
         </a>
         <nav class="site-nav" aria-label="Parla">
           <a href={docsHref}>Docs</a>
@@ -63,6 +72,16 @@ export function App(): Element {
             Showcase
           </a>
         </nav>
+        <span class="theme-select">
+          <select
+            aria-label="Theme"
+            value={themeChoice()}
+            onChange={({ currentTarget }) => {
+              setTheme(currentTarget.value);
+            }}>
+            <For each={themes}>{([value, label]) => <option value={value}>{label}</option>}</For>
+          </select>
+        </span>
       </header>
       <LabBar>
         <div class="picker adapters">

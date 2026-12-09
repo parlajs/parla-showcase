@@ -6,6 +6,7 @@
   import { switchLocale } from '@showcase/kit/locale.ts';
   import { pageHref, pageIds } from '@showcase/kit/pages.ts';
   import type { PageId } from '@showcase/kit/pages.ts';
+  import { setTheme, theme, themes } from '@showcase/kit/theme.ts';
   import { common } from '@showcase/ui/namespaces/common.js';
   import { Footer, LocaleSwitcher } from '@showcase/ui/svelte';
 
@@ -19,6 +20,7 @@
 
   const { t } = useParla([shell, common]);
   const labState = fromStore(lab);
+  const themeChoice = fromStore(theme);
   const route = fromStore(router);
   const { id, page, pending } = $derived(route.current);
   const Page = $derived(page.default);
@@ -44,18 +46,37 @@
 <div class="app">
   <header class="site-bar">
     <a class="logo" href={docsHref}>
-      <picture>
-        <source
-          media="(prefers-color-scheme: dark)"
-          srcset={`${import.meta.env.BASE_URL}logo-dark.svg`}
-        />
-        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Parla" width={101} height={40} />
-      </picture>
+      <img
+        class="on-light"
+        src={`${import.meta.env.BASE_URL}logo.svg`}
+        alt="Parla"
+        width={101}
+        height={40}
+      />
+      <img
+        class="on-dark"
+        src={`${import.meta.env.BASE_URL}logo-dark.svg`}
+        alt="Parla"
+        width={101}
+        height={40}
+      />
     </a>
     <nav class="site-nav" aria-label="Parla">
       <a href={docsHref}>Docs</a>
       <a href={indexHref} aria-current="true">Showcase</a>
     </nav>
+    <span class="theme-select">
+      <select
+        aria-label="Theme"
+        value={themeChoice.current}
+        onchange={({ currentTarget }) => {
+          setTheme(currentTarget.value);
+        }}>
+        {#each themes as [value, label] (value)}
+          <option {value}>{label}</option>
+        {/each}
+      </select>
+    </span>
   </header>
   <LabBar>
       <div class="picker adapters">

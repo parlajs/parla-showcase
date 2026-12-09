@@ -16,15 +16,20 @@
   <body>
     <header class="site-bar">
       <a class="logo" href="https://parlajs.github.io/parla/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg" />
-          <img src="/logo.svg" alt="Parla" width="101" height="40" />
-        </picture>
+        <img class="on-light" src="/logo.svg" alt="Parla" width="101" height="40" />
+        <img class="on-dark" src="/logo-dark.svg" alt="Parla" width="101" height="40" />
       </a>
       <nav class="site-nav" aria-label="Parla">
         <a href="https://parlajs.github.io/parla/">Docs</a>
         <a href="./" aria-current="page">Showcase</a>
       </nav>
+      <span class="theme-select">
+        <select id="theme" aria-label="Theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="auto">Auto</option>
+        </select>
+      </span>
     </header>
     <main>
       <section aria-labelledby="title">
