@@ -6,7 +6,7 @@
 :root {
   --ink: light-dark(#262626, #ededed);
   --muted: light-dark(#5f5f5f, #a6a6a6);
-  --paper: light-dark(#fcfcfc, #151515);
+  --paper: light-dark(#fafafa, #151515);
   --surface: light-dark(#fff, #202020);
   --line: light-dark(#e2e2e2, #323232);
   line-height: 1.5;
@@ -378,6 +378,10 @@ input[type='radio'] {
 @media (max-width: 40rem) {
   body {
     padding-inline: 1rem;
+  }
+  /* The bar keeps the docs' inset, not the page's. */
+  .site-bar {
+    margin-inline: -1rem;
   }
   .bubbles {
     --rows: 8;

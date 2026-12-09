@@ -14,12 +14,23 @@
   gap: 0.25rem;
 }
 .site-nav a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0.5rem 0.65rem;
   border-radius: 0.5rem;
   font-size: 0.95rem;
   text-decoration: none;
   /* The docs' header links: black or white, not the page's ink. */
   color: light-dark(#000, #fff);
+}
+/* A hidden bold label sizes each link, so marking the section moves none of them. */
+.site-nav a::after {
+  content: attr(data-label) / '';
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 650;
 }
 .site-nav a:hover {
   background: color-mix(in srgb, currentColor 9%, transparent);
@@ -98,15 +109,11 @@
   appearance: none;
   cursor: pointer;
 }
-@media (max-width: 760px) {
-  .site-bar {
-    padding-inline: 16px;
-  }
-}
 /* The docs' header below 50rem: shorter, with a smaller logo. */
 @media (max-width: 50rem) {
   .site-bar {
     min-height: 3.5rem;
+    padding-inline: 16px;
   }
   .logo img {
     height: 32px;
