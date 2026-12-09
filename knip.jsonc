@@ -5,6 +5,10 @@
     ".": { "entry": ["x18n.config.ts"] },
     "apps/*": { "entry": ["parla.config.ts"] },
     "packages/*": {},
+    "packages/kit": {
+      // Imported by theme.css: knip reads no CSS.
+      "ignoreDependencies": ["@fontsource-variable/geist"]
+    },
     "packages/ui": {
       "entry": ["parla.config.ts"],
       // Imported by what Solid's JSX compiles to.

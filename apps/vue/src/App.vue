@@ -6,6 +6,7 @@ import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
+import { setTheme, theme, themes } from '@showcase/kit/theme.ts';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { Footer, LocaleSwitcher } from '@showcase/ui/vue';
 import { computed, watchEffect } from 'vue';
@@ -17,9 +18,10 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.ts';
 
 const { name } = adapters.vue;
-const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
+const { BASE_URL } = import.meta.env;
 
 const state = fromStore(lab);
+const themeChoice = fromStore(theme);
 const route = fromStore(router);
 const { t } = useParla([shell, common]);
 const labels = computed<Record<PageId, string>>(() => ({
@@ -46,12 +48,26 @@ watchEffect(() => {
   <div class="app">
     <header class="site-bar">
       <a class="logo" :href="docsHref">
-        <img :src="logo" alt="Parla" width="101" height="40" />
+        <img class="on-light" :src="`${BASE_URL}logo.svg`" alt="Parla" width="101" height="40" />
+        <img
+          class="on-dark"
+          :src="`${BASE_URL}logo-dark.svg`"
+          alt="Parla"
+          width="101"
+          height="40" />
       </a>
       <nav class="site-nav" aria-label="Parla">
         <a :href="docsHref">Docs</a>
         <a :href="indexHref" aria-current="true">Showcase</a>
       </nav>
+      <span class="theme-select">
+        <select
+          aria-label="Theme"
+          :value="themeChoice"
+          @change="setTheme(($event.target as HTMLSelectElement).value)">
+          <option v-for="[value, label] in themes" :key="value" :value="value">{{ label }}</option>
+        </select>
+      </span>
     </header>
     <LabBar>
       <div class="picker adapters">

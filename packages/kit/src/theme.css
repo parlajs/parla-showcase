@@ -1,34 +1,48 @@
-/* The apps' theme, the logo's blues on navy; the index sets its own neutrals. */
+/* The docs' font. */
+@import '@fontsource-variable/geist';
+
+/* The apps' theme, the logo's blues on the docs' page; the index sets its own neutrals. */
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
   --blue: #2563eb;
-  --sky: #38bdf8;
-  --ink: #eef3ff;
-  --muted: #a9b8e0;
-  /* The index's dark page, so the two read as one site. */
-  --paper: #151515;
-  --surface: #141f47;
-  --line: #2b3b74;
+  --sky: light-dark(#0284c7, #38bdf8);
+  --ink: light-dark(#0f1a3d, #eef3ff);
+  --muted: light-dark(#4a5a85, #a9b8e0);
+  /* The index's page, so the two read as one site. */
+  --paper: light-dark(#fcfcfc, #151515);
+  --surface: light-dark(#eef3ff, #141f47);
+  --line: light-dark(#d3ddf5, #2b3b74);
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
-/* Each framework's own color and icon (Simple Icons, CC0), on its app and in the index. */
+/* The reader's choice, shared with the docs: `theme.ts` sets it. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+/* Each framework's own color and icon (Simple Icons, CC0), on its app and in the index; `--tint` reads on white. */
 [data-framework='react'] {
   --framework: #61dafb;
+  --tint: light-dark(#149eca, var(--framework));
   --icon: url('./icons/react.svg');
 }
 [data-framework='solid'] {
   --framework: #5b94e0;
+  --tint: light-dark(#4f88c6, var(--framework));
   --icon: url('./icons/solid.svg');
 }
 [data-framework='svelte'] {
   --framework: #ff6a3d;
+  --tint: light-dark(#ff3e00, var(--framework));
   --icon: url('./icons/svelte.svg');
 }
 [data-framework='vue'] {
   --framework: #42d392;
+  --tint: light-dark(#34a36f, var(--framework));
   --icon: url('./icons/vue.svg');
 }
 /* Each page's icon (Lucide, ISC), on its cards and in the nav. */

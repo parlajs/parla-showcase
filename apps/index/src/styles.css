@@ -4,27 +4,12 @@
 
 /* The docs' neutrals: the index opens from there. */
 :root {
-  color-scheme: light dark;
-  --sky: light-dark(#0284c7, #38bdf8);
   --ink: light-dark(#262626, #ededed);
   --muted: light-dark(#5f5f5f, #a6a6a6);
   --paper: light-dark(#fcfcfc, #151515);
   --surface: light-dark(#fff, #202020);
   --line: light-dark(#e2e2e2, #323232);
   line-height: 1.5;
-}
-/* The theme's colors are too light for icons on white. */
-[data-framework='react'] {
-  --tint: light-dark(#149eca, var(--framework));
-}
-[data-framework='solid'] {
-  --tint: light-dark(#4f88c6, var(--framework));
-}
-[data-framework='svelte'] {
-  --tint: light-dark(#ff3e00, var(--framework));
-}
-[data-framework='vue'] {
-  --tint: light-dark(#34a36f, var(--framework));
 }
 main {
   max-width: 73rem;

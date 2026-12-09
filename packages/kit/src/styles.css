@@ -3,23 +3,25 @@
 @import './cards.css';
 
 :root {
-  --accent: var(--framework);
-  --accent-ink: var(--paper);
+  --accent: var(--tint);
+  /* Framework colors are light: dark text on them, in both themes. */
+  --accent-ink: light-dark(#0a1128, var(--paper));
   --accent-soft: color-mix(in srgb, var(--framework) 25%, var(--paper));
-  --link: #93c5fd;
-  --code-bg: #0d1633;
-  --flash: #7a6410;
-  --warn: #f2b45c;
-  --warn-soft: #3a2c14;
-  --error: #ff9aa5;
-  --error-soft: #4a1b2e;
-  --tok-comment: #8fa2d8;
-  --tok-key: #c9b5ff;
-  --tok-number: #f5d38a;
-  --tok-string: #7ae0b8;
-  --tok-keyword: #ffb199;
-  --tok-t: #7dd3fc;
-  --typescript: #4a90e2;
+  --link: light-dark(#1d4ed8, #93c5fd);
+  --code-bg: light-dark(#f6f8fe, #0d1633);
+  --flash: light-dark(#fde68a, #7a6410);
+  --warn: light-dark(#8a5300, #f2b45c);
+  --warn-soft: light-dark(#fdf0d5, #3a2c14);
+  --error: light-dark(#b4233a, #ff9aa5);
+  --error-soft: light-dark(#fde4e8, #4a1b2e);
+  --shadow: light-dark(#0f1a3d26, #0008);
+  --tok-comment: light-dark(#5c6b94, #8fa2d8);
+  --tok-key: light-dark(#7c3aed, #c9b5ff);
+  --tok-number: light-dark(#0550ae, #f5d38a);
+  --tok-string: light-dark(#0f7a52, #7ae0b8);
+  --tok-keyword: light-dark(#cf222e, #ffb199);
+  --tok-t: light-dark(#0369a1, #7dd3fc);
+  --typescript: light-dark(#3178c6, #4a90e2);
   line-height: 1.5;
   accent-color: var(--accent);
 }
@@ -133,7 +135,7 @@ button[aria-selected='true'] {
   content: '';
   width: 20px;
   height: 20px;
-  background: var(--framework);
+  background: var(--tint);
   mask: var(--icon) center / contain no-repeat;
 }
 /* Panels anchored to their trigger. */
@@ -144,7 +146,7 @@ button[aria-selected='true'] {
   border: 1px solid var(--line);
   color: var(--ink);
   background: var(--surface);
-  box-shadow: 0 8px 24px #0008;
+  box-shadow: 0 8px 24px var(--shadow);
 }
 /* Without anchors, `inset: auto` leaves it below its button. */
 .picker [popover] {
@@ -211,7 +213,7 @@ button[aria-selected='true'] {
   width: 6px;
   height: 11px;
   margin-inline-start: auto;
-  border-color: var(--framework);
+  border-color: var(--tint);
 }
 .adapters li:last-child {
   margin-block-start: 6px;
@@ -230,7 +232,7 @@ button[aria-selected='true'] {
 .locale-switcher [popover] [aria-busy='true']::after {
   content: '';
   margin-inline-start: auto;
-  color: var(--framework);
+  color: var(--tint);
 }
 
 .lab-bar {
@@ -364,7 +366,7 @@ button[aria-selected='true'] {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+  box-shadow: 0 12px 32px var(--shadow);
 }
 .chunk-log header {
   display: flex;
@@ -814,7 +816,7 @@ button[aria-selected='true'] {
   height: 14px;
 }
 .framework-file::before {
-  background: var(--framework);
+  background: var(--tint);
   mask: var(--icon) center / contain no-repeat;
 }
 .ts-file::before {
