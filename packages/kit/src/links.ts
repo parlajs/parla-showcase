@@ -4,6 +4,7 @@ import { pageHref } from './pages.ts';
 import type { PageId } from './pages.ts';
 
 export const docsHref = 'https://parlajs.github.io/parla/';
+export const blogHref = `${docsHref}blog/`;
 
 // In dev, the host this page came from, so the links work from another device too.
 const devServer = (port: number): string => `${location.protocol}//${location.hostname}:${port}/`;
