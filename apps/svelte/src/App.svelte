@@ -44,7 +44,13 @@
 <div class="app">
   <header class="site-bar">
     <a class="logo" href={docsHref}>
-      <img src={`${import.meta.env.BASE_URL}logo-dark.svg`} alt="Parla" width={101} height={40} />
+      <picture>
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcset={`${import.meta.env.BASE_URL}logo-dark.svg`}
+        />
+        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Parla" width={101} height={40} />
+      </picture>
     </a>
     <nav class="site-nav" aria-label="Parla">
       <a href={docsHref}>Docs</a>

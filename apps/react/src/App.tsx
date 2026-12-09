@@ -45,12 +45,13 @@ export function App(): ReactNode {
     <div className="app">
       <header className="site-bar">
         <a className="logo" href={docsHref}>
-          <img
-            src={`${import.meta.env.BASE_URL}logo-dark.svg`}
-            alt="Parla"
-            width={101}
-            height={40}
-          />
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcSet={`${import.meta.env.BASE_URL}logo-dark.svg`}
+            />
+            <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Parla" width={101} height={40} />
+          </picture>
         </a>
         <nav className="site-nav" aria-label="Parla">
           <a href={docsHref}>Docs</a>

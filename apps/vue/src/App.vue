@@ -17,7 +17,7 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.ts';
 
 const { name } = adapters.vue;
-const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
+const { BASE_URL } = import.meta.env;
 
 const state = fromStore(lab);
 const route = fromStore(router);
@@ -46,7 +46,10 @@ watchEffect(() => {
   <div class="app">
     <header class="site-bar">
       <a class="logo" :href="docsHref">
-        <img :src="logo" alt="Parla" width="101" height="40" />
+        <picture>
+          <source media="(prefers-color-scheme: dark)" :srcset="`${BASE_URL}logo-dark.svg`" />
+          <img :src="`${BASE_URL}logo.svg`" alt="Parla" width="101" height="40" />
+        </picture>
       </a>
       <nav class="site-nav" aria-label="Parla">
         <a :href="docsHref">Docs</a>
