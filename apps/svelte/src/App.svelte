@@ -2,7 +2,7 @@
   import { useParla } from '@parlajs/svelte';
   import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
   import { lab } from '@showcase/kit/lab.ts';
-  import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
+  import { adapterHref, blogHref, docsHref, indexHref } from '@showcase/kit/links.ts';
   import { switchLocale } from '@showcase/kit/locale.ts';
   import { pageHref, pageIds } from '@showcase/kit/pages.ts';
   import type { PageId } from '@showcase/kit/pages.ts';
@@ -50,20 +50,21 @@
         class="on-light"
         src={`${import.meta.env.BASE_URL}logo.svg`}
         alt="Parla"
-        width={101}
-        height={40}
+        width={319}
+        height={126}
       />
       <img
         class="on-dark"
         src={`${import.meta.env.BASE_URL}logo-dark.svg`}
         alt="Parla"
-        width={101}
-        height={40}
+        width={319}
+        height={126}
       />
     </a>
     <nav class="site-nav" aria-label="Parla">
-      <a href={docsHref}>Docs</a>
-      <a href={indexHref} aria-current="true">Showcase</a>
+      <a href={docsHref} data-label="Docs">Docs</a>
+      <a href={indexHref} aria-current="true" data-label="Showcase">Showcase</a>
+      <a href={blogHref} data-label="Blog">Blog</a>
     </nav>
     <span class="theme-select">
       <select

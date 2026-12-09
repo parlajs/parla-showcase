@@ -9,11 +9,14 @@
   --ink: light-dark(#0f1a3d, #eef3ff);
   --muted: light-dark(#4a5a85, #a9b8e0);
   /* The index's page, so the two read as one site. */
-  --paper: light-dark(#fcfcfc, #151515);
+  --paper: light-dark(#fafafa, #151515);
   --surface: light-dark(#eef3ff, #141f47);
   --line: light-dark(#d3ddf5, #2b3b74);
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-family: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* As Starlight renders the docs' text. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   color: var(--ink);
   background: var(--paper);
 }
