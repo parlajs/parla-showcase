@@ -11,7 +11,7 @@
   gap: 0.25rem;
 }
 .site-nav a {
-  padding: 0.6rem 0.65rem;
+  padding: 0.5rem 0.65rem;
   border-radius: 0.5rem;
   font-size: 0.95rem;
   text-decoration: none;
@@ -25,13 +25,14 @@
   text-decoration: underline 2px var(--sky);
   text-underline-offset: 0.45em;
 }
-/* The bar spans the page, its content does not. */
+/* The bar spans the page, its content does not; as tall as the docs' header. */
 .site-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 24px;
   align-items: center;
-  padding: 16px 24px;
+  min-height: 4rem;
+  padding: 0.25rem 24px;
 }
 .site-bar .site-nav {
   margin-inline-start: auto;
@@ -85,6 +86,16 @@
 @media (max-width: 760px) {
   .site-bar {
     padding-inline: 16px;
+  }
+}
+/* The docs' header below 50rem: shorter, with a smaller logo. */
+@media (max-width: 50rem) {
+  .site-bar {
+    min-height: 3.5rem;
+  }
+  .logo img {
+    width: auto;
+    height: 32px;
   }
 }
 /* A phone has room for the icon alone; the open list still names each choice. */
