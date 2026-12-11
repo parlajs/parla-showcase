@@ -53,39 +53,39 @@ const { t } = useParla([formatting]);
   <ul class="values">
     <li>
       <code class="expr">t.formatting.price({ amount, currency })</code>
-      <span>{{ t.formatting.price({ amount, currency }) }}</span>
+      <span class="bubble">{{ t.formatting.price({ amount, currency }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.distance({ km: 42.195 })</code>
-      <span>{{ t.formatting.distance({ km: 42.195 }) }}</span>
+      <span class="bubble">{{ t.formatting.distance({ km: 42.195 }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.speed({ kmh: 129.7 })</code>
-      <span>{{ t.formatting.speed({ kmh: 129.7 }) }}</span>
+      <span class="bubble">{{ t.formatting.speed({ kmh: 129.7 }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.share({ ratio: 0.2563 })</code>
-      <span>{{ t.formatting.share({ ratio: 0.2563 }) }}</span>
+      <span class="bubble">{{ t.formatting.share({ ratio: 0.2563 }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.views({ views: 1_284_000 })</code>
-      <span>{{ t.formatting.views({ views: 1_284_000 }) }}</span>
+      <span class="bubble">{{ t.formatting.views({ views: 1_284_000 }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.date({ when: now })</code>
-      <span>{{ t.formatting.date({ when: now }) }}</span>
+      <span class="bubble">{{ t.formatting.date({ when: now }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.time({ when: now })</code>
-      <span>{{ t.formatting.time({ when: now }) }}</span>
+      <span class="bubble">{{ t.formatting.time({ when: now }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.datetime({ when: now })</code>
-      <span>{{ t.formatting.datetime({ when: now }) }}</span>
+      <span class="bubble">{{ t.formatting.datetime({ when: now }) }}</span>
     </li>
     <li>
       <code class="expr">t.formatting.relative({ days })</code>
-      <span>{{ t.formatting.relative({ days }) }}</span>
+      <span class="bubble">{{ t.formatting.relative({ days }) }}</span>
     </li>
   </ul>
 </template>

@@ -27,7 +27,7 @@ export function FallbacksDemo(): Element {
         {(row) => (
           <li class="fallback-row">
             <code class="expr">{`t.fallbacks.${row().key}()`}</code>
-            <span>{row().text}</span>
+            <span class="bubble">{row().text}</span>
             <Show
               when={row().source === locale()}
               fallback={
