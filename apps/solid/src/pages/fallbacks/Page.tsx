@@ -1,5 +1,5 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { FALLBACKS_BUILD } from '@showcase/kit/catalogs.ts';
+import { FALLBACKS_BUILD, FALLBACKS_NOTE } from '@showcase/kit/catalogs.ts';
 import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { Element } from 'solid-js';
 
@@ -21,7 +21,7 @@ export function Page(): Element {
       ]}>
       <FallbacksDemo />
       <pre class="terminal" dir="ltr" translate="no">
-        <span class="prompt">$ parla build</span>
+        <span class="prompt">{`${FALLBACKS_NOTE}\n$ parla build`}</span>
         {'\n'}
         {FALLBACKS_BUILD}
       </pre>

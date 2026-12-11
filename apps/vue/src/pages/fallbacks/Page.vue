@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
-import { FALLBACKS_BUILD } from '@showcase/kit/catalogs.ts';
+import { FALLBACKS_BUILD, FALLBACKS_NOTE } from '@showcase/kit/catalogs.ts';
 import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import { computed } from 'vue';
 
@@ -26,6 +26,6 @@ const sources = computed(() => [
     <pre
       class="terminal"
       dir="ltr"
-      translate="no"><span class="prompt">$ parla build</span>{{ '\n' }}{{ FALLBACKS_BUILD }}</pre>
+      translate="no"><span class="prompt">{{ FALLBACKS_NOTE }}{{ '\n' }}$ parla build</span>{{ '\n' }}{{ FALLBACKS_BUILD }}</pre>
   </Scenario>
 </template>
