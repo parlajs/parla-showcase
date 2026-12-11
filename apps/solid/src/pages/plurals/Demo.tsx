@@ -31,8 +31,8 @@ export function PluralsDemo(): Element {
   return (
     <>
       <div class="controls" dir="ltr">
-        <label>
-          <code>count = {count()}</code>
+        <label class="slider">
+          <code>count</code>
           <input
             type="range"
             min={0}
@@ -42,9 +42,10 @@ export function PluralsDemo(): Element {
               setCount(event.currentTarget.valueAsNumber);
             }}
           />
+          <code>{count()}</code>
         </label>
-        <label>
-          <code>place = {place()}</code>
+        <label class="slider">
+          <code>place</code>
           <input
             type="range"
             min={1}
@@ -54,6 +55,7 @@ export function PluralsDemo(): Element {
               setPlace(event.currentTarget.valueAsNumber);
             }}
           />
+          <code>{place()}</code>
         </label>
       </div>
       <table class="compare">

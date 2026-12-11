@@ -22,10 +22,28 @@
 
 <ul class="values">
   <!-- `strong`, `br` and `code` come from `createParla({ markup })`. -->
-  <li><Rich value={t.richText.welcome({ name: 'Ada' })} /></li>
-  <li><Rich value={t.richText.address()} /></li>
-  <li><Rich value={t.richText.terms({ terms: toLink, privacy: toLink })} /></li>
-  <li><Rich value={t.richText.nested({ link: toLink })} /></li>
-  <li><Rich value={t.richText.plan({ plan: 'Pro', date: renewal, badge: toBadge })} /></li>
-  <li><Rich value={t.richText.shortcut({ kbd: toKbd })} /></li>
+  <li>
+    <code class="expr">{"t.richText.welcome({ name: 'Ada' })"}</code>
+    <span><Rich value={t.richText.welcome({ name: 'Ada' })} /></span>
+  </li>
+  <li>
+    <code class="expr">{"t.richText.address()"}</code>
+    <span><Rich value={t.richText.address()} /></span>
+  </li>
+  <li>
+    <code class="expr">{"t.richText.terms({ terms: toLink, privacy: toLink })"}</code>
+    <span><Rich value={t.richText.terms({ terms: toLink, privacy: toLink })} /></span>
+  </li>
+  <li>
+    <code class="expr">{"t.richText.nested({ link: toLink })"}</code>
+    <span><Rich value={t.richText.nested({ link: toLink })} /></span>
+  </li>
+  <li>
+    <code class="expr">{"t.richText.plan({ plan: 'Pro', date: renewal, badge: toBadge })"}</code>
+    <span><Rich value={t.richText.plan({ plan: 'Pro', date: renewal, badge: toBadge })} /></span>
+  </li>
+  <li>
+    <code class="expr">{"t.richText.shortcut({ kbd: toKbd })"}</code>
+    <span><Rich value={t.richText.shortcut({ kbd: toKbd })} /></span>
+  </li>
 </ul>

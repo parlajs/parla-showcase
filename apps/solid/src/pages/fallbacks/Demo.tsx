@@ -26,7 +26,7 @@ export function FallbacksDemo(): Element {
       <For each={rows()} keyed={(row) => row.key}>
         {(row) => (
           <li class="fallback-row">
-            <code dir="ltr">{row().key}</code>
+            <code class="expr">{`t.fallbacks.${row().key}()`}</code>
             <span>{row().text}</span>
             <Show
               when={row().source === locale()}

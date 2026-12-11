@@ -17,13 +17,15 @@ const { t } = useParla([pluralsIcu, pluralsMf2]);
 
 <template>
   <div class="controls" dir="ltr">
-    <label>
-      <code>count = {{ count }}</code>
+    <label class="slider">
+      <code>count</code>
       <input v-model.number="count" type="range" min="0" max="30" />
+      <code>{{ count }}</code>
     </label>
-    <label>
-      <code>place = {{ place }}</code>
+    <label class="slider">
+      <code>place</code>
       <input v-model.number="place" type="range" min="1" max="30" />
+      <code>{{ place }}</code>
     </label>
   </div>
   <table class="compare">

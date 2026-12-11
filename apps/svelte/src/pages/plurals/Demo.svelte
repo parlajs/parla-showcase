@@ -22,13 +22,15 @@
 {/snippet}
 
 <div class="controls" dir="ltr">
-  <label>
-    <code>count = {count}</code>
+  <label class="slider">
+    <code>count</code>
     <input type="range" min={0} max={30} bind:value={count} />
+    <code>{count}</code>
   </label>
-  <label>
-    <code>place = {place}</code>
+  <label class="slider">
+    <code>place</code>
     <input type="range" min={1} max={30} bind:value={place} />
+    <code>{place}</code>
   </label>
 </div>
 <table class="compare">
