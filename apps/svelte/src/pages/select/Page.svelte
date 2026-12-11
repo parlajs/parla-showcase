@@ -12,7 +12,6 @@
   const locales = useLocale();
   const sources = $derived([
     fileSource('Demo.svelte', async () => import('./Demo.svelte?raw')),
-    fileSource('Choice.svelte', async () => import('./Choice.svelte?raw')),
     typesSource('select'),
     ...catalogSources('select', locales.locale),
   ]);

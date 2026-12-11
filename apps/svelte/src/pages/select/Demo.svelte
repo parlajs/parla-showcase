@@ -4,42 +4,51 @@
 
   import { select } from '../../parla/namespaces/select.js';
 
-  import Choice from './Choice.svelte';
-
-  const METHODS = ['card', 'transfer', 'cash', 'voucher'] as const;
-  const ROLES = ['admin', 'member', 'other'] as const;
+  const METHODS = ['card', 'transfer', 'cash'] as const;
+  const ROLES = ['admin', 'member'] as const;
 
   type Method = (typeof METHODS)[number];
 
-  /** Each key takes only its own params; any other string needs them all. */
-  function payment(t: Translations<typeof select>, method: Method): [call: string, text: string] {
+  /** Each key takes only its own params. */
+  function payment(
+    t: Translations<typeof select>,
+    { method, last4, reference }: { method: Method; last4: string; reference: string },
+  ): string {
     if (method === 'card') {
-      return ["{ method: 'card', last4: '4242' }", t.select.payment({ method, last4: '4242' })];
+      return t.select.payment({ method, last4 });
     }
     if (method === 'transfer') {
-      return [
-        "{ method: 'transfer', reference: 'INV-2048' }",
-        t.select.payment({ method, reference: 'INV-2048' }),
-      ];
+      return t.select.payment({ method, reference });
     }
-    if (method === 'cash') {
-      return ["{ method: 'cash' }", t.select.payment({ method })];
-    }
-    // An unlisted literal is a type error; as a `string`, `voucher` reaches `*`.
-    return [
-      "{ method: 'voucher' as string, last4: '', reference: '' }",
-      t.select.payment({ method: method as string, last4: '', reference: '' }),
-    ];
+    return t.select.payment({ method });
   }
 
   const { t } = useParla([select]);
   let method = $state<Method>('card');
-  let role = $state<(typeof ROLES)[number]>('member');
-  const [call, text] = $derived(payment(t, method));
+  let last4 = $state('4242');
+  let reference = $state('INV-2048');
+  let role = $state('member');
 </script>
 
-<Choice name="method" options={METHODS} bind:value={method} />
-<pre class="call" dir="ltr">t.select.payment({call})</pre>
-<p class="output">{text}</p>
-<Choice name="role" options={ROLES} bind:value={role} />
-<p class="output">{t.select.role({ role })}</p>
+<div class="call">
+  {'t.select.payment({ method: '}<span class="quoted"
+    ><select aria-label="method" bind:value={method}
+      >{#each METHODS as option (option)}<option>{option}</option>{/each}</select
+    ></span
+  >{#if method === 'card'}, last4: <span class="quoted"
+      ><input aria-label="last4" bind:value={last4} /></span
+    >{:else if method === 'transfer'}, reference: <span class="quoted"
+      ><input aria-label="reference" bind:value={reference} /></span
+    >{/if}{' })'}
+</div>
+<p class="output bubble">{payment(t, { method, last4, reference })}</p>
+<div class="call">
+  <span class="tok-comment">{"// 'admin', 'member', or any other string"}</span>
+  {'t.select.role({ role: '}<span class="quoted"
+    ><input aria-label="role" list="roles" bind:value={role} /></span
+  >{' })'}
+  <datalist id="roles">
+    {#each ROLES as option (option)}<option value={option}></option>{/each}
+  </datalist>
+</div>
+<p class="output bubble">{t.select.role({ role })}</p>

@@ -23,14 +23,18 @@ for (const adapter of adapterIds) {
     test('select picks the branch', async ({ demo, open }) => {
       await open(adapter, 'select');
       await expect(demo.getByText('Paid with the card ending in 4242')).toBeVisible();
-      await demo.getByRole('radio', { name: 'transfer' }).click();
-      await expect(demo.getByText('Paid by bank transfer, reference INV-2048')).toBeVisible();
-      await demo.getByRole('radio', { name: 'cash' }).click();
+      await demo.getByRole('textbox', { name: 'last4' }).fill('1881');
+      await expect(demo.getByText('Paid with the card ending in 1881')).toBeVisible();
+      await demo.getByRole('combobox', { name: 'method' }).selectOption('transfer');
+      await demo.getByRole('textbox', { name: 'reference' }).fill('INV-7');
+      await expect(demo.getByText('Paid by bank transfer, reference INV-7')).toBeVisible();
+      await demo.getByRole('combobox', { name: 'method' }).selectOption('cash');
       await expect(demo.getByText('Pay in cash on delivery')).toBeVisible();
-      await demo.getByRole('radio', { name: 'voucher' }).click();
-      await expect(demo.getByText('Payment pending')).toBeVisible();
-      await demo.getByRole('radio', { name: 'admin' }).click();
+      const role = demo.getByRole('combobox', { name: 'role' });
+      await role.fill('admin');
       await expect(demo.getByText('You can manage the team')).toBeVisible();
+      await role.fill('guest');
+      await expect(demo.getByText('You have read-only access')).toBeVisible();
     });
 
     test('numbers follow the input and the locale', async ({ demo, open, page }) => {
