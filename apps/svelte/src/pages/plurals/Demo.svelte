@@ -21,36 +21,43 @@
   </span>
 {/snippet}
 
-<div class="controls" dir="ltr">
-  <label class="slider">
-    <code>count</code>
-    <input type="range" min={0} max={30} bind:value={count} />
-    <code>{count}</code>
-  </label>
-  <label class="slider">
-    <code>place</code>
-    <input type="range" min={1} max={30} bind:value={place} />
-    <code>{place}</code>
-  </label>
-</div>
-<table class="compare">
-  <thead>
-    <tr>
-      <th></th>
-      <th>ICU</th>
-      <th>MF2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th><code>files</code> {@render categories(cardinal, count)}</th>
-      <td><span class="bubble">{t.pluralsIcu.files({ count })}</span></td>
-      <td><span class="bubble">{t.pluralsMf2.files({ count })}</span></td>
-    </tr>
-    <tr>
-      <th><code>place</code> {@render categories(ordinal, place)}</th>
-      <td><span class="bubble">{t.pluralsIcu.place({ place })}</span></td>
-      <td><span class="bubble">{t.pluralsMf2.place({ place })}</span></td>
-    </tr>
-  </tbody>
-</table>
+<!-- A param's field, shared by its ICU and MF2 rows. -->
+{#snippet countField()}
+  <input
+    type="number"
+    min={0}
+    aria-label="count"
+    bind:value={() => count, (value) => (count = Math.max(0, value ?? 0))}
+  />
+{/snippet}
+{#snippet placeField()}
+  <input
+    type="number"
+    min={1}
+    aria-label="place"
+    bind:value={() => place, (value) => (place = Math.max(1, value ?? 0))}
+  />
+{/snippet}
+
+<ul class="values">
+  <li>
+    <code class="expr">{'t.pluralsIcu.files({ count: '}{@render countField()}{' })'}</code>
+    <span class="bubble">{t.pluralsIcu.files({ count })}</span>
+    {@render categories(cardinal, count)}
+  </li>
+  <li>
+    <code class="expr">{'t.pluralsMf2.files({ count: '}{@render countField()}{' })'}</code>
+    <span class="bubble">{t.pluralsMf2.files({ count })}</span>
+    {@render categories(cardinal, count)}
+  </li>
+  <li>
+    <code class="expr">{'t.pluralsIcu.place({ place: '}{@render placeField()}{' })'}</code>
+    <span class="bubble">{t.pluralsIcu.place({ place })}</span>
+    {@render categories(ordinal, place)}
+  </li>
+  <li>
+    <code class="expr">{'t.pluralsMf2.place({ place: '}{@render placeField()}{' })'}</code>
+    <span class="bubble">{t.pluralsMf2.place({ place })}</span>
+    {@render categories(ordinal, place)}
+  </li>
+</ul>

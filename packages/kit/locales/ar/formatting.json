@@ -7,10 +7,5 @@
   "date": "اليوم هو {$when :date style=full}",
   "time": "الساعة الآن {$when :time precision=second}",
   "datetime": "آخر تحديث {$when :datetime dateStyle=medium timeStyle=short}",
-  "relative": "الاستحقاق {$days :relative unit=day}",
-  "input": {
-    "amount": "المبلغ",
-    "currency": "العملة",
-    "days": "عدد الأيام من اليوم"
-  }
+  "relative": "الاستحقاق {$days :relative unit=day}"
 }

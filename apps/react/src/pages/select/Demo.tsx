@@ -41,73 +41,77 @@ export function SelectDemo(): ReactNode {
   const [role, setRole] = useState('member');
 
   return (
-    <>
-      <div className="call">
-        {'t.select.payment({ method: '}
-        <span className="quoted">
-          <select
-            aria-label="method"
-            value={method}
-            onChange={(event) => {
-              setMethod(METHODS[event.target.selectedIndex] ?? 'card');
-            }}>
-            {METHODS.map((option) => (
-              <option key={option}>{option}</option>
+    <ul className="values">
+      <li>
+        <code className="expr">
+          {'t.select.payment({ method: '}
+          <span className="quoted">
+            <select
+              aria-label="method"
+              value={method}
+              onChange={(event) => {
+                setMethod(METHODS[event.target.selectedIndex] ?? 'card');
+              }}>
+              {METHODS.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </span>
+          {method === 'card' && (
+            <>
+              , last4:{' '}
+              <span className="quoted">
+                <input
+                  aria-label="last4"
+                  value={last4}
+                  onChange={(event) => {
+                    setLast4(event.target.value);
+                  }}
+                />
+              </span>
+            </>
+          )}
+          {method === 'transfer' && (
+            <>
+              , reference:{' '}
+              <span className="quoted">
+                <input
+                  aria-label="reference"
+                  value={reference}
+                  onChange={(event) => {
+                    setReference(event.target.value);
+                  }}
+                />
+              </span>
+            </>
+          )}
+          {' })'}
+        </code>
+        <span className="bubble">{payment({ t, method, last4, reference })}</span>
+      </li>
+      <li>
+        <code className="expr">
+          <span className="tok-comment">{ROLE_VALUES}</span>
+          {'t.select.role({ role: '}
+          <span className="quoted">
+            <input
+              aria-label="role"
+              list="roles"
+              value={role}
+              onChange={(event) => {
+                setRole(event.target.value);
+              }}
+            />
+          </span>
+          {' })'}
+          <datalist id="roles">
+            {ROLES.map((option) => (
+              <option key={option} value={option} />
             ))}
-          </select>
-        </span>
-        {method === 'card' && (
-          <>
-            , last4:{' '}
-            <span className="quoted">
-              <input
-                aria-label="last4"
-                value={last4}
-                onChange={(event) => {
-                  setLast4(event.target.value);
-                }}
-              />
-            </span>
-          </>
-        )}
-        {method === 'transfer' && (
-          <>
-            , reference:{' '}
-            <span className="quoted">
-              <input
-                aria-label="reference"
-                value={reference}
-                onChange={(event) => {
-                  setReference(event.target.value);
-                }}
-              />
-            </span>
-          </>
-        )}
-        {' })'}
-      </div>
-      <p className="output bubble">{payment({ t, method, last4, reference })}</p>
-      <div className="call">
-        <span className="tok-comment">{ROLE_VALUES}</span>
-        {'t.select.role({ role: '}
-        <span className="quoted">
-          <input
-            aria-label="role"
-            list="roles"
-            value={role}
-            onChange={(event) => {
-              setRole(event.target.value);
-            }}
-          />
-        </span>
-        {' })'}
-        <datalist id="roles">
-          {ROLES.map((option) => (
-            <option key={option} value={option} />
-          ))}
-        </datalist>
-      </div>
-      <p className="output bubble">{t.select.role({ role })}</p>
-    </>
+          </datalist>
+        </code>
+        <span className="bubble">{t.select.role({ role })}</span>
+      </li>
+    </ul>
   );
 }

@@ -27,70 +27,68 @@ export function PluralsDemo(): Element {
   const [place, setPlace] = createSignal(2);
   const cardinal = createMemo(() => new Intl.PluralRules(locale()));
   const ordinal = createMemo(() => new Intl.PluralRules(locale(), { type: 'ordinal' }));
+  // A JSX element is one DOM node: each row needs its own field.
+  const countField = (): Element => (
+    <input
+      type="number"
+      min={0}
+      aria-label="count"
+      value={count()}
+      onInput={(event) => {
+        setCount(Math.max(0, event.currentTarget.valueAsNumber || 0));
+      }}
+    />
+  );
+  const placeField = (): Element => (
+    <input
+      type="number"
+      min={1}
+      aria-label="place"
+      value={place()}
+      onInput={(event) => {
+        setPlace(Math.max(1, event.currentTarget.valueAsNumber || 0));
+      }}
+    />
+  );
 
   return (
-    <>
-      <div class="controls" dir="ltr">
-        <label class="slider">
-          <code>count</code>
-          <input
-            type="range"
-            min={0}
-            max={30}
-            value={count()}
-            onInput={(event) => {
-              setCount(event.currentTarget.valueAsNumber);
-            }}
-          />
-          <code>{count()}</code>
-        </label>
-        <label class="slider">
-          <code>place</code>
-          <input
-            type="range"
-            min={1}
-            max={30}
-            value={place()}
-            onInput={(event) => {
-              setPlace(event.currentTarget.valueAsNumber);
-            }}
-          />
-          <code>{place()}</code>
-        </label>
-      </div>
-      <table class="compare">
-        <thead>
-          <tr>
-            <th />
-            <th>ICU</th>
-            <th>MF2</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>
-              <code>files</code> <Categories rules={cardinal()} value={count()} />
-            </th>
-            <td>
-              <span class="bubble">{t.pluralsIcu.files({ count: count() })}</span>
-            </td>
-            <td>
-              <span class="bubble">{t.pluralsMf2.files({ count: count() })}</span>
-            </td>
-          </tr>
-          <tr>
-            <th>
-              <code>place</code> <Categories rules={ordinal()} value={place()} />
-            </th>
-            <td>
-              <span class="bubble">{t.pluralsIcu.place({ place: place() })}</span>
-            </td>
-            <td>
-              <span class="bubble">{t.pluralsMf2.place({ place: place() })}</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </>
+    <ul class="values">
+      <li>
+        <code class="expr">
+          {'t.pluralsIcu.files({ count: '}
+          {countField()}
+          {' })'}
+        </code>
+        <span class="bubble">{t.pluralsIcu.files({ count: count() })}</span>
+        <Categories rules={cardinal()} value={count()} />
+      </li>
+      <li>
+        <code class="expr">
+          {'t.pluralsMf2.files({ count: '}
+          {countField()}
+          {' })'}
+        </code>
+        <span class="bubble">{t.pluralsMf2.files({ count: count() })}</span>
+        <Categories rules={cardinal()} value={count()} />
+      </li>
+      <li>
+        <code class="expr">
+          {'t.pluralsIcu.place({ place: '}
+          {placeField()}
+          {' })'}
+        </code>
+        <span class="bubble">{t.pluralsIcu.place({ place: place() })}</span>
+        <Categories rules={ordinal()} value={place()} />
+      </li>
+      <li>
+        <code class="expr">
+          {'t.pluralsMf2.place({ place: '}
+          {placeField()}
+          {' })'}
+        </code>
+        <span class="bubble">{t.pluralsMf2.place({ place: place() })}</span>
+        <Categories rules={ordinal()} value={place()} />
+      </li>
+    </ul>
   );
 }

@@ -30,25 +30,31 @@
   let role = $state('member');
 </script>
 
-<div class="call">
-  {'t.select.payment({ method: '}<span class="quoted"
-    ><select aria-label="method" bind:value={method}
-      >{#each METHODS as option (option)}<option>{option}</option>{/each}</select
-    ></span
-  >{#if method === 'card'}, last4: <span class="quoted"
-      ><input aria-label="last4" bind:value={last4} /></span
-    >{:else if method === 'transfer'}, reference: <span class="quoted"
-      ><input aria-label="reference" bind:value={reference} /></span
-    >{/if}{' })'}
-</div>
-<p class="output bubble">{payment(t, { method, last4, reference })}</p>
-<div class="call">
-  <span class="tok-comment">{"// 'admin', 'member', or any other string"}</span>
-  {'t.select.role({ role: '}<span class="quoted"
-    ><input aria-label="role" list="roles" bind:value={role} /></span
-  >{' })'}
-  <datalist id="roles">
-    {#each ROLES as option (option)}<option value={option}></option>{/each}
-  </datalist>
-</div>
-<p class="output bubble">{t.select.role({ role })}</p>
+<ul class="values">
+  <li>
+    <code class="expr"
+      >{'t.select.payment({ method: '}<span class="quoted"
+        ><select aria-label="method" bind:value={method}
+          >{#each METHODS as option (option)}<option>{option}</option>{/each}</select
+        ></span
+      >{#if method === 'card'}, last4: <span class="quoted"
+          ><input aria-label="last4" bind:value={last4} /></span
+        >{:else if method === 'transfer'}, reference: <span class="quoted"
+          ><input aria-label="reference" bind:value={reference} /></span
+        >{/if}{' })'}</code
+    >
+    <span class="bubble">{payment(t, { method, last4, reference })}</span>
+  </li>
+  <li>
+    <code class="expr">
+      <span class="tok-comment">{"// 'admin', 'member', or any other string"}</span>
+      {'t.select.role({ role: '}<span class="quoted"
+        ><input aria-label="role" list="roles" bind:value={role} /></span
+      >{' })'}
+      <datalist id="roles">
+        {#each ROLES as option (option)}<option value={option}></option>{/each}
+      </datalist>
+    </code>
+    <span class="bubble">{t.select.role({ role })}</span>
+  </li>
+</ul>

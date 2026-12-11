@@ -25,7 +25,7 @@ export function FallbacksDemo(): Element {
     <ul class="values">
       <For each={rows()} keyed={(row) => row.key}>
         {(row) => (
-          <li class="fallback-row">
+          <li>
             <code class="expr">{`t.fallbacks.${row().key}()`}</code>
             <span class="bubble">{row().text}</span>
             <Show

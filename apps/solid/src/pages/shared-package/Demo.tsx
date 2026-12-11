@@ -19,8 +19,12 @@ export function SharedPackageDemo(): Element {
           setPage(next);
         }}
       />
-      <pre class="call">t.common.pager.status({`{ page: ${page()}, total: ${TOTAL} }`})</pre>
-      <p class="output bubble">{t.common.pager.status({ page: page(), total: TOTAL })}</p>
+      <ul class="values">
+        <li>
+          <code class="expr">{`t.common.pager.status({ page: ${page()}, total: ${TOTAL} })`}</code>
+          <span class="bubble">{t.common.pager.status({ page: page(), total: TOTAL })}</span>
+        </li>
+      </ul>
     </>
   );
 }

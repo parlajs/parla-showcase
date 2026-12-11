@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import { useLocale, useParla } from '@parlajs/vue';
-import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue';
+import { useParla } from '@parlajs/vue';
+import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
 
 import { formatting } from '../../parla/namespaces/formatting.js';
 
 const CURRENCIES = ['EUR', 'USD', 'JPY', 'GBP'];
 
-const { locale } = useLocale();
 const amount = ref(1234.5);
 const currency = ref('EUR');
 const days = ref(1);
 const now = shallowRef(new Date());
-const currencies = computed(() => new Intl.DisplayNames([locale.value], { type: 'currency' }));
 
 let timer: ReturnType<typeof setInterval> | undefined;
 onMounted(() => {
@@ -27,32 +25,23 @@ const { t } = useParla([formatting]);
 </script>
 
 <template>
-  <div class="controls">
-    <label>
-      {{ t.formatting.input.amount() }}
-      <input
-        type="number"
-        step="0.01"
-        :value="amount"
-        @input="amount = Number(($event.target as HTMLInputElement).value)" />
-    </label>
-    <label>
-      {{ t.formatting.input.currency() }}
-      <select v-model="currency">
-        <option v-for="code in CURRENCIES" :key="code" :value="code">
-          {{ currencies.of(code) }}
-        </option>
-      </select>
-    </label>
-    <label class="slider">
-      {{ t.formatting.input.days() }}
-      <input v-model.number="days" type="range" min="-7" max="14" />
-      <code dir="ltr">{{ days }}</code>
-    </label>
-  </div>
   <ul class="values">
     <li>
-      <code class="expr">t.formatting.price({ amount, currency })</code>
+      <code class="expr"
+        >{{ 't.formatting.price({ amount: '
+        }}<input
+          type="number"
+          step="0.01"
+          aria-label="amount"
+          :value="amount"
+          @input="amount = ($event.target as HTMLInputElement).valueAsNumber || 0" />{{
+          ', currency: '
+        }}<span class="quoted"
+          ><select v-model="currency" aria-label="currency">
+            <option v-for="code in CURRENCIES" :key="code">{{ code }}</option>
+          </select></span
+        >{{ ' })' }}</code
+      >
       <span class="bubble">{{ t.formatting.price({ amount, currency }) }}</span>
     </li>
     <li>
@@ -84,7 +73,16 @@ const { t } = useParla([formatting]);
       <span class="bubble">{{ t.formatting.datetime({ when: now }) }}</span>
     </li>
     <li>
-      <code class="expr">t.formatting.relative({ days })</code>
+      <code class="expr"
+        >{{ 't.formatting.relative({ days: '
+        }}<input
+          type="number"
+          min="-7"
+          max="14"
+          aria-label="days"
+          :value="days"
+          @input="days = ($event.target as HTMLInputElement).valueAsNumber || 0" />{{ ' })' }}</code
+      >
       <span class="bubble">{{ t.formatting.relative({ days }) }}</span>
     </li>
   </ul>

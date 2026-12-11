@@ -7,10 +7,5 @@
   "date": "今日は{$when :date style=full}です",
   "time": "現在の時刻は{$when :time precision=second}です",
   "datetime": "{$when :datetime dateStyle=medium timeStyle=short}に更新",
-  "relative": "期限：{$days :relative unit=day}",
-  "input": {
-    "amount": "金額",
-    "currency": "通貨",
-    "days": "今日からの日数"
-  }
+  "relative": "期限：{$days :relative unit=day}"
 }

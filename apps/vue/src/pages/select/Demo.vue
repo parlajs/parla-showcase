@@ -32,31 +32,37 @@ const { t } = useParla([select]);
 </script>
 
 <template>
-  <div class="call">
-    {{ 't.select.payment({ method: ' }}
-    <span class="quoted">
-      <select v-model="method" aria-label="method">
-        <option v-for="option in METHODS" :key="option">{{ option }}</option>
-      </select>
-    </span>
-    <template v-if="method === 'card'"
-      >{{ ', last4: ' }}<span class="quoted"><input v-model="last4" aria-label="last4" /></span
-    ></template>
-    <template v-else-if="method === 'transfer'"
-      >{{ ', reference: '
-      }}<span class="quoted"><input v-model="reference" aria-label="reference" /></span
-    ></template>
-    {{ ' })' }}
-  </div>
-  <p class="output bubble">{{ payment(t, { method, last4, reference }) }}</p>
-  <div class="call">
-    <span class="tok-comment">{{ "// 'admin', 'member', or any other string" }}</span>
-    {{ 't.select.role({ role: ' }}
-    <span class="quoted"><input v-model="role" aria-label="role" list="roles" /></span>
-    {{ ' })' }}
-    <datalist id="roles">
-      <option v-for="option in ROLES" :key="option" :value="option" />
-    </datalist>
-  </div>
-  <p class="output bubble">{{ t.select.role({ role }) }}</p>
+  <ul class="values">
+    <li>
+      <code class="expr">
+        {{ 't.select.payment({ method: ' }}
+        <span class="quoted">
+          <select v-model="method" aria-label="method">
+            <option v-for="option in METHODS" :key="option">{{ option }}</option>
+          </select>
+        </span>
+        <template v-if="method === 'card'"
+          >{{ ', last4: ' }}<span class="quoted"><input v-model="last4" aria-label="last4" /></span
+        ></template>
+        <template v-else-if="method === 'transfer'"
+          >{{ ', reference: '
+          }}<span class="quoted"><input v-model="reference" aria-label="reference" /></span
+        ></template>
+        {{ ' })' }}
+      </code>
+      <span class="bubble">{{ payment(t, { method, last4, reference }) }}</span>
+    </li>
+    <li>
+      <code class="expr">
+        <span class="tok-comment">{{ "// 'admin', 'member', or any other string" }}</span>
+        {{ 't.select.role({ role: ' }}
+        <span class="quoted"><input v-model="role" aria-label="role" list="roles" /></span>
+        {{ ' })' }}
+        <datalist id="roles">
+          <option v-for="option in ROLES" :key="option" :value="option" />
+        </datalist>
+      </code>
+      <span class="bubble">{{ t.select.role({ role }) }}</span>
+    </li>
+  </ul>
 </template>

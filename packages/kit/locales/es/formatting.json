@@ -7,10 +7,5 @@
   "date": "Hoy es {$when :date style=full}",
   "time": "Son las {$when :time precision=second}",
   "datetime": "Actualizado el {$when :datetime dateStyle=medium timeStyle=short}",
-  "relative": "Vence {$days :relative unit=day}",
-  "input": {
-    "amount": "Importe",
-    "currency": "Moneda",
-    "days": "Días desde hoy"
-  }
+  "relative": "Vence {$days :relative unit=day}"
 }
