@@ -811,12 +811,15 @@ div.call {
   color: var(--tok-string);
 }
 /* What a call returns, said in the logo's bubble. */
-.demo > .bubble {
+.bubble {
   position: relative;
+  display: inline-block;
   align-self: flex-start;
+  justify-self: start;
   margin-block-end: 12px;
   padding: 10px 16px;
-  border-radius: 14px 14px 14px 0;
+  border-radius: 14px;
+  border-end-start-radius: 0;
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
@@ -831,11 +834,26 @@ div.call {
   background: inherit;
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
-.bubble:dir(rtl) {
-  border-radius: 14px 14px 0 14px;
-}
 .bubble:dir(rtl)::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+/* In a list or table, a smaller bubble per row. */
+:is(.values, .compare) .bubble {
+  margin-block-end: 9px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  border-end-start-radius: 0;
+}
+:is(.values, .compare) .bubble::after {
+  width: 12px;
+  height: 9px;
+}
+.bubble a {
+  color: inherit;
+}
+/* Their own background, in either theme. */
+.bubble :is(code, kbd) {
+  color: var(--ink);
 }
 /* Code reads left to right in every locale. */
 .call {

@@ -17,27 +17,27 @@ export function RichTextDemo(): ReactNode {
       {/* `strong`, `br` and `code` come from `createParla({ markup })`. */}
       <li>
         <code className="expr">{"t.richText.welcome({ name: 'Ada' })"}</code>
-        <span>{t.richText.welcome({ name: 'Ada' })}</span>
+        <span className="bubble">{t.richText.welcome({ name: 'Ada' })}</span>
       </li>
       <li>
         <code className="expr">t.richText.address()</code>
-        <span>{t.richText.address()}</span>
+        <span className="bubble">{t.richText.address()}</span>
       </li>
       <li>
         <code className="expr">{'t.richText.terms({ terms: link, privacy: link })'}</code>
-        <span>{t.richText.terms({ terms: link, privacy: link })}</span>
+        <span className="bubble">{t.richText.terms({ terms: link, privacy: link })}</span>
       </li>
       <li>
         <code className="expr">{'t.richText.nested({ link })'}</code>
-        <span>{t.richText.nested({ link })}</span>
+        <span className="bubble">{t.richText.nested({ link })}</span>
       </li>
       <li>
         <code className="expr">{"t.richText.plan({ plan: 'Pro', date: renewal, badge })"}</code>
-        <span>{t.richText.plan({ plan: 'Pro', date: renewal, badge })}</span>
+        <span className="bubble">{t.richText.plan({ plan: 'Pro', date: renewal, badge })}</span>
       </li>
       <li>
         <code className="expr">{'t.richText.shortcut({ kbd })'}</code>
-        <span>{t.richText.shortcut({ kbd })}</span>
+        <span className="bubble">{t.richText.shortcut({ kbd })}</span>
       </li>
     </ul>
   );

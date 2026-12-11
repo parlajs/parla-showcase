@@ -24,7 +24,7 @@
     {@const source = sourceOf(key, chain)}
     <li class="fallback-row">
       <code class="expr">t.fallbacks.{key}()</code>
-      <span>{text}</span>
+      <span class="bubble">{text}</span>
       {#if source === locale}
         <span class="badge">{t.fallbacks.legend.own()}</span>
       {:else}

@@ -70,15 +70,23 @@ export function PluralsDemo(): ReactNode {
             <th>
               <code>files</code> <Categories rules={cardinal} value={count} />
             </th>
-            <td>{t.pluralsIcu.files({ count })}</td>
-            <td>{t.pluralsMf2.files({ count })}</td>
+            <td>
+              <span className="bubble">{t.pluralsIcu.files({ count })}</span>
+            </td>
+            <td>
+              <span className="bubble">{t.pluralsMf2.files({ count })}</span>
+            </td>
           </tr>
           <tr>
             <th>
               <code>place</code> <Categories rules={ordinal} value={place} />
             </th>
-            <td>{t.pluralsIcu.place({ place })}</td>
-            <td>{t.pluralsMf2.place({ place })}</td>
+            <td>
+              <span className="bubble">{t.pluralsIcu.place({ place })}</span>
+            </td>
+            <td>
+              <span className="bubble">{t.pluralsMf2.place({ place })}</span>
+            </td>
           </tr>
         </tbody>
       </table>

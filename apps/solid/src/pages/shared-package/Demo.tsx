@@ -20,7 +20,7 @@ export function SharedPackageDemo(): Element {
         }}
       />
       <pre class="call">t.common.pager.status({`{ page: ${page()}, total: ${TOTAL} }`})</pre>
-      <p class="output">{t.common.pager.status({ page: page(), total: TOTAL })}</p>
+      <p class="output bubble">{t.common.pager.status({ page: page(), total: TOTAL })}</p>
     </>
   );
 }

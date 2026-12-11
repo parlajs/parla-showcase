@@ -71,15 +71,23 @@ export function PluralsDemo(): Element {
             <th>
               <code>files</code> <Categories rules={cardinal()} value={count()} />
             </th>
-            <td>{t.pluralsIcu.files({ count: count() })}</td>
-            <td>{t.pluralsMf2.files({ count: count() })}</td>
+            <td>
+              <span class="bubble">{t.pluralsIcu.files({ count: count() })}</span>
+            </td>
+            <td>
+              <span class="bubble">{t.pluralsMf2.files({ count: count() })}</span>
+            </td>
           </tr>
           <tr>
             <th>
               <code>place</code> <Categories rules={ordinal()} value={place()} />
             </th>
-            <td>{t.pluralsIcu.place({ place: place() })}</td>
-            <td>{t.pluralsMf2.place({ place: place() })}</td>
+            <td>
+              <span class="bubble">{t.pluralsIcu.place({ place: place() })}</span>
+            </td>
+            <td>
+              <span class="bubble">{t.pluralsMf2.place({ place: place() })}</span>
+            </td>
           </tr>
         </tbody>
       </table>

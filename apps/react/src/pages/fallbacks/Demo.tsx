@@ -22,7 +22,7 @@ export function FallbacksDemo(): ReactNode {
       {rows.map(([key, text]) => (
         <li key={key} className="fallback-row">
           <code className="expr">{`t.fallbacks.${key}()`}</code>
-          <span>{text}</span>
+          <span className="bubble">{text}</span>
           {sourceOf(key, chain) === locale ? (
             <span className="badge">{t.fallbacks.legend.own()}</span>
           ) : (

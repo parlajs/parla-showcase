@@ -12,4 +12,4 @@
 
 <Pagination bind:page total={TOTAL} />
 <pre class="call">t.common.pager.status({`{ page: ${page}, total: ${TOTAL} }`})</pre>
-<p class="output">{t.common.pager.status({ page, total: TOTAL })}</p>
+<p class="output bubble">{t.common.pager.status({ page, total: TOTAL })}</p>

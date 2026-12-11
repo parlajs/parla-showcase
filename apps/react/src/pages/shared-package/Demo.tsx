@@ -14,7 +14,7 @@ export function SharedPackageDemo(): ReactNode {
     <>
       <Pagination page={page} total={TOTAL} onChange={setPage} />
       <pre className="call">t.common.pager.status({`{ page: ${page}, total: ${TOTAL} }`})</pre>
-      <p className="output">{t.common.pager.status({ page, total: TOTAL })}</p>
+      <p className="output bubble">{t.common.pager.status({ page, total: TOTAL })}</p>
     </>
   );
 }
