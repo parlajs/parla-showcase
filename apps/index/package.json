@@ -13,7 +13,7 @@
     "@showcase/kit": "workspace:*"
   },
   "devDependencies": {
-    "@parlajs/compiler": "^0.2.1",
+    "@parlajs/compiler": "^0.3.0",
     "typescript": "7.0.2",
     "vite": "8.3.8"
   }
