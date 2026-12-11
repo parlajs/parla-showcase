@@ -13,7 +13,6 @@ const { locale } = useLocale();
 const { t } = useParla([shell]);
 const sources = computed(() => [
   fileSource('Demo.vue', async () => import('./Demo.vue?raw')),
-  fileSource('Choice.vue', async () => import('./Choice.vue?raw')),
   typesSource('select'),
   ...catalogSources('select', locale.value),
 ]);

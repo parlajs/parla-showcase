@@ -764,6 +764,79 @@ button[aria-selected='true'] {
 .choice code {
   margin-inline-end: 6px;
 }
+/* A call whose values are fields: its params follow the method picked. */
+div.call {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 2.2;
+}
+/* A comment above the call, as in an editor. */
+.call > .tok-comment {
+  display: block;
+  line-height: 1.5;
+}
+
+.call :is(select, input) {
+  min-height: 0;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px dashed color-mix(in srgb, var(--tok-t) 60%, transparent);
+  border-radius: 6px;
+  background-color: var(--paper);
+  color: var(--tok-string);
+  font: inherit;
+  line-height: normal;
+}
+.call select {
+  padding-inline-end: 22px;
+  background-position: right 6px center;
+}
+/* As wide as its value, where the browser can. */
+.call input {
+  min-width: 4ch;
+  field-sizing: content;
+}
+@supports not (field-sizing: content) {
+  .call input {
+    width: 10ch;
+  }
+}
+/* A string's quotes stay with the field that holds it. */
+.quoted {
+  white-space: nowrap;
+}
+.quoted::before,
+.quoted::after {
+  content: "'" / '';
+  color: var(--tok-string);
+}
+/* What a call returns, said in the logo's bubble. */
+.demo > .bubble {
+  position: relative;
+  align-self: flex-start;
+  margin-block-end: 12px;
+  padding: 10px 16px;
+  border-radius: 14px 14px 14px 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  width: 16px;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.bubble:dir(rtl) {
+  border-radius: 14px 14px 0 14px;
+}
+.bubble:dir(rtl)::after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
 /* Code reads left to right in every locale. */
 .call {
   direction: ltr;
