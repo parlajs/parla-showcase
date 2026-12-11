@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/solid';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, blogHref, docsHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, blogHref, docsHref, homeHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -50,7 +50,7 @@ export function App(): Element {
   return (
     <div class="app">
       <header class="site-bar">
-        <a class="logo" href={docsHref}>
+        <a class="logo" href={homeHref}>
           <img
             class="on-light"
             src={`${import.meta.env.BASE_URL}logo.svg`}

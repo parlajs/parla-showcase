@@ -1,10 +1,12 @@
 import { adapters, INDEX_PORT } from './adapters.ts';
 import type { AdapterId } from './adapters.ts';
+import { docsUrl } from './docs.ts';
 import { pageHref } from './pages.ts';
 import type { PageId } from './pages.ts';
 
-export const docsHref = 'https://parlajs.github.io/parla/';
-export const blogHref = `${docsHref}blog/`;
+export const homeHref = docsUrl({ dev: import.meta.env.DEV, hostname: location.hostname });
+export const docsHref = `${homeHref}overview/`;
+export const blogHref = `${homeHref}blog/`;
 
 // In dev, the host this page came from, so the links work from another device too.
 const devServer = (port: number): string => `${location.protocol}//${location.hostname}:${port}/`;
