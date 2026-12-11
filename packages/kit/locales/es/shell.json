@@ -8,6 +8,7 @@
     "select": "Selección",
     "formatting": "Números y fechas",
     "richText": "Texto enriquecido",
+    "lazy": "Namespaces lazy",
     "fallbacks": "Idiomas parciales",
     "components": "Componentes",
     "sharedPackage": "Paquete compartido",
@@ -37,6 +38,7 @@
       "intro": "Las etiquetas se convierten en elementos de {framework}. Una llamada pasa un callback por etiqueta, u omite las que renderiza el <code>markup</code> de la configuración."
     },
     "lazy": {
+      "title": "Namespaces lazy",
       "intro": "El namespace de esta página se cargó en el loader de la ruta, así que la página nunca entró en suspense. El panel de abajo, en cambio, entra en suspense en <code>useParla</code>."
     },
     "fallbacks": {

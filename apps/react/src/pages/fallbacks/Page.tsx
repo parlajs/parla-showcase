@@ -1,5 +1,5 @@
 import { useLocale, useParla } from '@parlajs/react';
-import { FALLBACKS_BUILD, FALLBACKS_NOTE } from '@showcase/kit/catalogs.ts';
+import { FALLBACKS_BUILD, FALLBACKS_GAPS, FALLBACKS_NOTE } from '@showcase/kit/catalogs.ts';
 import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { ReactNode } from 'react';
 
@@ -24,6 +24,9 @@ export function Page(): ReactNode {
         <span className="prompt">{`${FALLBACKS_NOTE}\n$ parla build`}</span>
         {'\n'}
         {FALLBACKS_BUILD}
+        {'\n'}
+        <span className="prompt">$ parla check --gaps</span>
+        {`\n${FALLBACKS_BUILD}\n${FALLBACKS_GAPS}`}
       </pre>
     </Scenario>
   );

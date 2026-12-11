@@ -14,3 +14,6 @@ export const FALLBACKS_NOTE =
 
 // What `parla build` prints for the fallbacks page's namespace.
 export const FALLBACKS_BUILD = `warning [missing-translation] fallbacks › de › shipping, returns, support: untranslated, using "en"`;
+
+// What `parla check --gaps` adds: Spanish's gaps, which its declared fallback fills on purpose.
+export const FALLBACKS_GAPS = `warning [missing-translation] fallbacks › es › shipping, returns, support: untranslated, using "it"`;

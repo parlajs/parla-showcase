@@ -17,7 +17,7 @@
     "solid-js": "2.0.4"
   },
   "devDependencies": {
-    "@parlajs/compiler": "^0.2.1",
+    "@parlajs/compiler": "^0.3.0",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
     "happy-dom": "21.0.4",
