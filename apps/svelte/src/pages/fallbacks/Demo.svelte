@@ -23,7 +23,7 @@
   {#each rows as [key, text] (key)}
     {@const source = sourceOf(key, chain)}
     <li class="fallback-row">
-      <code dir="ltr">{key}</code>
+      <code class="expr">t.fallbacks.{key}()</code>
       <span>{text}</span>
       {#if source === locale}
         <span class="badge">{t.fallbacks.legend.own()}</span>

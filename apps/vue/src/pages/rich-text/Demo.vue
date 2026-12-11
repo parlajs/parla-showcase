@@ -19,11 +19,29 @@ const { t } = useParla([richText]);
 <template>
   <ul class="values">
     <!-- `strong`, `br` and `code` come from `createParla({ markup })`. -->
-    <li><Rich :value="t.richText.welcome({ name: 'Ada' })" /></li>
-    <li><Rich :value="t.richText.address()" /></li>
-    <li><Rich :value="t.richText.terms({ terms: link, privacy: link })" /></li>
-    <li><Rich :value="t.richText.nested({ link })" /></li>
-    <li><Rich :value="t.richText.plan({ plan: 'Pro', date: renewal, badge })" /></li>
-    <li><Rich :value="t.richText.shortcut({ kbd })" /></li>
+    <li>
+      <code class="expr">t.richText.welcome({ name: 'Ada' })</code>
+      <span><Rich :value="t.richText.welcome({ name: 'Ada' })" /></span>
+    </li>
+    <li>
+      <code class="expr">t.richText.address()</code>
+      <span><Rich :value="t.richText.address()" /></span>
+    </li>
+    <li>
+      <code class="expr">t.richText.terms({ terms: link, privacy: link })</code>
+      <span><Rich :value="t.richText.terms({ terms: link, privacy: link })" /></span>
+    </li>
+    <li>
+      <code class="expr">t.richText.nested({ link })</code>
+      <span><Rich :value="t.richText.nested({ link })" /></span>
+    </li>
+    <li>
+      <code class="expr">t.richText.plan({ plan: 'Pro', date: renewal, badge })</code>
+      <span><Rich :value="t.richText.plan({ plan: 'Pro', date: renewal, badge })" /></span>
+    </li>
+    <li>
+      <code class="expr">t.richText.shortcut({ kbd })</code>
+      <span><Rich :value="t.richText.shortcut({ kbd })" /></span>
+    </li>
   </ul>
 </template>

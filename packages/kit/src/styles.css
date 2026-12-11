@@ -659,6 +659,27 @@ button[aria-selected='true'] {
   gap: 6px;
   min-width: 180px;
 }
+/* The slider and its value on one row, as tall as a field beside it. */
+.controls .slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+.controls .slider input {
+  grid-area: 2 / 1;
+  height: 40px;
+  margin: 0;
+}
+/* A param's name labels the row, at its own width. */
+.controls .slider > code:first-child {
+  justify-self: start;
+}
+.controls .slider > :last-child {
+  grid-area: 2 / 2;
+  min-width: 3ch;
+  text-align: end;
+}
 
 .values {
   list-style: none;
@@ -674,6 +695,24 @@ button[aria-selected='true'] {
 .values li:last-child {
   border: 0;
   padding: 0;
+}
+/* A call beside what it returns. */
+.values li:has(> .expr) {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: baseline;
+}
+:not(pre) > code.expr {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tok-t);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  /* Code reads left to right in every locale. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .compare {
@@ -725,7 +764,9 @@ button[aria-selected='true'] {
 .choice code {
   margin-inline-end: 6px;
 }
+/* Code reads left to right in every locale. */
 .call {
+  direction: ltr;
   margin: 0;
   padding: 10px 12px;
   background: var(--code-bg);
@@ -747,17 +788,20 @@ button[aria-selected='true'] {
   background: var(--warn-soft);
   color: var(--warn);
 }
-.fallback-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: baseline;
+.values li.fallback-row {
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
 }
-.fallback-row code {
-  min-width: 80px;
-}
-.fallback-row span:nth-child(2) {
-  flex: 1;
+/* Narrow, the call goes above what it returns. */
+@media (max-width: 760px) {
+  .values li:has(> .expr) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .values li.fallback-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .values .expr {
+    grid-column: 1 / -1;
+  }
 }
 
 .pagination {

@@ -30,8 +30,8 @@ export function PluralsDemo(): ReactNode {
   return (
     <>
       <div className="controls" dir="ltr">
-        <label>
-          <code>count = {count}</code>
+        <label className="slider">
+          <code>count</code>
           <input
             type="range"
             min={0}
@@ -41,9 +41,10 @@ export function PluralsDemo(): ReactNode {
               setCount(Number(event.target.value));
             }}
           />
+          <code>{count}</code>
         </label>
-        <label>
-          <code>place = {place}</code>
+        <label className="slider">
+          <code>place</code>
           <input
             type="range"
             min={1}
@@ -53,6 +54,7 @@ export function PluralsDemo(): ReactNode {
               setPlace(Number(event.target.value));
             }}
           />
+          <code>{place}</code>
         </label>
       </div>
       <table className="compare">

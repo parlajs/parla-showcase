@@ -25,7 +25,7 @@ const rows = computed(() => {
 <template>
   <ul class="values">
     <li v-for="{ key, text, source } in rows" :key class="fallback-row">
-      <code dir="ltr">{{ key }}</code>
+      <code class="expr">t.fallbacks.{{ key }}()</code>
       <span>{{ text }}</span>
       <span v-if="source === locale" class="badge">{{ t.fallbacks.legend.own() }}</span>
       <span v-else class="badge warn">
