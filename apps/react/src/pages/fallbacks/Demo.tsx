@@ -20,7 +20,7 @@ export function FallbacksDemo(): ReactNode {
   return (
     <ul className="values">
       {rows.map(([key, text]) => (
-        <li key={key} className="fallback-row">
+        <li key={key}>
           <code className="expr">{`t.fallbacks.${key}()`}</code>
           <span className="bubble">{text}</span>
           {sourceOf(key, chain) === locale ? (

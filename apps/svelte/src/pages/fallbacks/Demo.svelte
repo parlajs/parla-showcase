@@ -22,7 +22,7 @@
 <ul class="values">
   {#each rows as [key, text] (key)}
     {@const source = sourceOf(key, chain)}
-    <li class="fallback-row">
+    <li>
       <code class="expr">t.fallbacks.{key}()</code>
       <span class="bubble">{text}</span>
       {#if source === locale}

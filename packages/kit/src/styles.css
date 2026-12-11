@@ -562,29 +562,12 @@ button[aria-selected='true'] {
   background: var(--surface);
   border-radius: 20px;
 }
-/* The logo's bubble, as on the index. */
 .demo {
-  position: relative;
   padding: 24px;
-  margin-block-end: 64px;
-  border-end-start-radius: 0;
+  margin-block-end: 32px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-.demo::after {
-  content: '';
-  position: absolute;
-  /* Overlapping by a pixel hides the seam. */
-  inset-block-start: calc(100% - 1px);
-  inset-inline-start: 0;
-  width: 52px;
-  height: 36px;
-  background: var(--surface);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-[dir='rtl'] .demo::after {
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 .demo > * {
   margin: 0;
@@ -647,41 +630,8 @@ button[aria-selected='true'] {
   border-radius: 8px;
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  align-items: end;
-}
-.controls label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 180px;
-}
-/* The slider and its value on one row, as tall as a field beside it. */
-.controls .slider {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 6px 12px;
-}
-.controls .slider input {
-  grid-area: 2 / 1;
-  height: 40px;
-  margin: 0;
-}
-/* A param's name labels the row, at its own width. */
-.controls .slider > code:first-child {
-  justify-self: start;
-}
-.controls .slider > :last-child {
-  grid-area: 2 / 2;
-  min-width: 3ch;
-  text-align: end;
-}
-
 .values {
+  container-type: inline-size;
   list-style: none;
   padding: 0;
   display: flex;
@@ -696,10 +646,10 @@ button[aria-selected='true'] {
   border: 0;
   padding: 0;
 }
-/* A call beside what it returns. */
-.values li:has(> .expr) {
+/* A call beside what it returns, and at its end what else the row shows: a badge, the categories. */
+.values li {
   display: grid;
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr) auto;
   gap: 2px 16px;
   align-items: baseline;
 }
@@ -715,32 +665,10 @@ button[aria-selected='true'] {
   unicode-bidi: isolate;
 }
 
-.compare {
-  width: 100%;
-  border-collapse: collapse;
-}
-.compare th,
-.compare td {
-  padding: 10px 8px;
-  text-align: start;
-  border-block-end: 1px solid var(--line);
-  vertical-align: top;
-}
-.compare td {
-  font-size: 18px;
-}
-.compare thead th {
-  color: var(--muted);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
 .categories {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 6px;
-  font-weight: 400;
 }
 .category {
   font-size: 12px;
@@ -755,28 +683,16 @@ button[aria-selected='true'] {
   color: var(--accent-ink);
 }
 
-.choice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-}
-.choice code {
-  margin-inline-end: 6px;
-}
-/* A call whose values are fields: its params follow the method picked. */
-div.call {
-  font-family: var(--mono);
-  font-size: 14px;
-  line-height: 2.2;
+/* A param the reader edits, in the call itself. */
+.expr:has(input, select) {
+  line-height: 2.4;
 }
 /* A comment above the call, as in an editor. */
-.call > .tok-comment {
+.expr > .tok-comment {
   display: block;
   line-height: 1.5;
 }
-
-.call :is(select, input) {
+.expr :is(select, input) {
   min-height: 0;
   height: 30px;
   padding: 0 6px;
@@ -787,17 +703,21 @@ div.call {
   font: inherit;
   line-height: normal;
 }
-.call select {
-  padding-inline-end: 22px;
-  background-position: right 6px center;
-}
 /* As wide as its value, where the browser can. */
-.call input {
+.expr input {
   min-width: 4ch;
   field-sizing: content;
 }
+/* Room for the chevron or the spinner. */
+.expr :is(select, input[type='number']) {
+  padding-inline-end: 22px;
+  background-position: right 6px center;
+}
+.expr input[type='number'] {
+  color: var(--tok-number);
+}
 @supports not (field-sizing: content) {
-  .call input {
+  .expr input {
     width: 10ch;
   }
 }
@@ -814,11 +734,10 @@ div.call {
 .bubble {
   position: relative;
   display: inline-block;
-  align-self: flex-start;
   justify-self: start;
-  margin-block-end: 12px;
-  padding: 10px 16px;
-  border-radius: 14px;
+  margin-block-end: 9px;
+  padding: 3px 12px;
+  border-radius: 12px;
   border-end-start-radius: 0;
   background: var(--accent);
   color: var(--accent-ink);
@@ -829,24 +748,13 @@ div.call {
   position: absolute;
   inset-block-start: 100%;
   inset-inline-start: 0;
-  width: 16px;
-  height: 12px;
+  width: 12px;
+  height: 9px;
   background: inherit;
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 .bubble:dir(rtl)::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
-/* In a list or table, a smaller bubble per row. */
-:is(.values, .compare) .bubble {
-  margin-block-end: 9px;
-  padding: 3px 12px;
-  border-radius: 12px;
-  border-end-start-radius: 0;
-}
-:is(.values, .compare) .bubble::after {
-  width: 12px;
-  height: 9px;
 }
 .bubble a {
   color: inherit;
@@ -854,16 +762,6 @@ div.call {
 /* Their own background, in either theme. */
 .bubble :is(code, kbd) {
   color: var(--ink);
-}
-/* Code reads left to right in every locale. */
-.call {
-  direction: ltr;
-  margin: 0;
-  padding: 10px 12px;
-  background: var(--code-bg);
-  border-radius: 8px;
-  overflow-x: auto;
-  color: var(--tok-t);
 }
 
 .badge {
@@ -879,15 +777,9 @@ div.call {
   background: var(--warn-soft);
   color: var(--warn);
 }
-.values li.fallback-row {
-  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
-}
-/* Narrow, the call goes above what it returns. */
-@media (max-width: 760px) {
-  .values li:has(> .expr) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .values li.fallback-row {
+/* Narrow, the call goes above what it returns: the demo's width decides, not the window's. */
+@container (max-width: 46rem) {
+  .values li {
     grid-template-columns: minmax(0, 1fr) auto;
   }
   .values .expr {

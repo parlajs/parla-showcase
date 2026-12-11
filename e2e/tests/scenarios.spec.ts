@@ -7,17 +7,18 @@ for (const adapter of adapterIds) {
   test.describe(adapters[adapter].name, () => {
     test('plurals follow the count and the place', async ({ demo, open }) => {
       await open(adapter, 'plurals');
-      // ICU and MF2 side by side: each text is in both columns.
-      const cells = (text: string): Locator => demo.getByRole('cell', { name: text, exact: true });
-      await expect(cells('3 files')).toHaveCount(2);
-      await expect(cells('2nd place')).toHaveCount(2);
-      const [count, place] = [demo.getByRole('slider').nth(0), demo.getByRole('slider').nth(1)];
+      // ICU and MF2 one under the other: each text is said twice.
+      const said = (text: string): Locator => demo.getByText(text, { exact: true });
+      await expect(said('3 files')).toHaveCount(2);
+      await expect(said('2nd place')).toHaveCount(2);
+      const count = demo.getByRole('spinbutton', { name: 'count' }).first();
+      const place = demo.getByRole('spinbutton', { name: 'place' }).first();
       await count.fill('1');
-      await expect(cells('1 file')).toHaveCount(2);
+      await expect(said('1 file')).toHaveCount(2);
       await count.fill('0');
-      await expect(cells('No files')).toHaveCount(2);
+      await expect(said('No files')).toHaveCount(2);
       await place.fill('23');
-      await expect(cells('23rd place')).toHaveCount(2);
+      await expect(said('23rd place')).toHaveCount(2);
     });
 
     test('select picks the branch', async ({ demo, open }) => {
@@ -39,8 +40,8 @@ for (const adapter of adapterIds) {
 
     test('numbers follow the input and the locale', async ({ demo, open, page }) => {
       await open(adapter, 'formatting');
-      await demo.getByRole('spinbutton').fill('1000');
-      await demo.getByRole('combobox').selectOption('USD');
+      await demo.getByRole('spinbutton', { name: 'amount' }).fill('1000');
+      await demo.getByRole('combobox', { name: 'currency' }).selectOption('USD');
       await expect(demo.getByText('$1,000.00')).toBeVisible();
       await switchLocale(page, 'de');
       await expect(demo.getByText('1.000,00 $')).toBeVisible();
@@ -68,7 +69,7 @@ for (const adapter of adapterIds) {
 
     test('a partial locale falls back key by key', async ({ demo, open, page }) => {
       await open(adapter, 'fallbacks');
-      const badges = demo.locator('.fallback-row .badge');
+      const badges = demo.locator('.badge');
       await expect(badges).toHaveText(Array.from({ length: 5 }, () => 'translated'));
       await switchLocale(page, 'de');
       await expect(badges).toHaveText([
@@ -108,7 +109,7 @@ for (const adapter of adapterIds) {
       const previous = demo.getByRole('button', { name: 'Previous' });
       await expect(previous).toBeDisabled();
       await demo.getByRole('button', { name: 'Next' }).click();
-      await expect(demo.locator('.output')).toHaveText('Page 2 of 12');
+      await expect(demo.locator('.bubble')).toHaveText('Page 2 of 12');
       await expect(previous).toBeEnabled();
     });
   });

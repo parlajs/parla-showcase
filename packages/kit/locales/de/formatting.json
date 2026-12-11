@@ -3,9 +3,5 @@
   "distance": "Entfernung: {$km :unit unit=kilometer}",
   "speed": "Höchstgeschwindigkeit: {$kmh :unit unit=kilometer-per-hour unitDisplay=long maximumFractionDigits=0}",
   "date": "Heute ist {$when :date style=full}",
-  "relative": "Fällig {$days :relative unit=day}",
-  "input": {
-    "amount": "Betrag",
-    "currency": "Währung"
-  }
+  "relative": "Fällig {$days :relative unit=day}"
 }
