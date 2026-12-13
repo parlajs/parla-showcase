@@ -1,4 +1,4 @@
-import { createParla, direction } from '@parlajs/core';
+import { createParla, textDirection } from '@parlajs/core';
 import type { Locale, Translations } from '@parlajs/core';
 import { localeLabel } from '@showcase/kit/locale.ts';
 import { setTheme, theme } from '@showcase/kit/theme.ts';
@@ -179,7 +179,7 @@ element('bubbles').replaceChildren(
     const { locale, text, name, forms } = bubble;
     const item = document.createElement('li');
     item.lang = locale;
-    item.dir = direction(locale);
+    item.dir = textDirection(locale);
     const foot = create('div', 'foot');
     foot.append(name, forms);
     item.append(stack('texts', text, longest(bubble)), stack('feet', foot, widest(bubble)));

@@ -13,8 +13,13 @@ export default defineConfig({
   // Parla keys are dotted paths inside a namespace, never `ns.key`.
   namespace: { separator: ':' },
   plugins: [parla()],
+  // The configs' scan keeps x18n from deleting Parla's messages.
   usage: {
-    include: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
+    include: [
+      'apps/*/src/**/*.{ts,tsx}',
+      'packages/*/src/**/*.{ts,tsx}',
+      '{apps,packages}/*/parla.config.ts',
+    ],
     exclude: ['**/src/parla/**'],
   },
 });

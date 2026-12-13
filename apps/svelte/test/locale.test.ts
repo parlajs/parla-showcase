@@ -12,7 +12,7 @@ import { createTestParla, withParla } from './parla.ts';
 test('picking a locale switches every component, keys missing in it falling back', async () => {
   const own = createTestParla();
   await own.load([common, fallbacks]);
-  let switching: Promise<void> | undefined;
+  let switching: Promise<boolean> | undefined;
   const onselect = (locale: Locale): void => {
     switching = own.switchLocale(locale);
   };
