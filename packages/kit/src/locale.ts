@@ -1,4 +1,4 @@
-import { direction } from '@parlajs/core';
+import { textDirection } from '@parlajs/core';
 import type { Locale, Parla } from '@parlajs/core';
 
 import { lab, updateLab, withCause } from './lab.ts';
@@ -37,7 +37,7 @@ export function startLocaleSync(parla: Pick<Parla, 'locale' | 'subscribe'>): voi
   const sync = (): void => {
     const root = document.documentElement;
     root.lang = parla.locale;
-    root.dir = direction(parla.locale);
+    root.dir = textDirection(parla.locale);
     try {
       localStorage.setItem('locale', parla.locale);
     } catch {
