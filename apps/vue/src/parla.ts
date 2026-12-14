@@ -1,4 +1,5 @@
-import { createParla, matchLocale } from '@parlajs/vue';
+import { matchLocale } from '@parlajs/core';
+import { createParla } from '@parlajs/vue';
 import { preferredLocales } from '@showcase/kit/locale.ts';
 import { relative } from '@showcase/kit/relative.ts';
 import { h } from 'vue';
@@ -18,7 +19,7 @@ export const markup = {
 
 export const parla = createParla({
   catalog,
-  locale: matchLocale(preferredLocales(), catalog.locales, catalog.sourceLocale),
+  locale: matchLocale(catalog, preferredLocales()),
   functions,
   markup,
 });

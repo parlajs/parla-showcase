@@ -1,4 +1,5 @@
-import { createParla, matchLocale } from '@parlajs/solid';
+import { matchLocale } from '@parlajs/core';
+import { createParla } from '@parlajs/solid';
 import { preferredLocales } from '@showcase/kit/locale.ts';
 import { relative } from '@showcase/kit/relative.ts';
 import type { Element } from 'solid-js';
@@ -17,7 +18,7 @@ export const markup = {
 
 export const parla = createParla({
   catalog,
-  locale: matchLocale(preferredLocales(), catalog.locales, catalog.sourceLocale),
+  locale: matchLocale(catalog, preferredLocales()),
   functions,
   markup,
 });

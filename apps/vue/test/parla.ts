@@ -1,5 +1,6 @@
+import type { Namespace } from '@parlajs/core';
 import { createParla } from '@parlajs/vue';
-import type { Namespace, Parla } from '@parlajs/vue';
+import type { Parla } from '@parlajs/vue';
 import { common } from '@showcase/ui/namespaces/common.js';
 
 import { functions, markup } from '../src/parla.ts';

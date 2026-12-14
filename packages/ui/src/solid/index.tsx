@@ -1,5 +1,5 @@
+import type { Locale } from '@parlajs/core';
 import { useLocale, useParla } from '@parlajs/solid';
-import type { Locale } from '@parlajs/solid';
 import { For } from 'solid-js';
 import type { Element } from 'solid-js';
 

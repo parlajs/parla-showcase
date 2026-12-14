@@ -1,5 +1,5 @@
+import type { Locale } from '@parlajs/core';
 import { useLocale, useParla } from '@parlajs/react';
-import type { Locale } from '@parlajs/react';
 import type { ReactNode } from 'react';
 
 import { PARLA_URL, YEAR } from '../footer.ts';

@@ -192,8 +192,8 @@ importers:
         specifier: 1.11.0
         version: 1.11.0(oxlint-tsgolint@7.0.2009)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))
       '@parlajs/x18n-plugin':
-        specifier: ^0.3.0
-        version: 0.3.0(@x18n/core@0.1.14(typescript@7.0.2))(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+        specifier: ^0.4.0
+        version: 0.4.0(@x18n/core@0.1.14(typescript@7.0.2))(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
       '@x18n/cli':
         specifier: 0.1.14
         version: 0.1.14(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
@@ -216,15 +216,21 @@ importers:
   apps/index:
     dependencies:
       '@parlajs/core':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
     devDependencies:
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+      '@parlajs/format-icu':
+        specifier: ^0.3.0
+        version: 0.3.0
+      '@parlajs/format-mf2':
+        specifier: ^0.2.0
+        version: 0.2.0
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -234,9 +240,12 @@ importers:
 
   apps/react:
     dependencies:
+      '@parlajs/core':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@parlajs/react':
-        specifier: ^0.3.0
-        version: 0.3.0(@parlajs/core@0.3.0)(react@19.3.1)
+        specifier: ^0.4.0
+        version: 0.4.0(@parlajs/core@0.4.0)(react@19.3.1)
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -251,8 +260,8 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
       '@testing-library/dom':
         specifier: 10.4.2
         version: 10.4.2
@@ -283,9 +292,12 @@ importers:
 
   apps/solid:
     dependencies:
+      '@parlajs/core':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@parlajs/solid':
-        specifier: ^0.3.0
-        version: 0.3.0(@parlajs/core@0.3.0)(solid-js@2.0.4)
+        specifier: ^0.4.0
+        version: 0.4.0(@parlajs/core@0.4.0)(solid-js@2.0.4)
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -300,8 +312,8 @@ importers:
         version: 2.0.4
     devDependencies:
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
       '@solidjs/testing-library':
         specifier: 1.0.0-rc.2
         version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
@@ -323,9 +335,12 @@ importers:
 
   apps/svelte:
     dependencies:
+      '@parlajs/core':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@parlajs/svelte':
-        specifier: ^0.3.0
-        version: 0.3.0(@parlajs/core@0.3.0)(svelte@5.59.2)
+        specifier: ^0.4.0
+        version: 0.4.0(@parlajs/core@0.4.0)(svelte@5.59.2)
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -337,8 +352,8 @@ importers:
         version: 5.59.2
     devDependencies:
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.3.2
         version: 7.3.2(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
@@ -363,9 +378,12 @@ importers:
 
   apps/vue:
     dependencies:
-      '@parlajs/vue':
+      '@parlajs/core':
         specifier: ^0.4.0
-        version: 0.4.0(@parlajs/core@0.3.0)(vue@3.5.46(typescript@6.0.3))
+        version: 0.4.0
+      '@parlajs/vue':
+        specifier: ^0.5.0
+        version: 0.5.0(@parlajs/core@0.4.0)(vue@3.5.46(typescript@6.0.3))
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -377,8 +395,8 @@ importers:
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
       '@vitejs/plugin-vue':
         specifier: 6.0.11
         version: 6.0.11(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
@@ -423,11 +441,11 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
       '@parlajs/core':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
       '@parlajs/format-icu':
         specifier: ^0.3.0
         version: 0.3.0
@@ -445,26 +463,26 @@ importers:
   packages/ui:
     devDependencies:
       '@parlajs/compiler':
-        specifier: ^0.4.0
-        version: 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
+        specifier: ^0.5.0
+        version: 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
       '@parlajs/core':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
       '@parlajs/format-icu':
         specifier: ^0.3.0
         version: 0.3.0
       '@parlajs/react':
-        specifier: ^0.3.0
-        version: 0.3.0(@parlajs/core@0.3.0)(react@19.3.1)
-      '@parlajs/solid':
-        specifier: ^0.3.0
-        version: 0.3.0(@parlajs/core@0.3.0)(solid-js@2.0.4)
-      '@parlajs/svelte':
-        specifier: ^0.3.0
-        version: 0.3.0(@parlajs/core@0.3.0)(svelte@5.59.2)
-      '@parlajs/vue':
         specifier: ^0.4.0
-        version: 0.4.0(@parlajs/core@0.3.0)(vue@3.5.46(typescript@6.0.3))
+        version: 0.4.0(@parlajs/core@0.4.0)(react@19.3.1)
+      '@parlajs/solid':
+        specifier: ^0.4.0
+        version: 0.4.0(@parlajs/core@0.4.0)(solid-js@2.0.4)
+      '@parlajs/svelte':
+        specifier: ^0.4.0
+        version: 0.4.0(@parlajs/core@0.4.0)(svelte@5.59.2)
+      '@parlajs/vue':
+        specifier: ^0.5.0
+        version: 0.5.0(@parlajs/core@0.4.0)(vue@3.5.46(typescript@6.0.3))
       '@solidjs/web':
         specifier: 2.0.4
         version: 2.0.4(solid-js@2.0.4)
@@ -1374,8 +1392,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@parlajs/compiler@0.4.0':
-    resolution: {integrity: sha512-T23qZoPGRG+5BVHRzdUHZW26TLg0eyaNUxTkuVJaI7J/x0emq14AHq5+TY5jUJMjPlAEo8PICn3boIizWZwsig==}
+  '@parlajs/compiler@0.5.0':
+    resolution: {integrity: sha512-Ym7OvILpOrXoEKp8+FQ0so0A9fA2PhYpEWhDuQfX+GLbgN0cj/FiCi042W1ikg9FrDrG6neVDlNQaguvXw4slA==}
     engines: {node: ^22.18 || ^24 || >=26}
     hasBin: true
     peerDependencies:
@@ -1393,8 +1411,8 @@ packages:
       vue:
         optional: true
 
-  '@parlajs/core@0.3.0':
-    resolution: {integrity: sha512-798R5EFRot2K6RqOPJN7gV8O4HNmso/MYUy9fHJihSSFWdD5ZZR06OFagYIURICjC/83YIGLVG79aYJe6xwVpA==}
+  '@parlajs/core@0.4.0':
+    resolution: {integrity: sha512-OWGBgefmtU9G1dlYf3ft/CfibO/1X3tvvULM7/cq1+5J76RMcPP85mxsd4rIURAlMqRmemO8NxML6WrjzvvSSQ==}
 
   '@parlajs/format-icu@0.3.0':
     resolution: {integrity: sha512-pD9s+ikfT5tGbnDtdCzHSu7V0/TWc7hZXImGapaBi6H4wh0UdyOEVEd6JbHXWbsuGqZNljvX9FTCrFlvTYYQ4g==}
@@ -1402,32 +1420,32 @@ packages:
   '@parlajs/format-mf2@0.2.0':
     resolution: {integrity: sha512-lTJhoiETCjMwMbXEdJuWFpTq91VQfqwY7uRrJtjm/D7nOjNSpg62aQQ+APSfOCD/rNmIAJ2fdxNYlbOd89REmQ==}
 
-  '@parlajs/react@0.3.0':
-    resolution: {integrity: sha512-wx7x/CexZKSOUfB61xdsJb1waWbQrx/V+sHHxhoneud6mK66hdsWPPjU74+5ELAOe/mO+fFMYBrM2hqFec3OVA==}
+  '@parlajs/react@0.4.0':
+    resolution: {integrity: sha512-Rhuhsa6N/9SMsR1R1aRD4vWk96MjMX0U3EKnW+ElUMJxflTK5co8QFp/L57vxjHjrXTQ/XOvi8iOAMI/AbzO7Q==}
     peerDependencies:
-      '@parlajs/core': ^0.3.0
+      '@parlajs/core': ^0.4.0
       react: ^19.0.0
 
-  '@parlajs/solid@0.3.0':
-    resolution: {integrity: sha512-KtAZ43jYHsUo6dZfd27zzSbdo1gU9EJB6hc+rlPTz3XSkHMnXTm6NADTlk3YeBl1syBBn9BYZdZhn9C4DxIEQQ==}
+  '@parlajs/solid@0.4.0':
+    resolution: {integrity: sha512-9xrElCzG+50Kgis0m2gVRLbnYzRJZiT1+rZjKVDHZoYoiTA+ZFCOuRj7IjK7ijRHyIjh1aUO6qO5Qet1Pv2l0Q==}
     peerDependencies:
-      '@parlajs/core': ^0.3.0
+      '@parlajs/core': ^0.4.0
       solid-js: ^2.0.0
 
-  '@parlajs/svelte@0.3.0':
-    resolution: {integrity: sha512-mbw8G5TwSVcqRrNaI5QAWD+r+5HBaROlzP6LjBmhIQByS6KabJQmOk4VJtg8JeqUA6o8AhiBS4axpn4CRA8NEQ==}
+  '@parlajs/svelte@0.4.0':
+    resolution: {integrity: sha512-jXzUBsMbXe+zfT016qFnwGFKJ9i8EEvXismtqgmDoK482rPWvp+7l2DhoOCsOJ7rjRzMOxPAJ16odTE8E6Lkvw==}
     peerDependencies:
-      '@parlajs/core': ^0.3.0
+      '@parlajs/core': ^0.4.0
       svelte: ^5.55.1
 
-  '@parlajs/vue@0.4.0':
-    resolution: {integrity: sha512-GPGJuUIaQCIKRVFYHpp6hLHTeoweOOffGz93WdTUrghcyx9MKudJ2miwmbMfmpI7PtS8hHvm/lKMq45qrJXJWg==}
+  '@parlajs/vue@0.5.0':
+    resolution: {integrity: sha512-SRxA2Q6CWo12oojPC80pFBPvSh81rlPd1X/+J4+AqbmWpWvYVssrDfnyd+FLnbZQeEvrUsLDUixoD8+Ef+Qi0w==}
     peerDependencies:
-      '@parlajs/core': ^0.3.0
+      '@parlajs/core': ^0.4.0
       vue: ^3.5.0
 
-  '@parlajs/x18n-plugin@0.3.0':
-    resolution: {integrity: sha512-vBI7K7kRP/9YFcFU1gYNOKnLxVUSAAFzJosoH12lkSY3fuLi4p5oEoMszlGS0Uc9H/oZ72irM897ImaGpZb83g==}
+  '@parlajs/x18n-plugin@0.4.0':
+    resolution: {integrity: sha512-QGmB/lsTJjg443Wel750S6hqBVHiSTfk5yYy+Bw5uEQkYi61JePQf0paFqXeblBjvQ93FVfHCX2yuxE7R5tZuA==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       '@x18n/core': ^0.1.14
@@ -3293,7 +3311,7 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.96.0':
     optional: true
 
-  '@parlajs/compiler@0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))':
+  '@parlajs/compiler@0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       messageformat: 4.1.0
       oxc-parser: 0.160.0
@@ -3302,7 +3320,7 @@ snapshots:
       vite: 8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
       vue: 3.5.46(typescript@6.0.3)
 
-  '@parlajs/compiler@0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))':
+  '@parlajs/compiler@0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))':
     dependencies:
       messageformat: 4.1.0
       oxc-parser: 0.160.0
@@ -3311,7 +3329,7 @@ snapshots:
       vite: 8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
       vue: 3.5.46(typescript@7.0.2)
 
-  '@parlajs/core@0.3.0': {}
+  '@parlajs/core@0.4.0': {}
 
   '@parlajs/format-icu@0.3.0':
     dependencies:
@@ -3324,29 +3342,29 @@ snapshots:
     dependencies:
       messageformat: 4.1.0
 
-  '@parlajs/react@0.3.0(@parlajs/core@0.3.0)(react@19.3.1)':
+  '@parlajs/react@0.4.0(@parlajs/core@0.4.0)(react@19.3.1)':
     dependencies:
-      '@parlajs/core': 0.3.0
+      '@parlajs/core': 0.4.0
       react: 19.3.1
 
-  '@parlajs/solid@0.3.0(@parlajs/core@0.3.0)(solid-js@2.0.4)':
+  '@parlajs/solid@0.4.0(@parlajs/core@0.4.0)(solid-js@2.0.4)':
     dependencies:
-      '@parlajs/core': 0.3.0
+      '@parlajs/core': 0.4.0
       solid-js: 2.0.4
 
-  '@parlajs/svelte@0.3.0(@parlajs/core@0.3.0)(svelte@5.59.2)':
+  '@parlajs/svelte@0.4.0(@parlajs/core@0.4.0)(svelte@5.59.2)':
     dependencies:
-      '@parlajs/core': 0.3.0
+      '@parlajs/core': 0.4.0
       svelte: 5.59.2
 
-  '@parlajs/vue@0.4.0(@parlajs/core@0.3.0)(vue@3.5.46(typescript@6.0.3))':
+  '@parlajs/vue@0.5.0(@parlajs/core@0.4.0)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@parlajs/core': 0.3.0
+      '@parlajs/core': 0.4.0
       vue: 3.5.46(typescript@6.0.3)
 
-  '@parlajs/x18n-plugin@0.3.0(@x18n/core@0.1.14(typescript@7.0.2))(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))':
+  '@parlajs/x18n-plugin@0.4.0(@x18n/core@0.1.14(typescript@7.0.2))(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))':
     dependencies:
-      '@parlajs/compiler': 0.4.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
+      '@parlajs/compiler': 0.5.0(svelte@5.59.2)(vite@8.3.8(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@7.0.2))
       '@x18n/core': 0.1.14(typescript@7.0.2)
     optionalDependencies:
       svelte: 5.59.2

@@ -1,5 +1,5 @@
+import type { Locale } from '@parlajs/core';
 import { ParlaProvider } from '@parlajs/solid';
-import type { Locale } from '@parlajs/solid';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { LocaleSwitcher } from '@showcase/ui/solid';
 import { fireEvent, render, screen } from '@solidjs/testing-library';

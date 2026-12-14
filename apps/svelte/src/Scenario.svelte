@@ -1,14 +1,13 @@
 <script lang="ts">
-  import type { Rich as Parts } from '@parlajs/svelte';
+  import { Rich } from '@parlajs/svelte';
   import type { Source } from '@showcase/kit/sources.ts';
-  import { Rich } from '@showcase/ui/svelte';
   import type { Snippet } from 'svelte';
 
   import CodePanel from './code/CodePanel.svelte';
 
   interface Props {
     title: string;
-    intro: Parts;
+    intro: Rich;
     sources: ReadonlyArray<Source>;
     children?: Snippet;
   }

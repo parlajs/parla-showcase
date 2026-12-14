@@ -1,17 +1,15 @@
 <script lang="ts">
-  import { useParla } from '@parlajs/svelte';
-  import type { Rich as Parts } from '@parlajs/svelte';
+  import { Rich, useParla } from '@parlajs/svelte';
   import { adapters } from '@showcase/kit/adapters.ts';
   import { pageHref } from '@showcase/kit/pages.ts';
   import type { PageId } from '@showcase/kit/pages.ts';
-  import { Rich } from '@showcase/ui/svelte';
 
   import { shell } from '../../parla/namespaces/shell.js';
 
   const framework = adapters.svelte.name;
 
   const { t } = useParla([shell]);
-  const cards: Array<[PageId, string, Parts]> = $derived([
+  const cards: Array<[PageId, string, Rich]> = $derived([
     ['plurals', t.shell.pages.plurals.title(), t.shell.pages.plurals.intro()],
     ['select', t.shell.pages.select.title(), t.shell.pages.select.intro()],
     ['formatting', t.shell.pages.formatting.title(), t.shell.pages.formatting.intro()],
