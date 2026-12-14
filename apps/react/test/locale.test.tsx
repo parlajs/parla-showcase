@@ -1,5 +1,5 @@
+import type { Locale } from '@parlajs/core';
 import { ParlaProvider } from '@parlajs/react';
-import type { Locale } from '@parlajs/react';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { LocaleSwitcher } from '@showcase/ui/react';
 import { act, fireEvent, render, screen } from '@testing-library/react';

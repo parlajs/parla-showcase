@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { ParlaLoad, useParla } from '@parlajs/svelte';
-  import { Rich } from '@showcase/ui/svelte';
+  import { ParlaLoad, Rich, useParla } from '@parlajs/svelte';
 
   import Loading from '../../lab/Loading.svelte';
   import { account } from '../../parla/namespaces/account.js';

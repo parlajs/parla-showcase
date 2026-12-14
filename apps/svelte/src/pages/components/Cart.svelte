@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { useParla } from '@parlajs/svelte';
-  import type { Rich as Parts } from '@parlajs/svelte';
-  import { Rich } from '@showcase/ui/svelte';
+  import { Rich, useParla } from '@parlajs/svelte';
+  import type { Snippet } from 'svelte';
 
   import { checkout } from '../../parla/namespaces/checkout.js';
 
@@ -12,7 +11,7 @@
   let count = $state(2);
 </script>
 
-{#snippet link(children: Parts)}<a href="#/components"><Rich value={children} /></a>{/snippet}
+{#snippet link(children: Snippet)}<a href="#/components">{@render children()}</a>{/snippet}
 
 <section class="card">
   <h2>{t.checkout.title()}</h2>
@@ -28,8 +27,6 @@
   </div>
   <p>{t.checkout.total({ amount: count * PRICE })}</p>
   <p>{t.checkout.delivery({ date: delivery })}</p>
-  <p class="muted">
-    <Rich value={t.checkout.terms({ link: (children) => ({ snippet: link, children }) })} />
-  </p>
+  <p class="muted"><Rich value={t.checkout.terms({ link })} /></p>
   <button type="button" class="primary" disabled={count === 0}>{t.checkout.pay()}</button>
 </section>

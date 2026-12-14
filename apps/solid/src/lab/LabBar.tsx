@@ -1,5 +1,5 @@
+import type { Locale } from '@parlajs/core';
 import { useLocale, useParla } from '@parlajs/solid';
-import type { Locale } from '@parlajs/solid';
 import { DELAYS, isLoading, lab, updateLab } from '@showcase/kit/lab.ts';
 import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { createSignal, For, Show } from 'solid-js';

@@ -1,5 +1,6 @@
+import type { Namespace } from '@parlajs/core';
 import { createParla, ParlaProvider } from '@parlajs/react';
-import type { Namespace, Parla } from '@parlajs/react';
+import type { Parla } from '@parlajs/react';
 import { common } from '@showcase/ui/namespaces/common.js';
 import type { ReactNode } from 'react';
 

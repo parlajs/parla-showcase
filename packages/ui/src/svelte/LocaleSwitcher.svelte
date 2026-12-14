@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
-  import type { Locale } from '@parlajs/svelte';
+  import type { Locale } from '@parlajs/core';
 
   import { ownName } from '../ownName.ts';
   import { common } from '../parla/namespaces/common.js';

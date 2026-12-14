@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import type { Locale } from '@parlajs/core';
 import { useLocale, useParla } from '@parlajs/vue';
-import type { Locale } from '@parlajs/vue';
 
 import { ownName } from '../ownName.ts';
 import { common } from '../parla/namespaces/common.js';

@@ -1,4 +1,4 @@
-import type { Locale } from '@parlajs/vue';
+import type { Locale } from '@parlajs/core';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { LocaleSwitcher } from '@showcase/ui/vue';
 import { mount } from '@vue/test-utils';

@@ -1,4 +1,4 @@
-import type { Locale } from '@parlajs/svelte';
+import type { Locale } from '@parlajs/core';
 import { common } from '@showcase/ui/namespaces/common.js';
 import { LocaleSwitcher } from '@showcase/ui/svelte';
 import { fireEvent, render, screen } from '@testing-library/svelte';
