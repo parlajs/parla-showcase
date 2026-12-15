@@ -30,12 +30,12 @@ pnpm test:e2e  # Playwright, every page in every adapter, on dist/
 ```
 
 Catalogs and usages are checked by [x18n](https://x18n.dev), through
-[`@parlajs/x18n-plugin`](https://parlajs.github.io/parla/tooling/x18n).
+[`x18n-plugin-parla`](https://parlajs.github.io/parla/tooling/x18n).
 
 ## Updating Parla
 
 Parla comes from npm; `minimumReleaseAgeExclude` lets a fresh release in at once.
 
 ```sh
-pnpm update '@parlajs/*' --latest
+pnpm update '@parlajs/*' x18n-plugin-parla --latest
 ```

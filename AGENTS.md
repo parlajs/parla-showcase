@@ -19,11 +19,11 @@ Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
 | `packages/kit/src/adapters.ts`  | Every adapter: the index, ports and `dist/` folders read it      |
 | `packages/ui`                   | Owns and builds `common` (ICU); components per framework         |
 | `e2e`                           | Playwright, on the built `dist/`: one spec runs every adapter    |
-| `x18n.config.ts`                | [x18n](https://x18n.dev) checks, via `@parlajs/x18n-plugin`      |
+| `x18n.config.ts`                | [x18n](https://x18n.dev) checks, via `x18n-plugin-parla`         |
 | `oxlint.config.ts`              | oxlint, type-aware: lint after `parla build`                     |
 | `.github/workflows`             | `ci.yml` gates on `CI OK`, then calls `pages.yml` on `main`      |
 
-- **Parla comes from npm**: `pnpm update '@parlajs/*' --latest` takes a release.
+- **Parla comes from npm**: `pnpm update '@parlajs/*' x18n-plugin-parla --latest` takes a release.
 - **A new adapter needs an entry in `packages/kit/src/adapters.ts` and its app in `apps/`.**
 - **Components get `t` from `useParla([ns])` or a `{ t }: { t: Translations<typeof ns> }` parameter**,
   each `ns` imported from a `namespaces/<ns>.js` module: x18n reads nothing else.
@@ -35,7 +35,7 @@ Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
 - **`packages/ui` pins each framework and its peers as its app does**: two copies would break context.
 - **Keys reach x18n as `ns:path.to.key`**.
 - **x18n reads React's usages only**: a key only another app uses is reported as unused, as a warning.
-- **After updating `@parlajs/x18n-plugin`, delete `node_modules/.cache/x18n`**: the cache ignores the plugin.
+- **After updating `x18n-plugin-parla`, delete `node_modules/.cache/x18n`**: the cache ignores the plugin.
 
 ## Conventions
 

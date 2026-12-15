@@ -14,7 +14,7 @@
     "typecheck": "parla build"
   },
   "devDependencies": {
-    "@parlajs/compiler": "^0.5.0",
+    "@parlajs/compiler": "^0.5.1",
     "@parlajs/core": "^0.4.0",
     "@parlajs/format-icu": "^0.3.0",
     "@parlajs/react": "^0.4.0",
