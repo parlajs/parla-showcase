@@ -1,5 +1,5 @@
-import parla from '@parlajs/x18n-plugin';
 import { defineConfig } from '@x18n/cli';
+import parla from 'x18n-plugin-parla';
 
 export default defineConfig({
   sourceLocale: 'en',

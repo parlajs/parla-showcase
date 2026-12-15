@@ -10,3 +10,4 @@ minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - '@marcalexiei/*'
   - '@parlajs/*'
+  - x18n-plugin-parla
