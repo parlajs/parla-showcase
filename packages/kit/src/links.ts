@@ -5,7 +5,7 @@ import { pageHref } from './pages.ts';
 import type { PageId } from './pages.ts';
 
 export const homeHref = docsUrl({ dev: import.meta.env.DEV, hostname: location.hostname });
-export const docsHref = `${homeHref}overview/`;
+export const docsHref = `${homeHref}land/`;
 export const blogHref = `${homeHref}blog/`;
 
 // In dev, the host this page came from, so the links work from another device too.
