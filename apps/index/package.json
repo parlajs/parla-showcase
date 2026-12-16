@@ -17,6 +17,6 @@
     "@parlajs/format-icu": "^0.3.0",
     "@parlajs/format-mf2": "^0.2.0",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.4.2"
   }
 }
