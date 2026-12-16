@@ -20,11 +20,11 @@
   },
   "devDependencies": {
     "@marcalexiei/oxfmt-config": "2.0.1",
-    "@marcalexiei/oxlint-config": "1.11.0",
+    "@marcalexiei/oxlint-config": "1.12.1",
     "@x18n/cli": "0.2.0",
     "knip": "6.45.1",
     "oxfmt": "0.80.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2",
     "x18n-plugin-parla": "^0.1.0"
