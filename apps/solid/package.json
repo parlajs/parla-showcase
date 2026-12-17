@@ -14,8 +14,8 @@
     "@parlajs/solid": "^0.4.0",
     "@showcase/kit": "workspace:*",
     "@showcase/ui": "workspace:*",
-    "@solidjs/web": "2.0.4",
-    "solid-js": "2.0.4"
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
   },
   "devDependencies": {
     "@parlajs/compiler": "^0.5.1",
@@ -23,7 +23,7 @@
     "@solidjs/vite-plugin": "3.0.1",
     "happy-dom": "21.0.4",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   }
 }

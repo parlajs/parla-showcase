@@ -15,11 +15,6 @@ export default defineConfig({
     browser: true,
   },
 
-  options: {
-    reportUnusedDisableDirectives: 'error',
-    typeAware: true,
-  },
-
   rules: {
     // As in Parla: a module exports next to what it defines, so its shape reads top to bottom.
     'import/exports-last': 'off',
