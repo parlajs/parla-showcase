@@ -15,11 +15,6 @@ export default defineConfig({
     browser: true,
   },
 
-  rules: {
-    // As in Parla: a module exports next to what it defines, so its shape reads top to bottom.
-    'import/exports-last': 'off',
-  },
-
   overrides: [
     {
       // Each line is a type error pinned with `@ts-expect-error`, so its values are error-typed.
