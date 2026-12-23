@@ -31,15 +31,15 @@ export function Page(): Element {
       <p class="intro">{t.shell.home.intro()}</p>
       <p class="callout">{t.shell.home.try()}</p>
       <h2>{t.shell.home.cards({ count: cards().length })}</h2>
-      <ul class="cards">
+      <ul class="feature-cards">
         <For each={cards()} keyed={([id]) => id}>
           {(card) => (
             <li>
-              <a href={pageHref(card()[0])}>
-                <span class="head" data-page={card()[0]}>
+              <a class="feature-card" href={pageHref(card()[0])}>
+                <span class="feature-card-head" data-page={card()[0]}>
                   <strong>{card()[1]}</strong>
                 </span>
-                <span class="body">{card()[2]}</span>
+                <span class="feature-card-body">{card()[2]}</span>
               </a>
             </li>
           )}

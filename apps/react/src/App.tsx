@@ -62,7 +62,7 @@ export function App(): ReactNode {
             height={126}
           />
         </a>
-        <nav className="site-nav" aria-label="Parla">
+        <nav className="site-links" aria-label="Parla">
           <a href={docsHref} data-label="Docs">
             Docs
           </a>

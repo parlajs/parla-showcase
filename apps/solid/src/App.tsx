@@ -66,7 +66,7 @@ export function App(): Element {
             height={126}
           />
         </a>
-        <nav class="site-nav" aria-label="Parla">
+        <nav class="site-links" aria-label="Parla">
           <a href={docsHref} data-label="Docs">
             Docs
           </a>

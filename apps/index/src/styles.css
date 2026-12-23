@@ -335,9 +335,7 @@ input[type='radio'] {
   opacity: 0;
 }
 #pages {
-  display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
   padding: 1.75rem 1rem 1rem;
   --card-accent: var(--tint);
 }
@@ -346,7 +344,7 @@ input[type='radio'] {
   overflow-wrap: anywhere;
 }
 /* Five columns are narrow: the longest title fits on one line. */
-#pages .head {
+#pages .feature-card-head {
   font-size: 0.95rem;
 }
 #pages code {

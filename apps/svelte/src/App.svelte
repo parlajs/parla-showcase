@@ -61,7 +61,7 @@
         height={126}
       />
     </a>
-    <nav class="site-nav" aria-label="Parla">
+    <nav class="site-links" aria-label="Parla">
       <a href={docsHref} data-label="Docs">Docs</a>
       <a href={indexHref} aria-current="true" data-label="Showcase">Showcase</a>
       <a href={blogHref} data-label="Blog">Blog</a>

@@ -38,7 +38,7 @@ for (const adapter of adapterIds) {
 
     test('the overview links every scenario', async ({ page, open }) => {
       await open(adapter, 'home');
-      const cards = page.locator('main .cards a');
+      const cards = page.locator('main .feature-cards a');
       await expect(cards).toHaveCount(pageIds.length - 1);
       await cards.filter({ hasText: shell.pages.select.title }).click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(shell.pages.select.title);

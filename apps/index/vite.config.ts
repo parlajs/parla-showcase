@@ -29,7 +29,7 @@ function adapterLinks(): Plugin {
     pageIds
       .map(
         (page) =>
-          `<li><a href="${href('react')}${pageHref(page)}"><span class="head" data-page="${page}"><b>${shell.nav[page]}</b></span><span class="body">${cards[page]}</span></a></li>`,
+          `<li><a class="feature-card" href="${href('react')}${pageHref(page)}"><span class="feature-card-head" data-page="${page}"><b>${shell.nav[page]}</b></span><span class="feature-card-body">${cards[page]}</span></a></li>`,
       )
       .join('');
   return {
