@@ -2,7 +2,8 @@ import { parla } from '@parlajs/compiler/vite';
 import { adapterIds, adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
 import type { AdapterId } from '@showcase/kit/adapters.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
-import { siteLinks } from '@showcase/kit/sites.ts';
+import { headerLinks, siteLinks } from '@showcase/kit/sites.ts';
+import type { HeaderLinks } from '@showcase/kit/sites.ts';
 import { publicDir, themeScript } from '@showcase/kit/vite.ts';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
@@ -11,6 +12,14 @@ import shell from '../../packages/kit/locales/en/shell.json' with { type: 'json'
 
 import { cards } from './src/cards.ts';
 
+const anchors = (links: HeaderLinks['sections']): string =>
+  links
+    .map(
+      ({ label, href, current }) =>
+        `<a href="${href}"${current ? ' aria-current="true"' : ''} data-label="${label}">${label}</a>`,
+    )
+    .join('');
+
 /** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
   let dev = false;
@@ -18,6 +27,8 @@ function adapterLinks(): Plugin {
   let hostname = 'localhost';
   const href = (id: AdapterId): string =>
     dev ? `http://${hostname}:${adapters[id].port}/` : `./${id}/`;
+  const header = (): HeaderLinks =>
+    headerLinks({ site: 'showcase', section: 'showcase', own: './', dev, hostname });
   const radios = (): string =>
     adapterIds
       .map(
@@ -48,8 +59,10 @@ function adapterLinks(): Plugin {
         .replace('<!-- adapters -->', radios)
         .replace('<!-- pages -->', links)
         .replace('%REACT_APP%', () => href('react'))
-        .replaceAll('%DOCS%', () => siteLinks({ dev, hostname }).parla)
-        .replace('%BLOOD%', () => siteLinks({ dev, hostname }).blood),
+        .replace('<!-- sections -->', () => anchors(header().sections))
+        .replace('<!-- languages -->', () => anchors(header().languages))
+        .replace('%REPO%', () => header().repo)
+        .replaceAll('%DOCS%', () => siteLinks({ dev, hostname }).parla),
   };
 }
 

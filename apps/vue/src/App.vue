@@ -2,14 +2,7 @@
 import { useParla } from '@parlajs/vue';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import {
-  adapterHref,
-  blogHref,
-  bloodHref,
-  docsHref,
-  homeHref,
-  indexHref,
-} from '@showcase/kit/links.ts';
+import { adapterHref, header, homeHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -64,10 +57,25 @@ watchEffect(() => {
           height="126" />
       </a>
       <nav class="site-links" aria-label="Parla">
-        <a :href="docsHref" data-label="Docs">Docs</a>
-        <a :href="indexHref" aria-current="true" data-label="Showcase">Showcase</a>
-        <a :href="blogHref" data-label="Blog">Blog</a>
-        <a :href="bloodHref" data-label="Blood">Blood</a>
+        <a
+          v-for="{ label, href, current } in header.sections"
+          :key="label"
+          :href="href"
+          :aria-current="current ? 'true' : undefined"
+          :data-label="label"
+          >{{ label }}</a
+        >
+        <span class="site-switch" role="group" aria-label="Programming language">
+          <a
+            v-for="{ label, href, current } in header.languages"
+            :key="label"
+            :href="href"
+            :aria-current="current ? 'true' : undefined"
+            :data-label="label"
+            >{{ label }}</a
+          >
+        </span>
+        <a class="site-github" :href="header.repo" aria-label="GitHub"></a>
       </nav>
       <span class="theme-select">
         <select

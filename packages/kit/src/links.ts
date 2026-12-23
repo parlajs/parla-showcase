@@ -2,20 +2,25 @@ import { adapters, INDEX_PORT } from './adapters.ts';
 import type { AdapterId } from './adapters.ts';
 import { pageHref } from './pages.ts';
 import type { PageId } from './pages.ts';
-import { siteLinks } from './sites.ts';
+import { headerLinks, siteLinks } from './sites.ts';
 
-export const { parla: homeHref, blood: bloodHref } = siteLinks({
-  dev: import.meta.env.DEV,
-  hostname: location.hostname,
-});
-export const docsHref = `${homeHref}land/`;
-export const blogHref = `${homeHref}blog/`;
+const where = { dev: import.meta.env.DEV, hostname: location.hostname };
+
+export const homeHref = siteLinks(where).parla;
 
 // In dev, the host this page came from, so the links work from another device too.
 const devServer = (port: number): string => `${location.protocol}//${location.hostname}:${port}/`;
 
 /** The index: the folder above a built app's, but another server in dev. */
 export const indexHref = import.meta.env.DEV ? devServer(INDEX_PORT) : '../';
+
+/** The header's links, drawn by each app. */
+export const header = headerLinks({
+  ...where,
+  site: 'showcase',
+  section: 'showcase',
+  own: indexHref,
+});
 
 /** A page in another adapter's app. */
 export const adapterHref = (id: AdapterId, page: PageId): string =>
