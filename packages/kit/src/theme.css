@@ -22,7 +22,8 @@
 }
 /* The reader's choice, shared with the docs: `theme.ts` sets it. */
 :root[data-theme='light'] {
-  color-scheme: light;
+  /* `only`: Safari's Adaptive Dark Mode recolours a page that is just `light`. */
+  color-scheme: light only;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;

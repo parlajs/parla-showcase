@@ -453,8 +453,8 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0
       '@parlajs/site-kit':
-        specifier: github:parlajs/site-kit#bdd749641cf20a566882477928ddb089d82947f6
-        version: https://codeload.github.com/parlajs/site-kit/tar.gz/bdd749641cf20a566882477928ddb089d82947f6
+        specifier: github:parlajs/site-kit#875c1514baca35fde06d6cd30a88544c37354ba7
+        version: https://codeload.github.com/parlajs/site-kit/tar.gz/875c1514baca35fde06d6cd30a88544c37354ba7
     devDependencies:
       typescript:
         specifier: 7.0.2
@@ -1305,8 +1305,8 @@ packages:
       '@parlajs/core': ^0.4.0
       react: ^19.0.0
 
-  '@parlajs/site-kit@https://codeload.github.com/parlajs/site-kit/tar.gz/bdd749641cf20a566882477928ddb089d82947f6':
-    resolution: {gitHosted: true, integrity: sha512-fNtekszwnpzLqrqrlTScAl8uRjbKbAqEIqalUeOXtmxCyB0IBHuSVFGU13KQzb4x7EpaOjwersi++KuoeYhwrA==, tarball: https://codeload.github.com/parlajs/site-kit/tar.gz/bdd749641cf20a566882477928ddb089d82947f6}
+  '@parlajs/site-kit@https://codeload.github.com/parlajs/site-kit/tar.gz/875c1514baca35fde06d6cd30a88544c37354ba7':
+    resolution: {gitHosted: true, integrity: sha512-z27xb2X94hkQPGiq0iiYO56gJq2y8dhj3T3pAfoRXz8Wj7uGEV6cmS9z7h9vghksrvt1kjkasALcyVUp0H14JQ==, tarball: https://codeload.github.com/parlajs/site-kit/tar.gz/875c1514baca35fde06d6cd30a88544c37354ba7}
     version: 0.0.0
     peerDependencies:
       '@astrojs/starlight': '>=0.43.3'
@@ -3179,7 +3179,7 @@ snapshots:
       '@parlajs/core': 0.4.0
       react: 19.3.1
 
-  '@parlajs/site-kit@https://codeload.github.com/parlajs/site-kit/tar.gz/bdd749641cf20a566882477928ddb089d82947f6':
+  '@parlajs/site-kit@https://codeload.github.com/parlajs/site-kit/tar.gz/875c1514baca35fde06d6cd30a88544c37354ba7':
     dependencies:
       '@fontsource-variable/geist': 5.3.1
 

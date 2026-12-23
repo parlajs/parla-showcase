@@ -1,7 +1,14 @@
 import { useParla } from '@parlajs/react';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, blogHref, docsHref, homeHref, indexHref } from '@showcase/kit/links.ts';
+import {
+  adapterHref,
+  blogHref,
+  bloodHref,
+  docsHref,
+  homeHref,
+  indexHref,
+} from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -71,6 +78,9 @@ export function App(): ReactNode {
           </a>
           <a href={blogHref} data-label="Blog">
             Blog
+          </a>
+          <a href={bloodHref} data-label="Blood">
+            Blood
           </a>
         </nav>
         <span className="theme-select">

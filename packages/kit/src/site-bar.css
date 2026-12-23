@@ -105,6 +105,10 @@
   .site-links a {
     padding-inline: 0.5rem;
   }
+  /* The docs' menu links it. */
+  .site-links [data-label='Blood'] {
+    display: none;
+  }
   .site-bar .site-links::after {
     display: none;
   }

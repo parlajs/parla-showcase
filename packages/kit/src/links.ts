@@ -1,10 +1,13 @@
 import { adapters, INDEX_PORT } from './adapters.ts';
 import type { AdapterId } from './adapters.ts';
-import { docsUrl } from './docs.ts';
 import { pageHref } from './pages.ts';
 import type { PageId } from './pages.ts';
+import { siteLinks } from './sites.ts';
 
-export const homeHref = docsUrl({ dev: import.meta.env.DEV, hostname: location.hostname });
+export const { parla: homeHref, blood: bloodHref } = siteLinks({
+  dev: import.meta.env.DEV,
+  hostname: location.hostname,
+});
 export const docsHref = `${homeHref}land/`;
 export const blogHref = `${homeHref}blog/`;
 

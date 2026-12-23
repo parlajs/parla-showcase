@@ -1,8 +1,8 @@
 import { parla } from '@parlajs/compiler/vite';
 import { adapterIds, adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
 import type { AdapterId } from '@showcase/kit/adapters.ts';
-import { docsUrl } from '@showcase/kit/docs.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
+import { siteLinks } from '@showcase/kit/sites.ts';
 import { publicDir, themeScript } from '@showcase/kit/vite.ts';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
@@ -48,7 +48,8 @@ function adapterLinks(): Plugin {
         .replace('<!-- adapters -->', radios)
         .replace('<!-- pages -->', links)
         .replace('%REACT_APP%', () => href('react'))
-        .replaceAll('%DOCS%', () => docsUrl({ dev, hostname })),
+        .replaceAll('%DOCS%', () => siteLinks({ dev, hostname }).parla)
+        .replace('%BLOOD%', () => siteLinks({ dev, hostname }).blood),
   };
 }
 
