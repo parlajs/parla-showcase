@@ -132,6 +132,10 @@
   .site-bar {
     column-gap: 8px;
   }
+  /* Keeps the bar on one line at 360px, beside the logo. */
+  .site-nav a {
+    padding-inline: 0.5rem;
+  }
   .site-bar .site-nav::after {
     display: none;
   }

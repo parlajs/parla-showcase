@@ -51,14 +51,14 @@ export function App(): ReactNode {
             className="on-light"
             src={`${import.meta.env.BASE_URL}logo.svg`}
             alt="Parla"
-            width={319}
+            width={362}
             height={126}
           />
           <img
             className="on-dark"
             src={`${import.meta.env.BASE_URL}logo-dark.svg`}
             alt="Parla"
-            width={319}
+            width={362}
             height={126}
           />
         </a>
