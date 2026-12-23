@@ -22,7 +22,8 @@
 }
 /* The reader's choice, shared with the docs: `theme.ts` sets it. */
 :root[data-theme='light'] {
-  color-scheme: light;
+  /* `only`: Safari's Adaptive Dark Mode recolours a page that is just `light`. */
+  color-scheme: light only;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -31,22 +32,22 @@
 [data-framework='react'] {
   --framework: #61dafb;
   --tint: light-dark(#149eca, var(--framework));
-  --icon: url('./icons/react.svg');
+  --icon: url('@parlajs/site-kit/icons/react.svg');
 }
 [data-framework='solid'] {
   --framework: #5b94e0;
   --tint: light-dark(#4f88c6, var(--framework));
-  --icon: url('./icons/solid.svg');
+  --icon: url('@parlajs/site-kit/icons/solid.svg');
 }
 [data-framework='svelte'] {
   --framework: #ff6a3d;
   --tint: light-dark(#ff3e00, var(--framework));
-  --icon: url('./icons/svelte.svg');
+  --icon: url('@parlajs/site-kit/icons/svelte.svg');
 }
 [data-framework='vue'] {
   --framework: #42d392;
   --tint: light-dark(#34a36f, var(--framework));
-  --icon: url('./icons/vue.svg');
+  --icon: url('@parlajs/site-kit/icons/vue.svg');
 }
 /* Each page's icon (Lucide, ISC), on its cards and in the nav. */
 [data-page='home'] {

@@ -1,4 +1,12 @@
 /* The logo and the site's links, in the index's bar and in each app's header. */
+@import '@parlajs/site-kit/site-links.css';
+
+/* The docs' header links: black or white, not the page's ink, and Starlight's rule. */
+:root {
+  --site-links-ink: light-dark(#000, #fff);
+  --site-links-mark: var(--sky);
+  --site-links-rule: light-dark(oklch(86.3% 0 0), oklch(29% 0 0));
+}
 .logo img {
   display: block;
   /* As Starlight sizes the docs' logo, which Safari draws a pixel narrower otherwise. */
@@ -12,37 +20,6 @@
 :root:not([data-theme='dark']) .logo .on-dark {
   display: none;
 }
-.site-nav {
-  display: flex;
-  gap: 0.25rem;
-}
-.site-nav a {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  text-decoration: none;
-  /* The docs' header links: black or white, not the page's ink. */
-  color: light-dark(#000, #fff);
-}
-/* A hidden bold label sizes each link, so marking the section moves none of them. */
-.site-nav a::after {
-  content: attr(data-label) / '';
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  font-weight: 650;
-}
-.site-nav a:hover {
-  background: color-mix(in srgb, currentColor 9%, transparent);
-}
-.site-nav [aria-current] {
-  font-weight: 650;
-  text-decoration: underline 2px var(--sky);
-  text-underline-offset: 0.45em;
-}
 /* The bar spans the page, its content does not; as tall as the docs' header. */
 .site-bar {
   display: flex;
@@ -55,16 +32,8 @@
   line-height: 1.625;
   border-block-end: 1px solid light-dark(oklch(93.3% 0 0), transparent);
 }
-.site-bar .site-nav {
+.site-bar .site-links {
   margin-inline-start: auto;
-}
-/* The docs' rule between their links and the theme select. */
-.site-bar .site-nav::after {
-  content: '';
-  align-self: center;
-  height: 1.625rem;
-  margin-inline-start: 0.375rem;
-  border-inline-end: 1px solid light-dark(oklch(86.3% 0 0), oklch(29% 0 0));
 }
 /* Starlight's theme select, as the docs show it: its icons (MIT), sizes and spacing. */
 .theme-select {
@@ -123,6 +92,11 @@
     min-height: 3.5rem;
     padding-inline: 16px;
   }
+  /* One line: the docs' menu has these. */
+  .site-switch,
+  .site-links .site-github {
+    display: none;
+  }
   .logo img {
     height: 32px;
   }
@@ -133,10 +107,10 @@
     column-gap: 8px;
   }
   /* Keeps the bar on one line at 360px, beside the logo. */
-  .site-nav a {
+  .site-links a {
     padding-inline: 0.5rem;
   }
-  .site-bar .site-nav::after {
+  .site-bar .site-links::after {
     display: none;
   }
   .theme-select select {

@@ -27,12 +27,12 @@
   <p class="intro">{t.shell.home.intro()}</p>
   <p class="callout"><Rich value={t.shell.home.try()} /></p>
   <h2>{t.shell.home.cards({ count: cards.length })}</h2>
-  <ul class="cards">
+  <ul class="feature-cards">
     {#each cards as [id, title, intro] (id)}
       <li>
-        <a href={pageHref(id)}>
-          <span class="head" data-page={id}><strong>{title}</strong></span>
-          <span class="body"><Rich value={intro} /></span>
+        <a class="feature-card" href={pageHref(id)}>
+          <span class="feature-card-head" data-page={id}><strong>{title}</strong></span>
+          <span class="feature-card-body"><Rich value={intro} /></span>
         </a>
       </li>
     {/each}

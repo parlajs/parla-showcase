@@ -29,14 +29,14 @@ export function Page(): ReactNode {
       <p className="intro">{t.shell.home.intro()}</p>
       <p className="callout">{t.shell.home.try()}</p>
       <h2>{t.shell.home.cards({ count: cards.length })}</h2>
-      <ul className="cards">
+      <ul className="feature-cards">
         {cards.map(([id, title, intro]) => (
           <li key={id}>
-            <a href={pageHref(id)}>
-              <span className="head" data-page={id}>
+            <a className="feature-card" href={pageHref(id)}>
+              <span className="feature-card-head" data-page={id}>
                 <strong>{title}</strong>
               </span>
-              <span className="body">{intro}</span>
+              <span className="feature-card-body">{intro}</span>
             </a>
           </li>
         ))}

@@ -805,12 +805,8 @@ button[aria-selected='true'] {
 }
 
 /* Home */
-.cards {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 12px;
+.feature-cards {
+  --feature-card-min: 250px;
   --card-accent: var(--accent);
 }
 
@@ -899,6 +895,12 @@ button[aria-selected='true'] {
   order: -1;
   width: 14px;
   height: 14px;
+}
+/* Registered, as Safari draws an unregistered one's light-dark() in a gradient in its light colour. */
+@property --logo {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
 }
 /* Both logos in one box, so a tab's `::after` is free for its tail. */
 :is(.framework-file, .ts-file)::before {

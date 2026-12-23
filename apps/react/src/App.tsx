@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/react';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, blogHref, docsHref, homeHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, header, homeHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -62,16 +62,28 @@ export function App(): ReactNode {
             height={126}
           />
         </a>
-        <nav className="site-nav" aria-label="Parla">
-          <a href={docsHref} data-label="Docs">
-            Docs
-          </a>
-          <a href={indexHref} aria-current="true" data-label="Showcase">
-            Showcase
-          </a>
-          <a href={blogHref} data-label="Blog">
-            Blog
-          </a>
+        <nav className="site-links" aria-label="Parla">
+          {header.sections.map(({ label, href, current }) => (
+            <a
+              key={label}
+              href={href}
+              aria-current={current ? 'true' : undefined}
+              data-label={label}>
+              {label}
+            </a>
+          ))}
+          <span className="site-switch" role="group" aria-label="Programming language">
+            {header.languages.map(({ label, href, current }) => (
+              <a
+                key={label}
+                href={href}
+                aria-current={current ? 'true' : undefined}
+                data-label={label}>
+                {label}
+              </a>
+            ))}
+          </span>
+          <a className="site-github" href={header.repo} aria-label="GitHub" />
         </nav>
         <span className="theme-select">
           <select

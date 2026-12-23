@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/solid';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, blogHref, docsHref, homeHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, header, homeHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -66,16 +66,30 @@ export function App(): Element {
             height={126}
           />
         </a>
-        <nav class="site-nav" aria-label="Parla">
-          <a href={docsHref} data-label="Docs">
-            Docs
-          </a>
-          <a href={indexHref} aria-current="true" data-label="Showcase">
-            Showcase
-          </a>
-          <a href={blogHref} data-label="Blog">
-            Blog
-          </a>
+        <nav class="site-links" aria-label="Parla">
+          <For each={header.sections}>
+            {(link) => (
+              <a
+                href={link.href}
+                aria-current={link.current ? 'true' : undefined}
+                data-label={link.label}>
+                {link.label}
+              </a>
+            )}
+          </For>
+          <span class="site-switch" role="group" aria-label="Programming language">
+            <For each={header.languages}>
+              {(link) => (
+                <a
+                  href={link.href}
+                  aria-current={link.current ? 'true' : undefined}
+                  data-label={link.label}>
+                  {link.label}
+                </a>
+              )}
+            </For>
+          </span>
+          <a class="site-github" href={header.repo} aria-label="GitHub" />
         </nav>
         <span class="theme-select">
           <select
