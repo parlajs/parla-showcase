@@ -808,6 +808,13 @@ button[aria-selected='true'] {
 .feature-cards {
   --feature-card-min: 250px;
   --card-accent: var(--accent);
+  /* From the framework's colour: Parla's blues clash on Svelte's orange. */
+  --card-line: color-mix(in oklab, var(--accent) 30%, var(--paper));
+  --card-ink: color-mix(in oklab, var(--accent) 15%, light-dark(#4a4a4a, #c4c4c4));
+  --card-title: light-dark(#262626, #ededed);
+  /* The code in a card. */
+  --line: var(--card-line);
+  --code-bg: color-mix(in oklab, var(--accent) 3%, var(--paper));
 }
 
 /* Code */
