@@ -45,7 +45,8 @@
   <ul>
     <li><span class="legend-key line"></span>{t.shell.code.legend.lines()}</li>
     <li>
-      <span class="legend-key framework-file"></span>{t.shell.code.legend.framework({
+      <span class="legend-key framework-file"></span
+      >{t.shell.code.legend.framework({
         framework: adapters.svelte.name,
       })}
     </li>
@@ -66,5 +67,9 @@
       </button>
     {/each}
   </div>
-  {#if shown === null}<pre class="code"></pre>{:else}<Code label={shown.label} source={shown.text} />{/if}
+  {#if shown === null}
+    <pre class="code"></pre>
+  {:else}
+    <Code label={shown.label} source={shown.text} />
+  {/if}
 </section>

@@ -27,16 +27,14 @@
     type="number"
     min={0}
     aria-label="count"
-    bind:value={() => count, (value) => (count = Math.max(0, value ?? 0))}
-  />
+    bind:value={() => count, (value) => (count = Math.max(0, value ?? 0))} />
 {/snippet}
 {#snippet placeField()}
   <input
     type="number"
     min={1}
     aria-label="place"
-    bind:value={() => place, (value) => (place = Math.max(1, value ?? 0))}
-  />
+    bind:value={() => place, (value) => (place = Math.max(1, value ?? 0))} />
 {/snippet}
 
 <ul class="values">

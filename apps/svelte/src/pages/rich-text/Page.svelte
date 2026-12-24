@@ -20,6 +20,9 @@
   ]);
 </script>
 
-<Scenario title={t.shell.pages.richText.title()} intro={t.shell.pages.richText.intro({ framework: adapters.svelte.name })} {sources}>
+<Scenario
+  title={t.shell.pages.richText.title()}
+  intro={t.shell.pages.richText.intro({ framework: adapters.svelte.name })}
+  {sources}>
   <Demo />
 </Scenario>
