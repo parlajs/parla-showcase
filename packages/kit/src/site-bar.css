@@ -108,8 +108,13 @@
 }
 /* A phone has room for the icon alone; the open list still names each choice. */
 @media (max-width: 30rem) {
+  /* One line, as the docs' header: the logo shrinks to fit both languages. */
   .site-bar {
+    flex-wrap: nowrap;
     column-gap: 8px;
+  }
+  .logo {
+    min-width: 0;
   }
   /* Keeps the bar on one line at 360px, beside the logo, as the docs' header does. */
   .site-links {
@@ -131,13 +136,6 @@
     color: CanvasText;
   }
   .theme-select::after {
-    display: none;
-  }
-  .site-language button {
-    gap: 0;
-  }
-  .site-language button > span,
-  .site-language button::after {
     display: none;
   }
 }
