@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/solid';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, header, homeHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, header, homeHref, indexHref, language } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -77,20 +77,31 @@ export function App(): Element {
               </a>
             )}
           </For>
-          <span class="site-switch" role="group" aria-label="Programming language">
+        </nav>
+        <div class="site-language">
+          <button
+            type="button"
+            popovertarget="site-language"
+            aria-label={`Programming language: ${language?.label}`}
+            data-language={language?.label.toLowerCase()}>
+            <span>{language?.label}</span>
+          </button>
+          <ul id="site-language" popover="auto">
             <For each={header.languages}>
               {(link) => (
-                <a
-                  href={link.href}
-                  aria-current={link.current ? 'true' : undefined}
-                  data-label={link.label}>
-                  {link.label}
-                </a>
+                <li>
+                  <a
+                    href={link.href}
+                    aria-current={link.current ? 'true' : undefined}
+                    data-language={link.label.toLowerCase()}>
+                    {link.label}
+                  </a>
+                </li>
               )}
             </For>
-          </span>
-          <a class="site-github" href={header.repo} aria-label="GitHub" />
-        </nav>
+          </ul>
+        </div>
+        <a class="site-github" href={header.repo} aria-label="GitHub" />
         <span class="theme-select">
           <select
             aria-label="Theme"
