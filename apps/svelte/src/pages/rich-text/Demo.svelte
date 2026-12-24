@@ -21,23 +21,25 @@
     <span class="bubble"><Rich value={t.richText.welcome({ name: 'Ada' })} /></span>
   </li>
   <li>
-    <code class="expr">{"t.richText.address()"}</code>
+    <code class="expr">{'t.richText.address()'}</code>
     <span class="bubble"><Rich value={t.richText.address()} /></span>
   </li>
   <li>
-    <code class="expr">{"t.richText.terms({ terms: link, privacy: link })"}</code>
+    <code class="expr">{'t.richText.terms({ terms: link, privacy: link })'}</code>
     <span class="bubble"><Rich value={t.richText.terms({ terms: link, privacy: link })} /></span>
   </li>
   <li>
-    <code class="expr">{"t.richText.nested({ link })"}</code>
+    <code class="expr">{'t.richText.nested({ link })'}</code>
     <span class="bubble"><Rich value={t.richText.nested({ link })} /></span>
   </li>
   <li>
     <code class="expr">{"t.richText.plan({ plan: 'Pro', date: renewal, badge })"}</code>
-    <span class="bubble"><Rich value={t.richText.plan({ plan: 'Pro', date: renewal, badge })} /></span>
+    <span class="bubble">
+      <Rich value={t.richText.plan({ plan: 'Pro', date: renewal, badge })} />
+    </span>
   </li>
   <li>
-    <code class="expr">{"t.richText.shortcut({ kbd })"}</code>
+    <code class="expr">{'t.richText.shortcut({ kbd })'}</code>
     <span class="bubble"><Rich value={t.richText.shortcut({ kbd })} /></span>
   </li>
 </ul>

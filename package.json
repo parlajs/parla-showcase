@@ -23,8 +23,8 @@
     "@marcalexiei/oxlint-config": "1.13.3",
     "@x18n/cli": "0.2.0",
     "knip": "6.56.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2",
     "x18n-plugin-parla": "^0.1.0"

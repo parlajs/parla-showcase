@@ -24,58 +24,57 @@
 
 <ul class="values">
   <li>
-    <code class="expr"
-      >{'t.formatting.price({ amount: '}<input
+    <code class="expr">
+      {'t.formatting.price({ amount: '}<input
         type="number"
         step="0.01"
         aria-label="amount"
-        bind:value={() => amount, (value) => (amount = value ?? 0)}
-      />{', currency: '}<span class="quoted"
-        ><select aria-label="currency" bind:value={currency}
-          >{#each CURRENCIES as code (code)}<option>{code}</option>{/each}</select
-        ></span
-      >{' })'}</code
-    >
+        bind:value={() => amount, (value) => (amount = value ?? 0)} />{', currency: '}<span
+        class="quoted">
+        <select aria-label="currency" bind:value={currency}>
+          {#each CURRENCIES as code (code)}<option>{code}</option>{/each}
+        </select>
+      </span>{' })'}
+    </code>
     <span class="bubble">{t.formatting.price({ amount, currency })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.distance({ km: 42.195 })"}</code>
+    <code class="expr">{'t.formatting.distance({ km: 42.195 })'}</code>
     <span class="bubble">{t.formatting.distance({ km: 42.195 })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.speed({ kmh: 129.7 })"}</code>
+    <code class="expr">{'t.formatting.speed({ kmh: 129.7 })'}</code>
     <span class="bubble">{t.formatting.speed({ kmh: 129.7 })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.share({ ratio: 0.2563 })"}</code>
+    <code class="expr">{'t.formatting.share({ ratio: 0.2563 })'}</code>
     <span class="bubble">{t.formatting.share({ ratio: 0.2563 })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.views({ views: 1_284_000 })"}</code>
+    <code class="expr">{'t.formatting.views({ views: 1_284_000 })'}</code>
     <span class="bubble">{t.formatting.views({ views: 1_284_000 })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.date({ when: now })"}</code>
+    <code class="expr">{'t.formatting.date({ when: now })'}</code>
     <span class="bubble">{t.formatting.date({ when: now })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.time({ when: now })"}</code>
+    <code class="expr">{'t.formatting.time({ when: now })'}</code>
     <span class="bubble">{t.formatting.time({ when: now })}</span>
   </li>
   <li>
-    <code class="expr">{"t.formatting.datetime({ when: now })"}</code>
+    <code class="expr">{'t.formatting.datetime({ when: now })'}</code>
     <span class="bubble">{t.formatting.datetime({ when: now })}</span>
   </li>
   <li>
-    <code class="expr"
-      >{'t.formatting.relative({ days: '}<input
+    <code class="expr">
+      {'t.formatting.relative({ days: '}<input
         type="number"
         min={-7}
         max={14}
         aria-label="days"
-        bind:value={() => days, (value) => (days = value ?? 0)}
-      />{' })'}</code
-    >
+        bind:value={() => days, (value) => (days = value ?? 0)} />{' })'}
+    </code>
     <span class="bubble">{t.formatting.relative({ days })}</span>
   </li>
 </ul>

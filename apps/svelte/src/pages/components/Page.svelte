@@ -20,6 +20,9 @@
   ]);
 </script>
 
-<Scenario title={t.shell.pages.components.title()} intro={t.shell.pages.components.intro()} {sources}>
+<Scenario
+  title={t.shell.pages.components.title()}
+  intro={t.shell.pages.components.intro()}
+  {sources}>
   <Demo />
 </Scenario>

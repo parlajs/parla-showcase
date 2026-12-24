@@ -17,6 +17,9 @@
   ]);
 </script>
 
-<Scenario title={t.shell.pages.formatting.title()} intro={t.shell.pages.formatting.intro()} {sources}>
+<Scenario
+  title={t.shell.pages.formatting.title()}
+  intro={t.shell.pages.formatting.intro()}
+  {sources}>
   <Demo />
 </Scenario>

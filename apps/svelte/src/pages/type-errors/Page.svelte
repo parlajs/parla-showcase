@@ -12,4 +12,7 @@
   ]);
 </script>
 
-<Scenario title={t.shell.pages.typeErrors.title()} intro={t.shell.pages.typeErrors.intro()} {sources} />
+<Scenario
+  title={t.shell.pages.typeErrors.title()}
+  intro={t.shell.pages.typeErrors.intro()}
+  {sources} />

@@ -23,6 +23,9 @@
   ]);
 </script>
 
-<Scenario title={t.shell.pages.sharedPackage.title()} intro={t.shell.pages.sharedPackage.intro()} {sources}>
+<Scenario
+  title={t.shell.pages.sharedPackage.title()}
+  intro={t.shell.pages.sharedPackage.intro()}
+  {sources}>
   <Demo />
 </Scenario>

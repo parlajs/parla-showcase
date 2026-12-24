@@ -50,9 +50,7 @@
             <button
               type="button"
               popovertarget="delays"
-
               popovertargetaction="hide"
-
               aria-current={value === delay ? 'true' : undefined}
               onclick={() => updateLab({ delay: value })}>
               {seconds(locale, value)}

@@ -18,5 +18,8 @@
 
 <Scenario title={t.shell.pages.fallbacks.title()} intro={t.shell.pages.fallbacks.intro()} {sources}>
   <Demo />
-  <pre class="terminal" dir="ltr" translate="no"><span class="prompt">{FALLBACKS_NOTE}{'\n'}$ parla build</span>{'\n'}{FALLBACKS_BUILD}{'\n'}<span class="prompt">$ parla check --gaps</span>{`\n${FALLBACKS_BUILD}\n${FALLBACKS_GAPS}`}</pre>
+  <pre
+    class="terminal"
+    dir="ltr"
+    translate="no"><span class="prompt">{FALLBACKS_NOTE}{'\n'}$ parla build</span>{'\n'}{FALLBACKS_BUILD}{'\n'}<span class="prompt">$ parla check --gaps</span>{`\n${FALLBACKS_BUILD}\n${FALLBACKS_GAPS}`}</pre>
 </Scenario>

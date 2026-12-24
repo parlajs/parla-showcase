@@ -12,8 +12,8 @@
 
   import { fromStore } from './fromStore.ts';
   import LabBar from './lab/LabBar.svelte';
-  import { shell } from './parla/namespaces/shell.js';
   import { parla } from './parla.ts';
+  import { shell } from './parla/namespaces/shell.js';
   import { router } from './router.ts';
 
   const { name } = adapters.svelte;
@@ -51,15 +51,13 @@
         src={`${import.meta.env.BASE_URL}logo.svg`}
         alt="Parla"
         width={362}
-        height={126}
-      />
+        height={126} />
       <img
         class="on-dark"
         src={`${import.meta.env.BASE_URL}logo-dark.svg`}
         alt="Parla"
         width={362}
-        height={126}
-      />
+        height={126} />
     </a>
     <nav class="site-links" aria-label="Parla">
       {#each header.sections as { label, href, current } (label)}
@@ -86,30 +84,27 @@
     </span>
   </header>
   <LabBar>
-      <div class="picker adapters">
-        <button
-          type="button"
-          popovertarget="adapters"
-          aria-label={`${name}, ${t.shell.adapters()}`}>
-          {name}
-        </button>
-        <ul id="adapters" popover="auto">
-          {#each adapterIds as adapter (adapter)}
-            <li>
-              <a
-                href={adapterHref(adapter, id)}
-                data-framework={adapter}
-                aria-current={adapter === 'svelte' ? 'page' : undefined}>
-                {adapters[adapter].name}
-              </a>
-            </li>
-          {/each}
-          <li><a href={indexHref}>{t.shell.index()}</a></li>
-        </ul>
-      </div>
-      <LocaleSwitcher
-        pending={labState.current.switching}
-        onselect={(locale) => void switchLocale(parla, locale)} />
+    <div class="picker adapters">
+      <button type="button" popovertarget="adapters" aria-label={`${name}, ${t.shell.adapters()}`}>
+        {name}
+      </button>
+      <ul id="adapters" popover="auto">
+        {#each adapterIds as adapter (adapter)}
+          <li>
+            <a
+              href={adapterHref(adapter, id)}
+              data-framework={adapter}
+              aria-current={adapter === 'svelte' ? 'page' : undefined}>
+              {adapters[adapter].name}
+            </a>
+          </li>
+        {/each}
+        <li><a href={indexHref}>{t.shell.index()}</a></li>
+      </ul>
+    </div>
+    <LocaleSwitcher
+      pending={labState.current.switching}
+      onselect={(locale) => void switchLocale(parla, locale)} />
   </LabBar>
   <div class="layout">
     <nav class="nav" aria-label={t.shell.nav.label()}>
