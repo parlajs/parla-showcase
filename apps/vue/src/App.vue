@@ -2,7 +2,7 @@
 import { useParla } from '@parlajs/vue';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, header, homeHref, indexHref, language } from '@showcase/kit/links.ts';
+import { adapterHref, header, homeHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -66,25 +66,17 @@ watchEffect(() => {
           >{{ label }}</a
         >
       </nav>
-      <div class="site-language">
-        <button
-          type="button"
-          popovertarget="site-language"
-          :aria-label="`Programming language: ${language?.label}`"
-          :data-language="language?.label.toLowerCase()">
-          <span>{{ language?.label }}</span>
-        </button>
-        <ul id="site-language" popover="auto">
-          <li v-for="{ label, href, current } in header.languages" :key="label">
-            <a
-              :href="href"
-              :aria-current="current ? 'true' : undefined"
-              :data-language="label.toLowerCase()"
-              >{{ label }}</a
-            >
-          </li>
-        </ul>
-      </div>
+      <span class="site-language" role="group" aria-label="Programming language">
+        <a
+          v-for="{ label, href, current } in header.languages"
+          :key="label"
+          :href="href"
+          :aria-current="current ? 'true' : undefined"
+          :data-language="label.toLowerCase()"
+          :title="label"
+          >{{ label }}</a
+        >
+      </span>
       <a class="site-github" :href="header.repo" aria-label="GitHub"></a>
       <span class="theme-select">
         <select

@@ -21,15 +21,14 @@ const anchors = (links: HeaderLinks['sections']): string =>
     .join('');
 
 /** The header's language menu, as each app draws it. */
-const languageMenu = (links: HeaderLinks['languages']): string => {
-  const language = links.find(({ current }) => current)?.label ?? '';
+const languageSwitch = (links: HeaderLinks['languages']): string => {
   const items = links
     .map(
       ({ label, href, current }) =>
-        `<li><a href="${href}"${current ? ' aria-current="true"' : ''} data-language="${label.toLowerCase()}">${label}</a></li>`,
+        `<a href="${href}"${current ? ' aria-current="true"' : ''} data-language="${label.toLowerCase()}" title="${label}">${label}</a>`,
     )
     .join('');
-  return `<div class="site-language"><button type="button" popovertarget="site-language" aria-label="Programming language: ${language}" data-language="${language.toLowerCase()}"><span>${language}</span></button><ul id="site-language" popover="auto">${items}</ul></div>`;
+  return `<span class="site-language" role="group" aria-label="Programming language">${items}</span>`;
 };
 
 /** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
@@ -72,7 +71,7 @@ function adapterLinks(): Plugin {
         .replace('<!-- pages -->', links)
         .replace('%REACT_APP%', () => href('react'))
         .replace('<!-- sections -->', () => anchors(header().sections))
-        .replace('<!-- languages -->', () => languageMenu(header().languages))
+        .replace('<!-- languages -->', () => languageSwitch(header().languages))
         .replace('%REPO%', () => header().repo)
         .replaceAll('%DOCS%', () => siteLinks({ dev, hostname }).parla),
   };
