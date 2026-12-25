@@ -14,7 +14,7 @@
     "@parlajs/core": "^0.4.0",
     "@parlajs/format-icu": "^0.3.0",
     "@parlajs/format-mf2": "^0.2.0",
-    "@parlajs/site-kit": "github:parlajs/site-kit#aa27963c56a5e4a15375733201f9d3341e88237d"
+    "@parlajs/site-kit": "github:parlajs/site-kit#cad11e8ee4679b3f6c2dd61f11e7390ee366e322"
   },
   "devDependencies": {
     "typescript": "7.0.2",
