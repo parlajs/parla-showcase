@@ -22,9 +22,6 @@ export const header = headerLinks({
   own: indexHref,
 });
 
-/** The language the header's menu shows: the showcase's are all TypeScript. */
-export const language = header.languages.find(({ current }) => current);
-
 /** A page in another adapter's app. */
 export const adapterHref = (id: AdapterId, page: PageId): string =>
   (import.meta.env.DEV ? devServer(adapters[id].port) : `../${id}/`) + pageHref(page);

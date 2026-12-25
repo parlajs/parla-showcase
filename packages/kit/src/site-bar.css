@@ -1,17 +1,11 @@
 /* The logo and the site's links, in the index's bar and in each app's header. */
 @import '@parlajs/site-kit/site-links.css';
 
-/* The docs' header links: black or white, not the page's ink, and Starlight's rule and grey. */
+/* The docs' header links: black or white, not the page's ink, and Starlight's rule. */
 :root {
   --site-links-ink: light-dark(#000, #fff);
   --site-links-mark: var(--sky);
   --site-links-rule: light-dark(oklch(86.3% 0 0), oklch(29% 0 0));
-  --site-links-muted: light-dark(oklch(29% 0 0), oklch(93.3% 0 0));
-  --site-links-menu: var(--paper);
-}
-/* One header a page, so one anchor name. */
-.site-language {
-  --site-language: --site-language;
 }
 .logo img {
   display: block;
@@ -108,8 +102,13 @@
 }
 /* A phone has room for the icon alone; the open list still names each choice. */
 @media (max-width: 30rem) {
+  /* One line, as the docs' header: the logo shrinks to fit both languages. */
   .site-bar {
+    flex-wrap: nowrap;
     column-gap: 8px;
+  }
+  .logo {
+    min-width: 0;
   }
   /* Keeps the bar on one line at 360px, beside the logo, as the docs' header does. */
   .site-links {
@@ -131,13 +130,6 @@
     color: CanvasText;
   }
   .theme-select::after {
-    display: none;
-  }
-  .site-language button {
-    gap: 0;
-  }
-  .site-language button > span,
-  .site-language button::after {
     display: none;
   }
 }

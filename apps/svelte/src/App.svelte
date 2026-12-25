@@ -2,7 +2,7 @@
   import { useParla } from '@parlajs/svelte';
   import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
   import { lab } from '@showcase/kit/lab.ts';
-  import { adapterHref, header, homeHref, indexHref, language } from '@showcase/kit/links.ts';
+  import { adapterHref, header, homeHref, indexHref } from '@showcase/kit/links.ts';
   import { switchLocale } from '@showcase/kit/locale.ts';
   import { pageHref, pageIds } from '@showcase/kit/pages.ts';
   import type { PageId } from '@showcase/kit/pages.ts';
@@ -64,27 +64,17 @@
         <a {href} aria-current={current ? 'true' : undefined} data-label={label}>{label}</a>
       {/each}
     </nav>
-    <div class="site-language">
-      <button
-        type="button"
-        popovertarget="site-language"
-        aria-label={`Programming language: ${language?.label}`}
-        data-language={language?.label.toLowerCase()}>
-        <span>{language?.label}</span>
-      </button>
-      <ul id="site-language" popover="auto">
-        {#each header.languages as { label, href, current } (label)}
-          <li>
-            <a
-              {href}
-              aria-current={current ? 'true' : undefined}
-              data-language={label.toLowerCase()}>
-              {label}
-            </a>
-          </li>
-        {/each}
-      </ul>
-    </div>
+    <span class="site-language" role="group" aria-label="Programming language">
+      {#each header.languages as { label, href, current } (label)}
+        <a
+          {href}
+          aria-current={current ? 'true' : undefined}
+          data-language={label.toLowerCase()}
+          title={label}>
+          {label}
+        </a>
+      {/each}
+    </span>
     <a class="site-github" href={header.repo} aria-label="GitHub"></a>
     <span class="theme-select">
       <select
