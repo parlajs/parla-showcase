@@ -4,7 +4,7 @@ import type { AdapterId } from '@showcase/kit/adapters.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import { headerLinks, siteLinks } from '@showcase/kit/sites.ts';
 import type { HeaderLinks } from '@showcase/kit/sites.ts';
-import { publicDir, themeScript } from '@showcase/kit/vite.ts';
+import { publicDir, socialPreview, themeScript } from '@showcase/kit/vite.ts';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
@@ -82,6 +82,6 @@ export default defineConfig({
   publicDir,
   // The other apps build into folders of it.
   build: { outDir: '../../dist', emptyOutDir: false },
-  plugins: [parla(), adapterLinks(), themeScript()],
+  plugins: [parla(), adapterLinks(), themeScript(), socialPreview()],
   server: { host: true, port: INDEX_PORT, strictPort: true },
 });

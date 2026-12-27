@@ -1,8 +1,9 @@
 import { parla } from '@parlajs/compiler/vite';
 import type { Plugin, PluginOption, UserConfig } from 'vite';
 
-import { adapters } from './adapters.ts';
+import { adapterIds, adapters } from './adapters.ts';
 import type { AdapterId } from './adapters.ts';
+import { siteLinks } from './sites.ts';
 
 const NAMESPACE_MODULE = /\/src\/parla\/namespaces\/[^/]+\.js$/;
 const LOADER = /"(?<locale>[^"]+)": \(\) => import\((?<path>"[^"]+")\)/g;
@@ -33,6 +34,34 @@ export function themeScript(): Plugin {
   };
 }
 
+/** What a link to the page shows where it is shared: the index's without an `id`. */
+export function socialPreview(id?: AdapterId): Plugin {
+  // Deployed, as whoever reads the tags cannot reach a dev server.
+  const { parla: docs, showcase } = siteLinks({ dev: false });
+  const names = (id === undefined ? adapterIds : [id]).map((adapter) => adapters[adapter].name);
+  const description = `Parla's typed messages in ${new Intl.ListFormat('en-GB').format(names)}, live in your browser.`;
+  const properties = {
+    'og:type': 'website',
+    'og:site_name': 'Parla showcase',
+    'og:title': id === undefined ? 'Parla showcase' : `Parla showcase · ${adapters[id].name}`,
+    'og:description': description,
+    'og:url': id === undefined ? showcase : `${showcase}${id}/`,
+    'og:image': `${docs}socialImage.png`,
+    'og:image:alt': 'Parla: type-safe i18n for TypeScript',
+  };
+  return {
+    name: 'showcase:social-preview',
+    transformIndexHtml: () =>
+      [
+        { name: 'description', content: description },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        ...Object.entries(properties).map(([property, content]) => ({ property, content })),
+      ]
+        // Not before the charset, which browsers look for in the first 1024 bytes.
+        .map((attrs) => ({ tag: 'meta', attrs, injectTo: 'head' as const })),
+  };
+}
+
 /** Relative to the folder of each Vite config in `apps/`. */
 export const publicDir = '../../packages/kit/public';
 
@@ -42,6 +71,6 @@ export const appConfig = (id: AdapterId, framework: PluginOption): UserConfig =>
   base: './',
   publicDir,
   build: { outDir: `../../dist/${id}`, emptyOutDir: true },
-  plugins: [parla(), chunkLog(), themeScript(), framework],
+  plugins: [parla(), chunkLog(), themeScript(), socialPreview(id), framework],
   server: { host: true, port: adapters[id].port, strictPort: true },
 });
