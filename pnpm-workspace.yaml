@@ -11,3 +11,5 @@ minimumReleaseAgeExclude:
   - '@marcalexiei/*'
   - '@parlajs/*'
   - x18n-plugin-parla
+  # fixes the glob and minimatch advisories; drop it after 2027-01-02
+  - js-beautify@2.1.0
