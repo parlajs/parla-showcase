@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@marcalexiei/oxfmt-config':
-        specifier: 2.0.1
-        version: 2.0.1(oxfmt@0.84.0(svelte@5.61.0))
+        specifier: 2.0.2
+        version: 2.0.2(oxfmt@0.84.0(svelte@5.61.0))
       '@marcalexiei/oxlint-config':
         specifier: 1.13.3
         version: 1.13.3(oxlint-tsgolint@7.0.2009)(oxlint@1.99.0(oxlint-tsgolint@7.0.2009))
@@ -581,8 +581,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@marcalexiei/oxfmt-config@2.0.1':
-    resolution: {integrity: sha512-narmisZb3NcW+q21bU0pfEq8j0mPOS55dZxRv3AchGfpm3tjdszzLsbi5fnbhoThHchV5O1tIUhuW51CmV5fZA==}
+  '@marcalexiei/oxfmt-config@2.0.2':
+    resolution: {integrity: sha512-61xq55vLlKlFcxgUV4Jvdf6EK6+gTscjRxS+7U+v1p/qWavICgXt5SQ3Z25oWQGbUSBApeYc/1rDnldHHp+L+Q==}
     peerDependencies:
       oxfmt: '>=0.65.0 <1'
 
@@ -2766,7 +2766,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@marcalexiei/oxfmt-config@2.0.1(oxfmt@0.84.0(svelte@5.61.0))':
+  '@marcalexiei/oxfmt-config@2.0.2(oxfmt@0.84.0(svelte@5.61.0))':
     dependencies:
       oxfmt: 0.84.0(svelte@5.61.0)
 
