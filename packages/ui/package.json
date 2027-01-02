@@ -22,7 +22,7 @@
     "@parlajs/svelte": "^0.4.0",
     "@parlajs/vue": "^0.5.0",
     "@solidjs/web": "2.0.5",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "react": "19.3.1",
     "solid-js": "2.0.5",
     "svelte": "5.61.0",

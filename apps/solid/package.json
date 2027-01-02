@@ -22,7 +22,7 @@
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
     "happy-dom": "21.0.4",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.2",
     "vitest": "5.1.2"
   }
