@@ -14,7 +14,7 @@
     "@parlajs/vue": "^0.5.0",
     "@showcase/kit": "workspace:*",
     "@showcase/ui": "workspace:*",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@parlajs/compiler": "^0.5.1",
