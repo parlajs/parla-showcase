@@ -17,7 +17,7 @@
     "@parlajs/site-kit": "github:parlajs/site-kit#edd7729806a2f1a9b87642706757284b7ef538a2"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.2"
   }
 }

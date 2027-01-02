@@ -16,7 +16,7 @@
     "@parlajs/compiler": "^0.5.1",
     "@parlajs/format-icu": "^0.3.0",
     "@parlajs/format-mf2": "^0.2.0",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.2"
   }
 }
